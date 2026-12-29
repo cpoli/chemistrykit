@@ -40,6 +40,23 @@ pip install -e ".[docs]"
 cd docs && make html
 ```
 
+To execute only the examples your branch affects, as the `Docs`
+workflow (`.github/workflows/docs.yml`) does on a PR:
+
+```bash
+export CHEMISTRYKIT_GALLERY_PATTERN="$(git diff --name-only main... | python docs/select_examples.py)"
+make -C docs html
+```
+
+`docs/select_examples.py` selects the examples the diff changes, plus
+every example that imports a changed `chemistrykit` module, directly or
+through other modules. A change to `docs/source/conf.py`,
+`pyproject.toml`, the selector or the `Docs` workflow selects the whole
+gallery. On a PR the examples it does not select come from the cached
+gallery of the last passing `main` build. Every push to `main` executes
+the full gallery from scratch and deploys the result to gh-pages; nobody
+pushes gh-pages by hand. A failed `assert` in an example fails the build.
+
 ## Code style
 
 - Follow the existing style in the subpackage you're editing — chemistry
