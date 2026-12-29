@@ -22,6 +22,9 @@ ruff format .
 
 # unit tests -- everything, or a single subpackage / file / test
 MPLBACKEND=Agg pytest -q -n auto --dist worksteal
+# only the tests affected by your changes since the record was written (what CI runs on a
+# push; add the same two options to the doctest command, with another record)
+MPLBACKEND=Agg python -m pytest -p docs.affected_tests --affected=.affected/unit.json -q -n auto --dist worksteal
 pytest chemistrykit/kinetics/tests
 pytest chemistrykit/kinetics/tests/test_rate_laws.py::test_first_order_matches_exponential_decay -q
 
@@ -42,7 +45,7 @@ CHEMISTRYKIT_GALLERY_PATTERN="$(git diff --name-only main... | python docs/selec
 
 The `Docs` workflow (`.github/workflows/docs.yml`) builds the docs on every PR and push to `main`. A PR starts from the cached gallery of the last `main` build and executes only the examples that are new or that ran code changed since (`docs/gallery_cache.py`). A push to `main` runs the full gallery from scratch, saves it as that cache, and deploys gh-pages -- never push gh-pages by hand. A failed `assert` in an example fails the build.
 
-All of lint, unit tests, doctests, and (advisory) mypy run in CI (`.github/workflows/ci.yml`) across Python 3.10-3.12 on Linux and macOS. Unlike physicskit, `pytest-xdist` is not a test dependency here, so there's no `-n auto` parallel flag -- just `pytest -q`.
+All of lint, unit tests, doctests, and (advisory) mypy run in CI (`.github/workflows/ci.yml`) across Python 3.10-3.15. A push or PR runs only the affected tests (`docs/affected_tests.py`), on Linux; the full suite, with coverage and on macOS too, runs nightly and before a release.
 
 ## Architecture
 
