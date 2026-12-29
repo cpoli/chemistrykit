@@ -4,21 +4,13 @@ import os
 import sys
 from pathlib import Path
 
-import matplotlib
-
 sys.path.insert(0, os.path.abspath("../.."))
+sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
 
+import gallery_cache  # noqa: E402  (docs/gallery_cache.py)
 
-# Some example animations can embed just over Matplotlib's default 20MB
-# HTML5-video limit. Sphinx-Gallery's built-in "matplotlib" reset_modules
-# entry calls plt.rcdefaults() before *every* example script runs, which
-# would immediately undo a plain module-level rcParams assignment here, so
-# the raised limit has to be reapplied as a reset_modules callable of its
-# own, ordered right after "matplotlib" (ported from physicskit's conf.py,
-# which hit this with a large particle-scatter animation).
-def _raise_animation_embed_limit(gallery_conf, fname):
-    matplotlib.rcParams["animation.embed_limit"] = 50
-
+# Before anything imports numba: its own cache misses edits to a callee in another file.
+gallery_cache.use_numba_cache()
 
 project = "chemistrykit"
 copyright = "2026, chemistrykit contributors"
@@ -178,7 +170,16 @@ sphinx_gallery_conf = {
     "within_subsection_order": "FileNameSortKey",
     "remove_config_comments": True,
     "matplotlib_animations": True,
-    "reset_modules": ("matplotlib", "seaborn", _raise_animation_embed_limit),
+    # gallery_cache.trace records what each example runs, so that only a change to it
+    # reruns the example. Named by strings, because Sphinx rebuilds every page when a
+    # value here cannot be pickled.
+    "reset_modules": (
+        "matplotlib",
+        "seaborn",
+        "gallery_reset.raise_animation_embed_limit",
+        "gallery_cache.trace",
+    ),
+    "reset_modules_order": "both",
     # Lets ".. minigallery::" (used throughout docs/source/history/) resolve
     # fully-qualified object names in addition to the file paths/globs it
     # already handles, and is required for it to not warn about falling
@@ -194,12 +195,11 @@ sphinx_gallery_conf = {
     "parallel": int(os.environ.get("CHEMISTRYKIT_GALLERY_JOBS", os.cpu_count() or 1)),
 }
 
-# On pull requests, docs.yml sets this to the regex from
-# docs/select_examples.py, so only the examples a change set edits, or that
-# import a module it edits, are executed. They are re-run even when their
-# own source is unchanged, which sphinx-gallery's md5 check would otherwise
-# skip. The rest come from the cached gallery of the last main build, or
-# are rendered without output.
+# Set this to the regex from docs/select_examples.py to execute only the
+# examples a change set edits, or that import a module it edits. They are
+# re-run even when their own source is unchanged, which sphinx-gallery's
+# md5 check would otherwise skip. The rest come from the existing gallery
+# output, or are rendered without output.
 _gallery_pattern = os.environ.get("CHEMISTRYKIT_GALLERY_PATTERN")
 if _gallery_pattern:
     sphinx_gallery_conf["filename_pattern"] = _gallery_pattern
@@ -209,7 +209,7 @@ if _gallery_pattern:
 # become genuinely ambiguous across unrelated classes; autolinking to a
 # single target for them isn't meaningful, so treat those as non-fatal
 # rather than broken links (same rationale as physicskit's conf.py).
-suppress_warnings = ["ref.python", "config.cache"]
+suppress_warnings = ["ref.python"]
 
 html_theme = "pydata_sphinx_theme"
 
@@ -303,8 +303,11 @@ def _grouped_grid(link_fn):
 
 
 def _write(path: Path, text: str):
+    # An unchanged file keeps its modification time, or Sphinx rebuilds every page using it.
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text)
+    path.write_text(text, encoding="utf-8")
 
 
 def _generate_subpackage_docs(app):
@@ -399,5 +402,7 @@ def _homepage_at_site_root(app, pagename, templatename, context, doctree):
 
 def setup(app):
     app.connect("builder-inited", _generate_subpackage_docs)
+    # Before sphinx-gallery (priority 500) decides which examples to skip.
+    app.connect("builder-inited", gallery_cache.refresh, priority=100)
     # After the theme and sphinxext-opengraph have set their own URLs.
     app.connect("html-page-context", _homepage_at_site_root, priority=900)

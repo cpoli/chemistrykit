@@ -2,8 +2,8 @@
 
 Reads changed file paths (one per line, relative to the repo root) on
 stdin and prints a regex for sphinx-gallery's ``filename_pattern``, which
-docs/source/conf.py reads from ``CHEMISTRYKIT_GALLERY_PATTERN``. Used by
-.github/workflows/docs.yml on pull requests::
+docs/source/conf.py reads from ``CHEMISTRYKIT_GALLERY_PATTERN``. For a
+local build of only what a branch affects::
 
     git diff --name-only main... | python docs/select_examples.py
 

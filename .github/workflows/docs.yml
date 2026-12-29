@@ -1,8 +1,8 @@
 name: Docs
 
-# Pull requests execute only the gallery examples the PR edits, or that
-# import a module it edits (docs/select_examples.py); every other example
-# comes from the cached gallery of the last passing main build. Pushes to
+# Pull requests start from the cached gallery of the last passing main build
+# and execute only the examples that are new, or that ran code changed since
+# (docs/gallery_cache.py). Pushes to
 # main, and runs started by hand, execute the full gallery from scratch,
 # save it as the cache pull requests start from, and (pushes only) deploy
 # gh-pages. A failed Check-cell assert fails the build either way.
@@ -31,10 +31,6 @@ jobs:
       NUMBA_CACHE_DIR: ${{ github.workspace }}/.numba_cache
     steps:
       - uses: actions/checkout@v7
-        with:
-          # On a pull request HEAD is GitHub's merge commit; its first
-          # parent is the base branch, so two commits give the PR's diff.
-          fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 1 }}
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -74,25 +70,6 @@ jobs:
             docs/source/gen_modules
           key: gallery-${{ github.event.pull_request.base.sha }}
           restore-keys: gallery-
-      - name: Select examples to execute
-        if: github.event_name == 'pull_request'
-        run: |
-          git diff --name-only HEAD^1 HEAD > changed.txt
-          echo "CHEMISTRYKIT_GALLERY_PATTERN=$(python docs/select_examples.py < changed.txt)" >> "$GITHUB_ENV"
-      # sphinx-gallery never removes the pages of an example that no longer
-      # exists, so the cached gallery would keep a deleted or renamed
-      # example's old page.
-      - name: Drop cached pages of deleted examples
-        if: github.event_name == 'pull_request'
-        run: |
-          git diff --name-only --no-renames --diff-filter=D HEAD^1 HEAD -- 'examples/*plot_*.py' |
-            while read -r f; do
-              rel=${f#examples/}
-              d=docs/source/api/gallery/$(dirname "$rel")
-              n=$(basename "$f" .py)
-              echo "dropping $d/$n"
-              rm -f "$d/$n".* "$d"/images/sphx_glr_"$n"_[0-9][0-9][0-9].* "$d"/images/thumb/sphx_glr_"$n"_thumb.*
-            done
 
       - run: make -C docs html
 

@@ -31,15 +31,16 @@ MPLBACKEND=Agg pytest --doctest-modules chemistrykit --ignore-glob="*/tests/*"
 # type check (advisory only in CI, not blocking -- see below)
 mypy chemistrykit
 
-# docs (re-executes examples/*/plot_*.py via sphinx-gallery -- the only way
-# to catch a broken example; do this if you touch docs/ or examples/)
+# docs (sphinx-gallery executes the examples/*/plot_*.py that are new, or that ran
+# code changed since (docs/gallery_cache.py) -- the only way to catch a broken
+# example; do this if you touch docs/ or examples/)
 pip install -e ".[docs]"
 cd docs && make html
-# only the examples this branch affects, as the Docs workflow does on a PR
+# the examples a git diff selects, whatever the last build ran
 CHEMISTRYKIT_GALLERY_PATTERN="$(git diff --name-only main... | python docs/select_examples.py)" make -C docs html
 ```
 
-The `Docs` workflow (`.github/workflows/docs.yml`) builds the docs on every PR and push to `main`. A PR executes only the examples `docs/select_examples.py` picks (the edited examples plus those importing an edited module; `conf.py`, `pyproject.toml`, the selector or the workflow pick all of them) on top of the cached gallery from the last `main` build. A push to `main` runs the full gallery from scratch, saves it as that cache, and deploys gh-pages -- never push gh-pages by hand. A failed `assert` in an example fails the build.
+The `Docs` workflow (`.github/workflows/docs.yml`) builds the docs on every PR and push to `main`. A PR starts from the cached gallery of the last `main` build and executes only the examples that are new or that ran code changed since (`docs/gallery_cache.py`). A push to `main` runs the full gallery from scratch, saves it as that cache, and deploys gh-pages -- never push gh-pages by hand. A failed `assert` in an example fails the build.
 
 All of lint, unit tests, doctests, and (advisory) mypy run in CI (`.github/workflows/ci.yml`) across Python 3.10-3.12 on Linux and macOS. Unlike physicskit, `pytest-xdist` is not a test dependency here, so there's no `-n auto` parallel flag -- just `pytest -q`.
 

@@ -32,16 +32,16 @@ currently advisory (non-blocking) — see "Type checking" below.
 
 If you touch anything under `docs/` or add/modify an example in
 `examples/`, also build the docs locally before opening a PR (this
-re-executes every changed `examples/*/plot_*.py` script via
-sphinx-gallery, which is the only way to catch a broken example):
+executes, via sphinx-gallery, every `examples/*/plot_*.py` script that is new
+or that ran code you have since changed, which is the only way to catch a
+broken example; delete `docs/source/api/gallery` to run them all):
 
 ```bash
 pip install -e ".[docs]"
 cd docs && make html
 ```
 
-To execute only the examples your branch affects, as the `Docs`
-workflow (`.github/workflows/docs.yml`) does on a PR:
+To choose the examples from a git diff instead, whatever the last build ran:
 
 ```bash
 export CHEMISTRYKIT_GALLERY_PATTERN="$(git diff --name-only main... | python docs/select_examples.py)"
@@ -52,8 +52,11 @@ make -C docs html
 every example that imports a changed `chemistrykit` module, directly or
 through other modules. A change to `docs/source/conf.py`,
 `pyproject.toml`, the selector or the `Docs` workflow selects the whole
-gallery. On a PR the examples it does not select come from the cached
-gallery of the last passing `main` build. Every push to `main` executes
+gallery.
+
+On a PR the `Docs` workflow (`.github/workflows/docs.yml`) starts from
+the cached gallery of the last passing `main` build and executes the
+examples that are new or that ran code changed since. Every push to `main` executes
 the full gallery from scratch and deploys the result to gh-pages; nobody
 pushes gh-pages by hand. A failed `assert` in an example fails the build.
 
