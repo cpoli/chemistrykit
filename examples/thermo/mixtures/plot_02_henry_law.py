@@ -54,3 +54,12 @@ for P in (1.0, 2.0, 4.0):
     print(f"P_B = {P:4.1f} kPa -> dissolved x_B = {P / K_H:.4f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The solute follows Henry's law x K_H in the dilute limit (error -> 0 as
+# x -> 0) and Raoult's law near pure B.
+assert np.all(np.diff(np.abs(error)) > 0) and abs(error[0]) < 1e-3
+np.testing.assert_allclose(P_B_real[-1], P_B_star, rtol=1e-12)
+np.testing.assert_allclose((P_B_real[1] - P_B_real[0]) / (x_B[1] - x_B[0]), K_H, rtol=0.01)

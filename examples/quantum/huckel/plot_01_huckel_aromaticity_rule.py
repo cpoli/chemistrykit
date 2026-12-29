@@ -17,6 +17,7 @@ electrons.
 
 # %%
 import matplotlib.pyplot as plt
+import numpy as np
 
 from chemistrykit.quantum.systems.huckel import HuckelSystem, is_aromatic_by_huckel_rule
 from chemistrykit.quantum.visualizers.quantum_plots import plot_huckel_levels
@@ -66,3 +67,11 @@ ax3.set_title("Huckel 4n+2 rule: green = aromatic (closed-shell 4n+2 ring)")
 fig2.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Only the closed-shell 4n+2 rings are aromatic; benzene's levels are
+# alpha + 2beta, alpha + beta (x2), alpha - beta (x2), alpha - 2beta.
+assert verdicts == [True, False, True, True, True, False, True]
+np.testing.assert_allclose(np.sort(benzene.solve().energies), [-2, -1, -1, 1, 1, 2], atol=1e-12)

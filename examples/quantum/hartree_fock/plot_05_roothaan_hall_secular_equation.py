@@ -95,3 +95,14 @@ for axis, M, title in ((ax1, H / HARTREE_ENERGY, "H (hartree)"), (ax2, S, "S")):
 fig2.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# HC = SCE gives the same levels as the Lowdin-orthogonalized problem, with
+# C^T S C = I; enlarging a nested basis lowers the energy, never below the
+# exact -0.6026 hartree.
+np.testing.assert_allclose(E_with_S, E_lowdin, rtol=1e-10)
+np.testing.assert_allclose(C.T @ S @ C, np.eye(2), atol=1e-10)
+assert np.all(np.diff(energies) <= 1e-10)
+assert -0.6026 < energies[-1] < -0.59

@@ -58,3 +58,13 @@ ax2.set_title("Predicted rigid-rotor microwave spectrum")
 fig2.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# HCl's rotational constant is about 10.6 cm^-1, levels are (2J+1)-fold
+# degenerate, and the J -> J+1 lines are spaced by exactly 2B.
+B_cm = rotor.rotational_constant / sc.h / sc.c / 100.0
+assert abs(B_cm - 10.59) < 0.1
+assert [rotor.degeneracy(J) for J in J_values] == [2 * J + 1 for J in J_values]
+np.testing.assert_allclose(spacings, 2 * B_cm, rtol=1e-10)

@@ -49,3 +49,13 @@ PV = gas.pressure(Vm, 300.0) * Vm
 print(f"PV_m along the 300 K isotherm: min {PV.min():.3f}, max {PV.max():.3f} J/mol (= RT = {gas.R * 300.0:.3f})")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# PV = nRT: Boyle's PV_m = RT on an isotherm, Charles's V_m proportional to
+# T, and 22.414 L/mol at 0 degC and 1 atm.
+np.testing.assert_allclose(PV, gas.R * 300.0, rtol=1e-12)
+np.testing.assert_allclose(gas.molar_volume(101325.0, 273.15) * 1000.0, 22.414, rtol=1e-4)
+T_pos = T[T > 1.0]
+np.testing.assert_allclose(gas.molar_volume(101325.0, T_pos) / T_pos, gas.R / 101325.0, rtol=1e-12)

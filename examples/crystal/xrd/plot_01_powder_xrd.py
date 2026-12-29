@@ -71,3 +71,14 @@ plot_xrd_pattern(polonium_sc, ax=axes[2])
 axes[2].set_title("alpha-Po (SC)")
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Systematic absences: BCC keeps only h + k + l even, so (110) comes first;
+# FCC keeps only unmixed parity, so (111) comes first, at 43.3 deg for Cu;
+# Bragg's law returns a = 361.5 pm.
+assert all(sum(p.hkl) % 2 == 0 for p in iron_bcc) and iron_bcc[0].hkl == (1, 1, 0)
+assert all(len({x % 2 for x in p.hkl}) == 1 for p in copper_fcc) and copper_fcc[0].hkl == (1, 1, 1)
+assert abs(copper_fcc[0].two_theta - 43.3) < 0.1
+np.testing.assert_allclose(a_recovered, 361.5, rtol=1e-10)

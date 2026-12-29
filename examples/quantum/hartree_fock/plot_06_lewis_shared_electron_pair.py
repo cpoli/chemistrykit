@@ -75,3 +75,12 @@ ax2.set_title("The shared pair: bond order peaks at two electrons")
 fig2.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Bond orders 1/2, 1, 1/2, 0; the second bonding electron doubles the
+# stabilization, and filling the antibonding MO more than cancels it.
+np.testing.assert_allclose(bond_order, [0.5, 1.0, 0.5, 0.0])
+np.testing.assert_allclose(energy_change[1], 2 * energy_change[0], rtol=1e-12)
+assert energy_change[1] < energy_change[0] < 0 < energy_change[2] < energy_change[3]

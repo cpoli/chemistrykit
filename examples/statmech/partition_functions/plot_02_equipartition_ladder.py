@@ -79,3 +79,13 @@ for T_check, label in [(10.0, "T << Theta_vib"), (300.0, "T ~ room temperature")
     print(f"{label:20s} (T={T_check:>7.1f} K): Cv_total/k_B = {Cv:.3f}  (Cv_vib/k_B = {Cv_v:.4f})")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Translation gives 3/2 and classical rotation 1, at every T; the total
+# rises from 5/2 towards 7/2 only as the vibration unfreezes near Theta_vib.
+np.testing.assert_allclose(Cv_rot, 1.0, rtol=1e-12)
+np.testing.assert_allclose(Cv_total, 1.5 + Cv_rot + Cv_vib, rtol=1e-12)
+np.testing.assert_allclose(hcl.heat_capacity_v(10.0, N=1.0) / K_B, 2.5, rtol=1e-10)
+assert 3.3 < hcl.heat_capacity_v(5000.0, N=1.0) / K_B < 3.5

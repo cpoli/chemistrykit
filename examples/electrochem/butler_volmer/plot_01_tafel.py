@@ -48,3 +48,12 @@ ax.set_title("Tafel plot")
 ax.legend()
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The Tafel slope is 2.303 RT/(alpha n F) = 118 mV/decade for alpha = 0.5;
+# the fit recovers it, and extrapolating to eta = 0 recovers i0.
+np.testing.assert_allclose(b_true, 0.1183, rtol=2e-3)
+assert abs(fit.tafel_slope - b_true) / b_true < 0.05
+assert 0.5 < fit.exchange_current_density / i0_true < 2.0

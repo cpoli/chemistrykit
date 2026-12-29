@@ -45,3 +45,19 @@ ax.set_title("Kováts index: interpolation on the alkane ladder")
 ax.legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The n-alkanes define I = 100n; each unknown falls between its bracketing
+# alkanes, near its literature index on a nonpolar phase (toluene ~765,
+# ethylbenzene ~855, 1-octanol ~1070).
+for j in range(len(carbons) - 1):
+    I_alkane = kovats_retention_index(t_alkanes[j], t_alkanes[j], t_alkanes[j + 1], n=int(carbons[j]), dead_time=t0)
+    np.testing.assert_allclose(I_alkane, 100 * carbons[j], atol=1e-9)
+indices = {}
+for name, t_x in unknowns.items():
+    n = int(np.searchsorted(t_alkanes, t_x)) - 1 + carbons[0]
+    indices[name] = kovats_retention_index(t_x, t_alkanes[n - carbons[0]], t_alkanes[n - carbons[0] + 1], n=n, dead_time=t0)
+    assert 100 * n < indices[name] < 100 * (n + 1)
+np.testing.assert_allclose([indices["toluene"], indices["ethylbenzene"], indices["1-octanol"]], [765, 855, 1070], atol=15)

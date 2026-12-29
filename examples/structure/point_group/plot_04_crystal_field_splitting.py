@@ -93,3 +93,12 @@ ax.set_ylabel(r"energy / $\Delta_o$")
 ax.set_title(r"Bethe (1929): d orbitals in an $O_h$ field")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# In O_h, p orbitals stay degenerate (T1u), d orbitals split into eg + t2g
+# (2 + 3), and f orbitals into a2u + t1u + t2u.
+assert oh.reduce(orbital_characters(1)) == {"T1u": 1}
+assert oh.reduce(orbital_characters(3)) == {"A2u": 1, "T1u": 1, "T2u": 1}
+assert dims == {"Eg": 2, "T2g": 3}

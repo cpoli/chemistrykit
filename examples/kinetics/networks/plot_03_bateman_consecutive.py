@@ -60,3 +60,12 @@ axes[1].legend()
 
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The numerical integration reproduces Bateman's [B](t), and [B] peaks at
+# t_max = ln(k2/k1)/(k2 - k1).
+np.testing.assert_allclose(result.concentration("B"), B_exact, atol=1e-9)
+assert abs(result.t[np.argmax(result.concentration("B"))] - t_max) < 2e-3
+np.testing.assert_allclose(result.concentration("A") + result.concentration("B") + result.concentration("C"), A0, atol=1e-12)

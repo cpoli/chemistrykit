@@ -12,6 +12,7 @@ forcing, driven purely by the autocatalytic :math:`X^2 Y` term.
 
 # %%
 import matplotlib.pyplot as plt
+import numpy as np
 
 from chemistrykit.kinetics.systems.oscillators import Brusselator
 from chemistrykit.kinetics.visualizers.kinetics_plots import plot_concentration_vs_time, plot_phase_portrait
@@ -42,3 +43,13 @@ axes[1, 1].legend()
 
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Below B = 1 + A^2 the trajectory settles on (A, B/A); above it, X keeps
+# oscillating with a large amplitude around the unstable fixed point.
+np.testing.assert_allclose(fp_below, (below.A, below.B / below.A), rtol=1e-12)
+np.testing.assert_allclose(result_below.y[-1], fp_below, atol=1e-3)
+late = result_above.t > 30.0
+assert np.ptp(result_above.concentration("X")[late]) > 2.0

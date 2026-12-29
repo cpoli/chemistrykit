@@ -51,3 +51,11 @@ ax.legend()
 fig.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The transient absorbance decays with the triplet lifetime 1/(kp + kic_T)
+# = 50 microseconds, which the probe-delay fit recovers.
+np.testing.assert_allclose(1 / (kp + kic_T), 50e-6, rtol=1e-12)
+assert abs(tau_fit - 50e-6) / 50e-6 < 0.05

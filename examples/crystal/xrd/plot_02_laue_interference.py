@@ -46,3 +46,12 @@ axes[1].set_ylabel("k")
 axes[1].set_title(f"2D array of {N}x{N} scatterers: Laue spots")
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# N scatterers in phase give I = N^2 at integer h; halfway between, an even
+# row cancels exactly; the 8 x 8 grid's spots reach N^4 = 4096.
+for N_row in (6, 12):
+    assert abs(structure_factor((0.5, 0, 0), [(n, 0.0, 0.0) for n in range(N_row)])) ** 2 < 1e-20
+np.testing.assert_allclose(pattern.max(), N**4, rtol=1e-10)

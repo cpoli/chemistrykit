@@ -62,3 +62,11 @@ axes[1].legend()
 
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The collision prefactor grows as sqrt(T), so an Arrhenius fit returns
+# Ea + RT/2 rather than Ea.
+np.testing.assert_allclose(collision_part / np.sqrt(T), collision_part[0] / np.sqrt(T[0]), rtol=1e-12)
+np.testing.assert_allclose(fit.Ea, Ea + 0.5 * R * T_mid, rtol=5e-4)

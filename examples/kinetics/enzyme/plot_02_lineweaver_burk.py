@@ -48,3 +48,15 @@ for inv_s, spread in zip(1.0 / S_samples, trials.std(axis=0), strict=True):
 
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Exact rates give a straight double-reciprocal line through 1/Vmax with
+# slope Km/Vmax; 3% noise in v gives 1/v an error bar proportional to 1/v,
+# so the lowest [S] point scatters ~4x more than the highest.
+exact = fit_lineweaver_burk(S_samples, v_exact)
+np.testing.assert_allclose([exact.Vmax, exact.Km], [Vmax, Km], rtol=1e-8)
+assert abs(fit.Vmax - Vmax) / Vmax < 0.15 and abs(fit.Km - Km) / Km < 0.25
+spread = trials.std(axis=0)
+assert spread[0] > 3 * spread[-1]

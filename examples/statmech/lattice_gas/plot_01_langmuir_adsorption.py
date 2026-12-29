@@ -16,6 +16,7 @@ binding strengths.
 import matplotlib.pyplot as plt
 import numpy as np
 
+from chemistrykit.constants import K_B
 from chemistrykit.statmech import LatticeGasAdsorption
 
 nitrogen_mass = 28.0 * 1.66053906660e-27  # kg
@@ -61,3 +62,14 @@ plt.show()
 
 for model, label in [(weak, "weak"), (strong, "strong")]:
     print(f"{label:6s} binding: P0 = {model.p_half():.3e} Pa, theta(1 bar) = {float(model.coverage(1.0e5)):.4f}")
+
+# %%
+# Check
+# -----
+# Every isotherm is theta = x/(1 + x) in x = P/P0, half covered at P0, and
+# binding stronger by dE lowers P0 by exp(dE/k_BT).
+for model in (weak, strong):
+    P0 = model.p_half()
+    np.testing.assert_allclose(model.coverage(P), (P / P0) / (1 + P / P0), rtol=1e-10)
+    np.testing.assert_allclose(model.coverage(P0), 0.5, rtol=1e-12)
+np.testing.assert_allclose(weak.p_half() / strong.p_half(), np.exp((4.0e-20 - 1.5e-20) / (K_B * 298.15)), rtol=1e-10)

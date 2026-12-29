@@ -58,3 +58,12 @@ axes[1].set_title("Radical concentration relaxes to SSA")
 axes[1].legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The radical concentration settles at sqrt(f kd [I]/kt), and
+# Rp = kp [M] sqrt(f kd [I]/kt) grows as sqrt([I]).
+np.testing.assert_allclose(R_ss, np.sqrt(f * kd * I0 / kt), rtol=1e-12)
+np.testing.assert_allclose(R_numeric_final, R_ss, rtol=0.01)
+np.testing.assert_allclose(Rp_values / np.sqrt(I_values), Rp_values[0] / np.sqrt(I_values[0]), rtol=1e-12)

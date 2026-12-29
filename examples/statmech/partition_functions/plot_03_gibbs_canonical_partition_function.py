@@ -81,3 +81,15 @@ print(f"U = {tf.U:.1f} J/mol, S = {tf.S:.2f} J/(mol K), Cv = {tf.Cv:.2f} J/(mol 
 print(f"max |A_numeric - A_closed| / (k_B Theta) = {np.max(np.abs(A - mode.helmholtz_free_energy(T, N=1.0))) / (K_B * theta):.2e}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# A = -kT ln Q, U = kT^2 d ln Q/dT, S = (U - A)/T and C_V = dU/dT from the
+# direct sum over states agree with the harmonic-oscillator closed forms.
+scale = K_B * theta
+np.testing.assert_allclose(A / scale, mode.helmholtz_free_energy(T, N=1.0) / scale, atol=1e-8)
+np.testing.assert_allclose(U / scale, mode.internal_energy(T, N=1.0) / scale, atol=1e-4)
+np.testing.assert_allclose(S / K_B, mode.entropy(T, N=1.0) / K_B, atol=1e-4)
+np.testing.assert_allclose(Cv[1:-1] / K_B, mode.heat_capacity_v(T[1:-1], N=1.0) / K_B, atol=2e-3)
+np.testing.assert_allclose(tf.A, tf.U - 298.15 * tf.S, rtol=1e-10)

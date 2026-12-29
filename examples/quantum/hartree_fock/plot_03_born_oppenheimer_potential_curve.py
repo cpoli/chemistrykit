@@ -76,3 +76,13 @@ ax2.legend(fontsize=8)
 fig2.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# U(R) has a bound minimum, and the two isotopologues share it: their
+# zero-point energies differ only by sqrt(mu_D2+/mu_H2+).
+assert 0 < i_min < len(R) - 1 and total[i_min] < total[-1]
+zpe_ratio = np.sqrt((deuteron_mass / 2.0) / (PROTON_MASS / 2.0))
+np.testing.assert_allclose(zpe_ratio, 1.4134, rtol=1e-3)
+assert 80e-12 < R_e < 160e-12 and k > 0

@@ -63,3 +63,13 @@ print(f"r_min = {lj.r_min:.3f} angstrom, U(r_min)/k_B = {float(lj.energy(lj.r_mi
 print(f"U(sigma) = {float(lj.energy(sigma_A)):.1e} K, force at r_min = {float(lj.force_scalar(lj.r_min)):.1e}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# U = 0 at r = sigma; the minimum, U = -epsilon with zero force, is at
+# r_min = 2^(1/6) sigma.
+np.testing.assert_allclose(lj.r_min, 2 ** (1 / 6) * sigma_A, rtol=1e-12)
+np.testing.assert_allclose(lj.energy(lj.r_min), -epsilon_K, rtol=1e-12)
+assert abs(lj.energy(sigma_A)) < 1e-10 and abs(lj.force_scalar(lj.r_min)) < 1e-10
+np.testing.assert_allclose(lj.energy(r), repulsion + attraction, rtol=1e-12)

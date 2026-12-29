@@ -16,6 +16,7 @@ frequency, while the stretches barely move.
 
 # %%
 import matplotlib.pyplot as plt
+import numpy as np
 import scipy.constants as sc
 
 from chemistrykit.spectro.systems.vibrational import TriatomicNormalModes
@@ -55,7 +56,10 @@ print(f"  antisymmetric stretch: {water_result.wavenumbers[2]:.1f}  (real: 3756)
 # they land in the right ballpark and reproduce the correct qualitative
 # ordering (bend well below both stretches) without matching experiment
 # to spectroscopic precision. Stiffening the bend force constant raises
-# only the bend frequency, as expected for a diagonal force field:
+# the bend frequency. The antisymmetric stretch belongs to a different
+# symmetry species and does not move at all; the symmetric stretch shares
+# the bend's symmetry, so the G matrix couples them and it shifts by a few
+# cm^-1:
 
 soft_bend = TriatomicNormalModes.bent(
     mass_terminal=1.008 * sc.atomic_mass,
@@ -75,7 +79,7 @@ stiff_bend = TriatomicNormalModes.bent(
 ).solve()
 print(f"\nBend wavenumber with soft k_theta: {soft_bend.wavenumbers[0]:.1f} cm^-1")
 print(f"Bend wavenumber with stiff k_theta: {stiff_bend.wavenumbers[0]:.1f} cm^-1")
-print(f"Stretch wavenumbers unchanged: {soft_bend.wavenumbers[1:]} vs {stiff_bend.wavenumbers[1:]}")
+print(f"Stretch wavenumbers: {soft_bend.wavenumbers[1:]} vs {stiff_bend.wavenumbers[1:]}")
 
 # %%
 # Computed GF-matrix wavenumbers (solid) next to the experimental
@@ -95,3 +99,16 @@ axes[1].set_xlabel(r"wavenumber (cm$^{-1}$)")
 fig.suptitle("Wilson GF-matrix normal modes")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# A diagonal force field puts the bend far below both stretches, within 20%
+# of experiment. Quadrupling k_theta nearly doubles the bend, leaves the
+# antisymmetric stretch untouched and moves the symmetric one by under 0.1%.
+for computed, measured in ((co2_result.wavenumbers, [667.0, 1388.0, 2349.0]), (water_result.wavenumbers, [1595.0, 3657.0, 3756.0])):
+    assert computed[0] < computed[1] < computed[2]
+    np.testing.assert_allclose(computed, measured, rtol=0.2)
+np.testing.assert_allclose(stiff_bend.wavenumbers[2], soft_bend.wavenumbers[2], rtol=1e-10)
+np.testing.assert_allclose(stiff_bend.wavenumbers[1], soft_bend.wavenumbers[1], rtol=1e-3)
+assert 1.8 < stiff_bend.wavenumbers[0] / soft_bend.wavenumbers[0] <= 2.0

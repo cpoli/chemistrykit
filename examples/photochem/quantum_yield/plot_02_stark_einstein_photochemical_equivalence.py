@@ -40,3 +40,10 @@ Phi = photochemical_quantum_yield(0.4 * n_photons[1:], n_photons[1:])
 print("Quantum yield at every exposure:", np.round(Phi, 6))
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Product per absorbed photon is constant: Phi = 0.4 at every exposure,
+# never above the Stark-Einstein limit of 1.
+np.testing.assert_allclose(Phi, 0.4, rtol=1e-12)

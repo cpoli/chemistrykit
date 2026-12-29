@@ -71,3 +71,14 @@ axes[2].legend()
 
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# v(Km) = Vmax/2; a competitive inhibitor moves the half-rate point to
+# Km(1 + I/Ki); a noncompetitive one scales Vmax by 1/(1 + I/Ki).
+np.testing.assert_allclose(michaelis_menten_rate(Km, Vmax, Km), Vmax / 2, rtol=1e-12)
+np.testing.assert_allclose(competitive_inhibition_rate(Km * (1 + 3.0 / 1.0), I=3.0, Vmax=Vmax, Km=Km, Ki=1.0), Vmax / 2, rtol=1e-12)
+np.testing.assert_allclose(noncompetitive_inhibition_rate(S, I=3.0, Vmax=Vmax, Km=Km, Ki=1.0), michaelis_menten_rate(S, Vmax, Km) / (1 + 3.0 / 1.0), rtol=1e-12)
+S_t = result.concentration("S")
+assert np.all(np.diff(S_t) <= 0) and S_t[-1] < 0.05 * S_t[0]

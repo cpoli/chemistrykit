@@ -44,3 +44,14 @@ for C in (0.01, 0.05, 0.10):
     print(f"C = {C:.2f} M: beta(pKa) = {float(buffer_capacity(pKa, C, 10**-pKa)):.5f}, ln10*C/4 = {np.log(10) * C / 4:.5f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Between the water-dominated extremes, beta peaks at pH = pKa with height
+# ln(10) C/4 (plus water's small share).
+buffer_region = (pH > 3.0) & (pH < 6.5)
+for C in (0.01, 0.05, 0.10):
+    beta = buffer_capacity(pH[buffer_region], C=C, Ka=10**-pKa)
+    assert abs(pH[buffer_region][np.argmax(beta)] - pKa) < 0.05
+    np.testing.assert_allclose(float(buffer_capacity(pKa, C, 10**-pKa)), np.log(10) * C / 4, rtol=0.01)

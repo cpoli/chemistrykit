@@ -61,3 +61,13 @@ axes[1].legend()
 fig.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Sackur-Tetrode matches the tabulated noble-gas entropies to 0.1 J/(mol K)
+# (they have no rotation or vibration); S grows by 3/2 R ln m with mass and
+# by 5/2 R ln T at constant P.
+np.testing.assert_allclose(S_st, S_exp, atol=0.1)
+np.testing.assert_allclose(S_st - S_st[0], 1.5 * R * np.log(masses / masses[0]), rtol=1e-10)
+np.testing.assert_allclose(S_T, S_T[0] + 2.5 * R * np.log(T / T[0]), rtol=1e-10)

@@ -62,3 +62,15 @@ axes[1].set_title("Spinodals and critical points (dots)")
 axes[1].legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# phi_c = 1/(1 + sqrt N) and chi_c = (1 + 1/sqrt N)^2/2, the minimum of the
+# spinodal; chi_c -> 1/2 for long chains.
+for Nv in (10, 100, 1000):
+    pc, cc = flory_huggins_critical_point(Nv)
+    np.testing.assert_allclose([pc, cc], [1 / (1 + np.sqrt(Nv)), 0.5 * (1 + 1 / np.sqrt(Nv)) ** 2], rtol=1e-12)
+    chi_s = flory_huggins_spinodal_chi(phi_s, Nv)
+    np.testing.assert_allclose(chi_s.min(), cc, rtol=1e-4)
+assert abs(flory_huggins_critical_point(10**6)[1] - 0.5) < 2e-3

@@ -60,3 +60,15 @@ for row, field in enumerate((7.05, 14.1)):
 fig.suptitle("NMR resonance: Hz separations scale with B0, chemical shifts do not")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# nu = gamma B0/2pi: a 9.40 T magnet is a 400 MHz proton spectrometer, and
+# 13C resonates at a quarter of that. Shifts in ppm do not depend on B0.
+np.testing.assert_allclose(larmor_frequency(gamma_h, 9.40) / 1e6, 400.2, atol=0.5)
+np.testing.assert_allclose(gamma_c13 / gamma_h, 0.2515, atol=1e-3)
+for field in (7.05, 14.1):
+    ref = larmor_frequency(gamma_h, field)
+    shifts = chemical_shift_ppm(np.array([ref * (1.0 + d * 1e-6) for d in shifts_true.values()]), ref)
+    np.testing.assert_allclose(shifts, list(shifts_true.values()), atol=1e-9)

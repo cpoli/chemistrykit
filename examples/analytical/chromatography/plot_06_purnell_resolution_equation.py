@@ -61,3 +61,15 @@ axes[1].set_title(r"$R_s$ grows only as $\sqrt{N}$")
 axes[1].legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Purnell's Rs = (sqrt(N)/4)((alpha - 1)/alpha)(k2/(1 + k2)) matches the
+# resolution from the peak widths; doubling N buys only sqrt(2), while
+# raising alpha from 1.05 to 1.10 almost doubles Rs.
+for N, alpha in cases.values():
+    _, _, Rs_direct, k2 = peaks(N, alpha)
+    np.testing.assert_allclose(purnell_resolution(N, alpha, k2), Rs_direct, rtol=0.05)
+np.testing.assert_allclose(purnell_resolution(10000.0, 1.05, 4.2) / purnell_resolution(5000.0, 1.05, 4.2), np.sqrt(2), rtol=1e-12)
+assert purnell_resolution(5000.0, 1.10, 4.4) > 1.8 * purnell_resolution(5000.0, 1.05, 4.2)

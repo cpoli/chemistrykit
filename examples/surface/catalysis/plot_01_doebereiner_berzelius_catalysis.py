@@ -19,6 +19,7 @@ catalyst is used again and again, never used up.
 import matplotlib.pyplot as plt
 import numpy as np
 
+from chemistrykit.constants import R
 from chemistrykit.surface.systems.catalysis import compare_catalyzed_rate, turnover_number
 
 T = 293.15  # room temperature, K
@@ -61,3 +62,12 @@ axes[1].set_title("Berzelius: the catalyst is not consumed")
 axes[1].legend(loc="center right")
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The catalyst multiplies k by (A_c/A_u) e^((Ea_u - Ea_c)/RT), and the same
+# 1 umol of Pt turns over ~10^4 times while the H2 is used up.
+np.testing.assert_allclose(comparison.rate_enhancement, 1e9 / 1e11 * np.exp((170e3 - 60e3) / (R * T)), rtol=1e-10)
+np.testing.assert_allclose(ton[-1], n_H2_0 / n_Pt * (1 - np.exp(-5.0)), rtol=1e-10)
+assert n_H2_uncat[-1] / n_H2_0 > 0.999

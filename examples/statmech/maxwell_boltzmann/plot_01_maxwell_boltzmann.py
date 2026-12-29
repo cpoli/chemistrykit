@@ -12,6 +12,7 @@ distribution's shape.
 import matplotlib.pyplot as plt
 import numpy as np
 
+from chemistrykit.constants import K_B
 from chemistrykit.statmech import MaxwellBoltzmannSpeedDistribution
 
 mass = 6.63e-26  # argon-like, kg
@@ -40,3 +41,13 @@ print(f"v_p : v_bar : v_rms = 1 : {vbar / vp:.4f} : {vrms / vp:.4f}")
 print(f"expected             = 1 : {np.sqrt(8.0 / np.pi) / np.sqrt(2.0):.4f} : {np.sqrt(3.0) / np.sqrt(2.0):.4f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# v_p : v_bar : v_rms = sqrt(2) : sqrt(8/pi) : sqrt(3) in units of
+# sqrt(kT/m), and the speed pdf is normalized.
+unit = np.sqrt(K_B * 298.15 / mass)
+np.testing.assert_allclose([vp, vbar, vrms], np.array([np.sqrt(2.0), np.sqrt(8.0 / np.pi), np.sqrt(3.0)]) * unit, rtol=1e-10)
+v_wide = np.linspace(0.0, 10.0 * vp, 20001)
+np.testing.assert_allclose(np.trapezoid(dist.pdf(v_wide), v_wide), 1.0, rtol=1e-6)

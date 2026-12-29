@@ -63,3 +63,13 @@ axes[-1].set_ylabel("detector signal")
 axes[-1].set_title("Outlet chromatogram")
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Each band moves at u/(1 + k), so it leaves at t_R = t0(1 + k) and the
+# retention factor read back from the chromatogram is the band's own k.
+for (k, _), tr in zip(pigments.values(), tR, strict=True):
+    np.testing.assert_allclose(retention_factor(tr, t0), k, rtol=1e-12)
+peaks = [t[np.argmax(np.where(np.abs(t - tr) < 1.0, trace, 0.0))] for tr in tR]
+np.testing.assert_allclose(peaks, tR, atol=2 * (t[1] - t[0]))

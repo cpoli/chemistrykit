@@ -93,3 +93,13 @@ energy = np.array(traces["rigid bonds (SHAKE)"]["energy"])
 print(f"SHAKE run: largest energy change {np.max(np.abs(energy - energy[0])):.1e} (total energy {energy[0]:.3f})")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The stiff springs break Verlet's stability limit omega dt < 2 and blow up;
+# SHAKE holds the bonds at r0 and keeps the energy within a few percent.
+assert 2 * np.pi / bond_period * dt > 2
+assert np.any(np.isnan(traces["flexible (stiff springs)"]["bond"]))
+assert np.max(np.abs(rigid_bonds - r0)) < 1e-6
+assert not np.any(np.isnan(energy)) and np.max(np.abs(energy - energy[0])) < 0.05 * abs(energy[0])

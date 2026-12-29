@@ -50,3 +50,13 @@ for Ca, alpha in zip(Ca_values[::20], alpha_exact[::20], strict=True):
     print(f"Ca = {Ca:.1e} M: alpha = {alpha:.4f}, alpha^2 Ca/(1-alpha) = {alpha**2 * Ca / (1 - alpha):.3e}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Down to 1e-4 M the exact degree of dissociation keeps Ostwald's
+# alpha^2 Ca/(1 - alpha) equal to Ka; on dilution alpha tends to 1.
+dilute_enough = Ca_values >= 1e-4
+np.testing.assert_allclose((alpha_exact**2 * Ca_values / (1 - alpha_exact))[dilute_enough], Ka, rtol=0.01)
+np.testing.assert_allclose(alpha_exact[dilute_enough], alpha_ostwald[dilute_enough], rtol=0.01)
+assert np.all(np.diff(alpha_exact) < 0) and alpha_exact[0] > 0.9

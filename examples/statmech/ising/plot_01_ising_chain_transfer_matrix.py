@@ -62,3 +62,14 @@ axes[2].set_title("Smooth heat capacity: no transition")
 fig.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Z_N = tr T^N equals the brute-force sum; at h = 0 the chain has m = 0 at
+# every T > 0, xi = -1/ln tanh K and c/k_B = K^2 sech^2 K, all smooth.
+np.testing.assert_allclose(Ising1D(J, h_check).partition_function(T_check, N), Z_exact, rtol=1e-10)
+assert all(abs(chain.magnetization(t)) < 1e-12 for t in (25.0, 100.0, 300.0))
+K = J / (K_B * T)
+np.testing.assert_allclose(chain.correlation_length(T), -1.0 / np.log(np.tanh(K)), rtol=1e-10)
+np.testing.assert_allclose(chain.heat_capacity_per_spin(T) / K_B, K**2 / np.cosh(K) ** 2, rtol=1e-6)

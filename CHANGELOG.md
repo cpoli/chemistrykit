@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Every gallery example now ends with a `Check` cell that asserts its
+  result against a closed form or a textbook value, so a docs build fails
+  when an example shows the wrong chemistry (before, 30 of 240 examples
+  asserted anything). Five example texts that overstated a result were
+  corrected (H2+ LCAO levels, the water bend/stretch coupling, the
+  thermal-wavelength ratio at 1 bar, the Flory/de Gennes size gap, and the
+  fuel burned in the chain-branching example).
 - Building the documentation runs only the new gallery examples and those that ran code
   changed since; the other plots are reused.
 - CI runs only the tests affected by a push or pull request (`docs/affected_tests.py`),

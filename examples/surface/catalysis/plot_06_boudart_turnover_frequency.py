@@ -58,3 +58,12 @@ axes[1].set_ylabel("TOF (1/s)")
 axes[1].set_title("Per active site: Boudart's turnover frequency")
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Rate per gram scales with dispersion, but the TOF per surface site is the
+# metal's own; TON = TOF x time.
+np.testing.assert_allclose(tofs, [2.0, 2.0, 0.3], rtol=1e-12)
+np.testing.assert_allclose(rate_per_gram[1] / rate_per_gram[0], 10.0, rtol=1e-12)
+np.testing.assert_allclose(turnover_number(converted, sites), 2.0 * 10 * 3600, rtol=1e-12)

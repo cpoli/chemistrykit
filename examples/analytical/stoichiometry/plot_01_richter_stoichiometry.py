@@ -55,3 +55,18 @@ for f in (0.15, 0.20, 0.30, 0.40):
     print(f"x(N2) = {f:.2f}: limiting reagent {limiting_reagent('N2 + H2 -> NH3', moles)}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# C3H8 + 5 O2 -> 3 CO2 + 4 H2O; 1000 g H2SO4 needs 2 x 1000/98.08 mol NaOH
+# (815.6 g); NH3 peaks at 2 mol for the 1:3 feed, with N2 limiting below it
+# and H2 above it.
+eq = balance_equation("C3H8 + O2 -> CO2 + H2O")
+assert eq.reactants == {"C3H8": 1, "O2": 5} and eq.products == {"CO2": 3, "H2O": 4}
+np.testing.assert_allclose(grams[0], 2000.0 / molar_mass("H2SO4") * molar_mass("NaOH"), rtol=1e-12)
+assert abs(grams[0] - 815.6) < 0.5
+np.testing.assert_allclose(max(nh3), 2.0, rtol=1e-3)
+assert abs(f_N2[np.argmax(nh3)] - 0.25) < 0.01
+assert limiting_reagent("N2 + H2 -> NH3", {"N2": 0.6, "H2": 3.4}) == "N2"
+assert limiting_reagent("N2 + H2 -> NH3", {"N2": 1.6, "H2": 2.4}) == "H2"

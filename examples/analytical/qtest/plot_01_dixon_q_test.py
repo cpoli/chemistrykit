@@ -35,3 +35,15 @@ for n in range(3, 11):
 close_replicates = [24.51, 24.55, 24.48, 24.53, 24.62]
 result = dixon_q_test(close_replicates, confidence=0.90)
 print(f"\nCloser data set: Q={result.Q_statistic:.4f}, Q_crit={result.Q_critical:.4f}, reject={result.reject}")
+
+# %%
+# Check
+# -----
+# Q = gap/range = (25.10 - 24.55)/(25.10 - 24.48) = 0.887, above Q_crit
+# even at 99%; Q_crit rises with confidence and falls with n; the closer
+# value is retained.
+assert abs(dixon_q_test(replicates).Q_statistic - 0.55 / 0.62) < 1e-9
+assert all(dixon_q_test(replicates, confidence=c).reject for c in (0.90, 0.95, 0.99))
+assert Q_CRITICAL_TABLE[5][0.90] < Q_CRITICAL_TABLE[5][0.95] < Q_CRITICAL_TABLE[5][0.99]
+assert all(Q_CRITICAL_TABLE[n + 1][0.95] < Q_CRITICAL_TABLE[n][0.95] for n in range(3, 10))
+assert not result.reject

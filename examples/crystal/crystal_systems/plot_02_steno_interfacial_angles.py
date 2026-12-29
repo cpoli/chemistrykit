@@ -59,3 +59,11 @@ for ax, distances, title in (
     ax.axis("off")
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The cubic interfacial angles are fixed: 90, 54.74, 70.53, 45 and 35.26
+# degrees, whatever the face sizes.
+angles = [interplanar_angle_cubic(h1, h2) for h1, h2, _ in pairs]
+np.testing.assert_allclose(angles, [90.0, 54.7356, 70.5288, 45.0, 35.2644], atol=1e-4)

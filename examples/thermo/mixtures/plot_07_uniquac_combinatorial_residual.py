@@ -51,3 +51,13 @@ x_az, P_az = full.azeotrope()
 print(f"full model azeotrope: x_ethanol = {x_az:.3f} at {P_az:.1f} kPa")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Same-size molecules with no energy differences mix ideally (gamma = 1);
+# both parts vanish at infinite dilution of the other species (ln gamma_i
+# -> 0 as x_i -> 1); at the azeotrope y = x.
+np.testing.assert_allclose(same.activity_coefficients(0.3), 1.0, atol=1e-12)
+assert abs(np.log(g1[-1])) < 1e-3 and abs(np.log(g2[0])) < 1e-3
+np.testing.assert_allclose(float(full.vapor_composition(x_az)), x_az, atol=1e-6)

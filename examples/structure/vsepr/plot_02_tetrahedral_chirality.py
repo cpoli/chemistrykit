@@ -92,3 +92,14 @@ plot_molecule_3d(mirror_molecule, ax=ax2)
 ax2.set_title("Mirror image (the other enantiomer)")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# All six angles are tetrahedral; a proper rotation leaves the signed
+# volume unchanged and a reflection reverses it exactly.
+for i in range(1, 5):
+    for j in range(i + 1, 5):
+        np.testing.assert_allclose(molecule.bond_angle(i, 0, j), 109.4712, atol=1e-4)
+np.testing.assert_allclose(rotated_handedness, original_handedness, rtol=1e-12)
+np.testing.assert_allclose(mirror_handedness, -original_handedness, rtol=1e-12)

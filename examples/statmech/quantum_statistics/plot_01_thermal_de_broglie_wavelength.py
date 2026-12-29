@@ -49,7 +49,7 @@ fig.tight_layout()
 
 # %%
 # At room temperature Lambda is a small fraction of an angstrom for any
-# molecule, some 100-1000 times smaller than the ~34 angstrom spacing of a
+# molecule, some 50-200 times smaller than the ~34 angstrom spacing of a
 # gas at 1 bar -- the quantitative reason classical translational
 # statistics work. An electron's wavelength, by contrast, is comparable to
 # that spacing, and much larger than the spacing in a metal.
@@ -61,3 +61,16 @@ for name, (mass, _) in species.items():
     print(f"{name:8s}: Lambda = {lam * 1e10:8.3f} angstrom, spacing / Lambda = {d / lam:8.1f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Lambda = h/sqrt(2 pi m k_B T); at 298 K and 1 bar molecules are spaced
+# about 34 angstrom apart, tens to hundreds of times Lambda, while an
+# electron's Lambda is comparable to that spacing.
+for mass, _ in species.values():
+    np.testing.assert_allclose(thermal_de_broglie_wavelength(mass, T_room), sc.h / np.sqrt(2 * np.pi * mass * K_B * T_room), rtol=1e-10)
+assert abs(d * 1e10 - 34.5) < 0.5
+for name in ("He", "H2", "N2", "Ar"):
+    assert d / thermal_de_broglie_wavelength(species[name][0], T_room) > 40
+assert 0.5 < d / thermal_de_broglie_wavelength(sc.m_e, T_room) < 2

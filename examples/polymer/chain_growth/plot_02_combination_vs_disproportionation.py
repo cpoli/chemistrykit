@@ -76,4 +76,14 @@ axes[1].legend()
 plt.tight_layout()
 plt.show()
 
-assert np.isclose(D_dispro / D_comb, 2.0, rtol=1e-6)
+# %%
+# Check
+# -----
+# Each termination event makes two dead chains by disproportionation and one
+# by combination, so D doubles and Xn halves: Xn = 2 nu versus nu.
+np.testing.assert_allclose(D_dispro / D_comb, 2.0, rtol=1e-6)
+np.testing.assert_allclose(results["combination"].concentration("I"), results["disproportionation"].concentration("I"), rtol=1e-12)
+for mode, factor in (("combination", 2.0), ("disproportionation", 1.0)):
+    res = results[mode]
+    Xn_sim = (M0 - res.concentration("M")[-1]) / res.concentration("D")[-1]
+    np.testing.assert_allclose(Xn_sim, factor * nu, rtol=0.05)

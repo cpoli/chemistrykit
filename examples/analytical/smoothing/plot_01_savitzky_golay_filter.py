@@ -56,3 +56,14 @@ axes[1].set_title("Differentiation")
 axes[1].legend(fontsize=8)
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The 5-point quadratic weights are (-3, 12, 17, 12, -3)/35. A local cubic
+# keeps the narrow peak's height that a moving average flattens, and cuts
+# the noise in both the signal and its derivative.
+np.testing.assert_allclose(savitzky_golay_coefficients(5, 2) * 35, [-3, 12, 17, 12, -3], atol=1e-10)
+assert clean[i_peak] - moving_avg[i_peak] > 3 * abs(sg[i_peak] - clean[i_peak])
+assert np.std(sg - clean) < 0.5 * np.std(noisy - clean)
+assert np.std(d_sg - d_clean) < 0.2 * np.std(np.gradient(noisy, dx) - d_clean)

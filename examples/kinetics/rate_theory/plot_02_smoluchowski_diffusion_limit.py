@@ -24,6 +24,7 @@ the solvent's viscosity.
 import matplotlib.pyplot as plt
 import numpy as np
 
+from chemistrykit.constants import NA, R
 from chemistrykit.kinetics.systems.rate_theory import (
     diffusion_limited_rate_constant,
     smoluchowski_rate_constant,
@@ -66,3 +67,13 @@ for name, kv in zip(names, k_solvent, strict=True):
 
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# k_D = 4 pi D R* N_A; the transient is exactly 2 k_D at t = R*^2/(pi D);
+# Stokes-Einstein turns k_D into 8RT/(3 eta), ~7e9 L/(mol s) in water.
+np.testing.assert_allclose(kD, 4 * np.pi * D * R_contact * NA, rtol=1e-12)
+np.testing.assert_allclose(smoluchowski_transient_rate_constant(D, R_contact, R_contact**2 / (np.pi * D)), 2 * kD, rtol=1e-12)
+np.testing.assert_allclose(k_solvent, 8 * R * 298.15 / (3 * np.array(list(solvents.values()))) * 1000, rtol=1e-12)
+assert 5e9 < k_solvent[names.index("water")] < 1e10

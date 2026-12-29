@@ -55,3 +55,12 @@ axes[1].set_title("Dilution test: real molecules keep their size")
 axes[1].legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# A covalent macromolecule has eta_sp/c = Km M at every dilution; a
+# dissociating aggregate's eta_sp/c falls as the solution is diluted.
+np.testing.assert_allclose(eta_macro, Km * 1e5, rtol=1e-12)
+assert np.all(np.diff(eta_colloid) > 0)
+np.testing.assert_allclose(staudinger_specific_viscosity(1.0, M, Km), Km * M, rtol=1e-12)

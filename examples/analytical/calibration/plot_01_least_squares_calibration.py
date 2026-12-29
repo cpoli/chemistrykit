@@ -63,3 +63,14 @@ axes[2].set_ylabel("residual")
 axes[2].set_title("Residuals about the line")
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Legendre's least squares: S(m) is smallest at the fitted slope, the
+# residuals of a line with intercept sum to zero, and the fit lands close
+# to the true slope.
+np.testing.assert_allclose([cal.slope, cal.intercept], np.polyfit(concentration, signal, 1), rtol=1e-10)
+assert abs(trial_slopes[np.argmin(S)] - cal.slope) <= trial_slopes[1] - trial_slopes[0]
+assert abs(residuals.sum()) < 1e-10
+assert abs(cal.slope - true_slope) / true_slope < 0.05

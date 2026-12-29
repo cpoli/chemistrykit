@@ -47,3 +47,14 @@ ax.set_title(r"Mark-Houwink: $[\eta] = K M^a$")
 ax.legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Flory-Fox gives a = 3 nu - 1: 0.5 in a theta solvent and 0.8 in a good
+# one, and the log-log fit recovers both exponents.
+np.testing.assert_allclose([mark_houwink_exponent_from_flory(0.5), mark_houwink_exponent_from_flory(0.6)], [0.5, 0.8], rtol=1e-12)
+rng_check = np.random.default_rng(0)
+for K, a in cases.values():
+    eta = mark_houwink_intrinsic_viscosity(M, K, a) * (1 + 0.03 * rng_check.standard_normal(M.size))
+    assert abs(fit_mark_houwink(M, eta)[1] - a) < 0.03

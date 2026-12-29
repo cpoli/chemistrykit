@@ -56,3 +56,14 @@ for name, (Ksp, p, q) in salts.items():
     print(f"{plain:22s}: Ksp = {Ksp:.1e}, s = {s:.3e} M, Ksp from s = {ksp_from_molar_solubility(s, p, q):.2e}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# s = (Ksp/p^p q^q)^(1/(p+q)) round-trips exactly, and Ag2CrO4 is more
+# soluble than AgCl despite its smaller Ksp.
+for Ksp, p, q in salts.values():
+    s = molar_solubility_from_ksp(Ksp, p, q)
+    np.testing.assert_allclose(s, (Ksp / (p**p * q**q)) ** (1 / (p + q)), rtol=1e-10)
+    np.testing.assert_allclose(ksp_from_molar_solubility(s, p, q), Ksp, rtol=1e-10)
+assert molar_solubility_from_ksp(1.1e-12, 2, 1) > molar_solubility_from_ksp(1.8e-10, 1, 1)

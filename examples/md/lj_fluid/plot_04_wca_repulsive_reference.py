@@ -82,3 +82,12 @@ print(f"first-peak height: full LJ {g_full.max():.2f}, WCA reference {g_wca.max(
 print(f"largest pointwise difference in g(r): {np.max(np.abs(g_full - g_wca)):.2f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# WCA: in the dense liquid the repulsive reference alone reproduces the full
+# Lennard-Jones g(r) closely, peak height included.
+np.testing.assert_allclose(u0 + w, u, atol=1e-12)
+np.testing.assert_allclose(g_wca.max(), g_full.max(), rtol=0.1)
+assert np.max(np.abs(g_full - g_wca)) < 0.35

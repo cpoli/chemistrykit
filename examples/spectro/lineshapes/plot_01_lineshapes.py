@@ -64,3 +64,16 @@ ax.set_title(f"Lineshapes at matched FWHM = {fwhm:.0f}")
 ax.legend()
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Unit-area profiles with peak heights 2 sqrt(ln2/pi)/FWHM (Gaussian) and
+# 2/(pi FWHM) (Lorentzian); the Voigt FWHM follows Olivero's
+# 0.5346 fL + sqrt(0.2166 fL^2 + fG^2).
+np.testing.assert_allclose(np.max(g), 2 * np.sqrt(np.log(2) / np.pi) / fwhm, rtol=1e-6)
+np.testing.assert_allclose(np.max(lorentz), 2 / (np.pi * fwhm), rtol=1e-6)
+np.testing.assert_allclose([area_g, area_l, area_v], 1.0, rtol=1e-3)
+above = x[v >= v.max() / 2]
+np.testing.assert_allclose(above[-1] - above[0], 0.5346 * fwhm + np.sqrt(0.2166 * fwhm**2 + fwhm**2), rtol=0.01)
+assert ratio > 1e3

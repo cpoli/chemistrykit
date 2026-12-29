@@ -64,3 +64,13 @@ fig.tight_layout()
 print(f"kinetic-energy standard deviation: Berendsen {result.kinetic_energy.std():.2f}, canonical {k_bar * np.sqrt(2 / nf):.2f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Weak coupling relaxes T as T0 + (T_start - T0) e^(-t/tau) in a dilute gas,
+# and in the liquid it squeezes the kinetic-energy spread well below the
+# canonical K_bar sqrt(2/N_f).
+assert np.max(np.abs(axes[0].get_lines()[4].get_ydata() - axes[0].get_lines()[5].get_ydata())) < 0.1
+assert result.kinetic_energy.std() < 0.7 * k_bar * np.sqrt(2 / nf)
+assert abs(result.kinetic_energy.mean() - k_bar) < 0.02 * k_bar

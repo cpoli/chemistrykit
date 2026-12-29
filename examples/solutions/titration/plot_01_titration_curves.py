@@ -63,3 +63,14 @@ print(f"Strong-acid titration: numeric equivalence at {Vb_eq_strong * 1000.0:.3f
 print(f"Weak-acid titration: numeric equivalence at {Vb_eq_weak * 1000.0:.3f} mL, pH there > 7 (basic)")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Both titrations reach equivalence at CaVa/Cb = 50 mL; there the strong
+# acid gives pH 7 and acetic acid gives the acetate pH of about 8.7.
+np.testing.assert_allclose(strong.equivalence_volume(), Ca * Va / Cb, rtol=1e-12)
+step = Vb[1] - Vb[0]
+assert abs(Vb_eq_strong - Ca * Va / Cb) < 2 * step and abs(Vb_eq_weak - Ca * Va / Cb) < 2 * step
+assert abs(np.interp(Ca * Va / Cb, result_strong.Vb, result_strong.pH) - 7.0) < 0.5
+np.testing.assert_allclose(np.interp(Ca * Va / Cb, result_weak.Vb, result_weak.pH), 8.72, atol=0.1)

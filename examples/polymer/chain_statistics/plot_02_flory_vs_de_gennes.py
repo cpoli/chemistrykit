@@ -57,6 +57,16 @@ plt.show()
 # over two decades. But the right panel shows that 2% exponent gap is
 # not the whole story: since chain size is a power of `n`, the two
 # models' predicted sizes diverge further apart the longer the chain,
-# from a few percent at n~10 to well over 10% by n~10^4 -- a small
+# from about 3% at n~10 to about 10% by n~10^4 -- a small
 # difference in a critical exponent has an outsized effect precisely in
 # the long-chain limit where it is meant to apply.
+
+# %%
+# Check
+# -----
+# The exponents 3/5 and 0.588 differ by 2%, but the predicted sizes drift
+# apart steadily as n grows.
+log_slope = np.polyfit(np.log(n_values), np.log(R_de_gennes / R_flory), 1)[0]
+np.testing.assert_allclose(log_slope, 0.588 - 0.6, atol=1e-3)
+assert np.all(np.diff(np.abs(percent_difference)) > 0)
+assert abs(percent_difference[-1]) > 3 * abs(percent_difference[0])

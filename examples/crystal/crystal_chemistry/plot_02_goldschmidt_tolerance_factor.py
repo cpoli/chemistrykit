@@ -48,3 +48,13 @@ ax.set_title("Goldschmidt tolerance factor of perovskites")
 ax.legend(loc="lower right")
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# t = (r_A + r_O)/(sqrt(2)(r_B + r_O)) is close to 1 for every perovskite
+# here; larger A cations raise t past the cubic SrTiO3.
+for name, (r_a_i, r_b_i, _) in perovskites.items():
+    np.testing.assert_allclose(ts[name], (r_a_i + r_O) / (np.sqrt(2) * (r_b_i + r_O)), rtol=1e-12)
+    assert 0.9 < ts[name] < 1.1
+assert np.all(np.diff(goldschmidt_tolerance_factor(r_a, 60.5, r_O)) > 0)

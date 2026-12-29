@@ -18,6 +18,7 @@ and uses Faraday's law to estimate how much potassium a current yields.
 import matplotlib.pyplot as plt
 import numpy as np
 
+from chemistrykit.constants import FARADAY
 from chemistrykit.electrochem.systems.electrolysis import faradays_law_mass, minimum_applied_voltage_electrolytic
 from chemistrykit.electrochem.systems.standard_potentials import STANDARD_REDUCTION_POTENTIALS as T
 from chemistrykit.electrochem.systems.standard_potentials import cell_potential, is_spontaneous
@@ -55,3 +56,14 @@ ax.set_xlabel(r"$E^\circ$ (V vs. SHE)")
 ax.set_title("Davy's targets: K and Na near the bottom of the series")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Neither Zn nor Fe can reduce K+ or Na+; electrolysis of KCl needs at
+# least 2.93 + 1.36 = 4.29 V; 1 A for an hour gives 1.46 g of potassium.
+for metal in ("Zn2+/Zn", "Fe2+/Fe"):
+    for target in ("K+/K", "Na+/Na"):
+        assert not is_spontaneous(cell_potential(cathode=T[target], anode=T[metal]))
+np.testing.assert_allclose(minimum_applied_voltage_electrolytic(cell_potential(cathode=T["K+/K"], anode=T["Cl2/Cl-"])), 4.29, atol=0.01)
+np.testing.assert_allclose(mass_K, 3600.0 * 39.098 / FARADAY, rtol=1e-12)

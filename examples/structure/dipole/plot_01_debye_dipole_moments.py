@@ -70,3 +70,12 @@ ax2.set_title("Water's dipole depends on its shape")
 ax2.legend()
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Water's bond dipoles add to 1.85 D at 104.5 degrees (1.74 D at the ideal
+# tetrahedral angle) and cancel for a linear molecule; NH3 stays polar.
+np.testing.assert_allclose(mu_at_1045, 1.85, atol=0.02)
+np.testing.assert_allclose(moments["H2O (bent)"], 1.74, atol=0.02)
+assert mu[-1] < 1e-9 and moments["NH3 (pyramidal)"] > 0.5

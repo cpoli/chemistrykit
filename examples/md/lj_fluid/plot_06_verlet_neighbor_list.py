@@ -58,3 +58,13 @@ print(f"no-skin list first misses a pair after {next(k + 1 for k, m in enumerate
 print(f"skinned list first misses a pair after: {first_miss if first_miss else f'more than {n_steps}'} steps")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# A list with no skin misses pairs after one step; a 0.3 sigma skin stays
+# complete for more than ten steps while holding a fraction of the
+# N(N-1)/2 pairs.
+assert missed[0.0][0] > 0
+assert first_miss is None or first_miss > 10
+assert len(lists[0.3]) < 0.5 * n * (n - 1) // 2

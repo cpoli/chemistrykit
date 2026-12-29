@@ -68,3 +68,19 @@ axes[1].set_title("Constable plot: ln A rises with $E_a$")
 axes[1].legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# ln A = alpha + Ea/(R T_iso): the Constable slope returns T_iso, all the
+# catalysts have the same k at T_iso, and their ordering flips across it.
+assert abs(1.0 / (R * slope) - T_iso) / T_iso < 0.1
+for T, sign in ((450.0, -1), (T_iso, 0), (650.0, 1)):
+    ratios = [
+        compare_catalyzed_rate(ref_Ea, Ea, T, A_uncatalyzed=ref_A, A_catalyzed=np.exp(lnA)).rate_enhancement
+        for Ea, lnA in zip(Ea_series, lnA_series, strict=True)
+    ]
+    if sign == 0:
+        np.testing.assert_allclose(ratios, 1.0, rtol=1e-8)
+    else:
+        assert np.all(sign * np.diff(ratios) > 0)

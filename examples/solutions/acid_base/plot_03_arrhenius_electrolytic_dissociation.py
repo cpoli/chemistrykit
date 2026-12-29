@@ -50,3 +50,12 @@ for name, Ka in [("hydrocyanic acid", 6.2e-10), ("acetic acid", 1.8e-5), ("hydro
     print(f"{name:18s}: {acid.percent_dissociation():6.3f}% dissociated, i = {1 + acid.percent_dissociation() / 100:.4f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# alpha rises with Ka from about sqrt(Ka/Ca) for a weak acid (HCN: 8e-5) to
+# complete dissociation (i -> 2) for a strong one.
+assert np.all(np.diff(alpha) > 0)
+np.testing.assert_allclose(WeakAcid(Ca=Ca, Ka=6.2e-10).percent_dissociation() / 100, np.sqrt(6.2e-10 / Ca), rtol=0.01)
+assert alpha[-1] > 0.999

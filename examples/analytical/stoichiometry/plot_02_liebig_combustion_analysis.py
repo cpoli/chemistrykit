@@ -60,3 +60,13 @@ axes[1].legend()
 fig.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The combustion masses give C3H4O3, and molar mass 176 g/mol makes
+# ascorbic acid twice that, C6H8O6.
+assert formula == {"C": 3, "H": 4, "O": 3}
+assert n_units == 2
+for e in "CHO":
+    assert abs(measured[e] - true[e]) < 0.2

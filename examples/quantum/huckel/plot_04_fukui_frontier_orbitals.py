@@ -77,3 +77,16 @@ ax2.legend()
 fig2.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Naphthalene's HOMO has 2c^2 = 0.362 at the alpha carbons (1, 4, 5, 8),
+# 0.138 at the beta carbons and a node at the ring fusion; the LUMO of this
+# alternant hydrocarbon has the same densities, and each sums to 2.
+alpha_sites, beta_sites = [0, 3, 5, 8], [1, 2, 6, 7]
+np.testing.assert_allclose(homo_density[alpha_sites], 0.362, atol=1e-3)
+np.testing.assert_allclose(homo_density[beta_sites], 0.138, atol=1e-3)
+np.testing.assert_allclose(homo_density[[4, 9]], 0.0, atol=1e-12)
+np.testing.assert_allclose(lumo_density, homo_density, atol=1e-10)
+np.testing.assert_allclose(homo_density.sum(), 2.0, rtol=1e-12)

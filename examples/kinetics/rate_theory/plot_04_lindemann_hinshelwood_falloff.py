@@ -64,3 +64,12 @@ for m, k in zip(M_check, k_numeric, strict=True):
     print(f"[M] = {m:7.1f}: steady state {float(lh.rate_constant(m)):.4f}, integrated {k:.4f} s^-1")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# ``k_uni = k1 k2 [M]/(k_-1 [M] + k2)``: the full mechanism agrees, k_uni is
+# k_inf/2 at ``[M] = k2/k_-1``, and 1/k_uni = 1/k_inf + 1/(k1 [M]) is linear.
+np.testing.assert_allclose(k_numeric, lh.rate_constant(M_check), rtol=0.02)
+np.testing.assert_allclose(lh.rate_constant(lh.M_half), lh.k_inf / 2, rtol=1e-12)
+np.testing.assert_allclose(lh.inverse_rate_constant(M), 1 / lh.k_inf + 1 / (lh.k1 * M), rtol=1e-12)

@@ -75,3 +75,14 @@ print(f"peninsula tip near {T_tip - 273.15:.0f} degC; second limit at {T0 - 273.
 print(f"second-limit concentration {p2 / (R * T0):.3f} mol/m^3; wall-free limit 2 k_b / k_t = {2 * model.k_branch(T0) / 1.0e4:.3f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The two limits are the roots of k_t x c^2 - 2 k_b x c + k_w = 0 in the
+# concentration c = P/RT: they sum to 2 k_b/k_t and multiply to k_w/(k_t x).
+c1, c2 = p1 / (R * T0), p2 / (R * T0)
+np.testing.assert_allclose(c1 + c2, 2 * model.k_branch(T0) / 1.0e4, rtol=1e-8)
+np.testing.assert_allclose(c1 * c2, 100.0 / (1.0e4 / 3.0), rtol=1e-8)
+assert model.branching_factor(np.sqrt(p1 * p2), T0) > 0 > model.branching_factor(1.5 * p2, T0)
+assert np.all(np.diff(P2[mask] - P1[mask]) > 0)  # the window widens above the tip

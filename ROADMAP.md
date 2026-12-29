@@ -13,8 +13,9 @@ Evjen's sum gives 1.74757 for NaCl, and the Debye-Hückel limiting law
 gives γ± = 0.889 at I = 0.01. What is missing is mostly not numbers that
 are wrong. Three things are missing:
 
-- **Nothing checks the gallery.** No workflow runs it (item 1), and 210 of
-  the 240 examples assert nothing (item 2).
+- **Nothing runs the gallery.** No workflow builds it (item 1). Every
+  example now ends with a `Check` cell (formerly item 2, see Done), but
+  only a gallery build executes them.
 - **The release path has never run** (item 3).
 - **Canonical topics are missing.** The biggest gaps are a stiff solver
   for kinetics, Monte Carlo, Hartree-Fock for any molecule beyond H2 and
@@ -85,39 +86,10 @@ Update CONTRIBUTING.md and the CLAUDE.md "docs" note to match.
 - A PR that breaks one example fails in under 15 minutes.
 - gh-pages is deployed only by the workflow, from a committed tree.
 
-## 2. Give every example a `Check` cell
+## 2. Give every example a `Check` cell — **Done**
 
-**Why.** physicskit ends each example with a `# Check` cell that asserts
-the result against theory. Without one, an example can plot nonsense and
-the docs build still passes. 210 of the 240 chemistrykit examples assert
-nothing:
-
-| domain | examples with an assert |
-|:--|--:|
-| analytical, electrochem, kinetics, md, photochem, quantum, solutions, spectro, statmech | 0 of 155 |
-| polymer | 1 of 16 |
-| surface | 1 of 15 |
-| thermo | 1 of 21 |
-| crystal | 14 of 17 |
-| structure | 13 of 16 |
-
-**Approach.** Do one domain per prompt. In each example, add a final cell
-in physicskit's form (`# %%`, `# Check`, `# -----`, one comment line that
-states the identity, then `assert` / `np.testing.assert_allclose`). It
-should check what the example claims to show, against a closed form or a
-textbook value. Some examples:
-
-- The Brusselator oscillates only above `b = 1 + a^2`.
-- [B] peaks at `ln(k1/k2)/(k1-k2)`.
-- The MD speed histogram matches Maxwell-Boltzmann.
-- The H2 SCF energy is -1.1167 Eh.
-
-Use tolerances that pass on CI and still fail if the physics breaks. If
-an example makes no checkable claim, rewrite it until it does.
-
-**Done when.** Every `examples/**/plot_*.py` ends with a `Check` cell
-that has at least one assertion on the chemistry. The full gallery build
-passes (item 1).
+Moved to the Done section below. The number is kept so the other items'
+numbers stay valid.
 
 ## 3. Make the release workflow publish  — **Needs the maintainer**
 
@@ -588,6 +560,35 @@ subpackage at a time, or open a tracking note for it.
 
 **Done when.** The docs match CI, and every declared dependency is
 used.
+
+---
+
+## Done
+
+Finished items move here with the release they shipped in, as in
+CHANGELOG.md.
+
+### Unreleased
+
+**A `Check` cell in every example** (formerly item 2). All 240
+`examples/**/plot_*.py` now end with a `# Check` cell in physicskit's
+form: a comment line stating the identity, then `assert` or
+`np.testing.assert_allclose` against a closed form or a textbook value
+(before, 30 examples asserted anything). Examples: [B] peaks at
+`ln(k2/k1)/(k2 - k1)`, the Brusselator settles below `B = 1 + A^2` and
+oscillates above it, the MD mean speed matches Maxwell-Boltzmann, RHF/STO-3G
+gives -1.1167 Eh for H2, Sackur-Tetrode matches the noble-gas entropies to
+0.1 J/(mol K), and stochastic velocity rescaling has the canonical
+kinetic-energy spread while Berendsen's is too narrow. Each example was run
+on its own and passes. Writing the checks found five places where the
+prose claimed more than the numbers show, and the prose was corrected: both
+H2+ LCAO orbitals lie below the separated-atom level at bonding distances;
+stiffening water's bend also shifts its symmetric stretch (same symmetry
+species); gas molecules at 1 bar are 50-200, not 100-1000, thermal
+wavelengths apart; the Flory/de Gennes size gap at n ~ 10^4 is about 10%,
+not well over; and the supercritical chain-branching run burns about 90%
+of its fuel, not essentially all. The full gallery build is still
+item 1.
 
 ---
 

@@ -63,3 +63,12 @@ axes[1].legend()
 
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The Eyring plot returns the true activation enthalpy and entropy, and the
+# Arrhenius parameters are Ea = dH + RT and A = e kB T/h exp(dS/R).
+assert abs(eyring.dH - dH_true) / dH_true < 0.05 and abs(eyring.dS - dS_true) < 10.0
+np.testing.assert_allclose(arrhenius.Ea, eyring.dH + R * T_mid, rtol=2e-3)
+np.testing.assert_allclose(arrhenius.A, np.e * K_B * T_mid / H * np.exp(eyring.dS / R), rtol=0.05)

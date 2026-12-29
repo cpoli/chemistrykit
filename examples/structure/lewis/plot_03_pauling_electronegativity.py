@@ -76,3 +76,15 @@ ax2.legend()
 fig.tight_layout()
 print(f"\nMost electronegative element tabulated: F (Z={get_element('F').atomic_number}), chi = {electronegativity('F')}")
 plt.show()
+
+# %%
+# Check
+# -----
+# The extra ionic bond energy reproduces Pauling's ``|dchi|`` for the strongly
+# polar H-F and H-Cl bonds, and the scale orders F > Cl > Br > I with
+# fluorine at the top (3.98).
+for label, from_energy, tabulated in rows:
+    if label in ("H-F", "H-Cl"):
+        assert abs(from_energy - tabulated) < 0.15
+chi = [electronegativity(s) for s in ("F", "Cl", "Br", "I")]
+assert chi == sorted(chi, reverse=True) and electronegativity("F") == 3.98

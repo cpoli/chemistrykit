@@ -49,3 +49,13 @@ for name, h in samples.items():
     print(f"{name:24s}: [H+] = {h:.2e} M, pH = {pH:5.2f}, pOH = {pOH:5.2f}, sum = {pH + pOH:.2f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# pH = -log10[H+]: 1 for 0.1 M HCl, 7 for pure water, 13 for 0.1 M NaOH;
+# pH + pOH = pKw = 14 for every sample.
+np.testing.assert_allclose([float(ph_from_h(samples[k])) for k in ("0.1 M HCl", "pure water", "0.1 M NaOH")], [1.0, 7.0, 13.0], atol=1e-12)
+for h in samples.values():
+    np.testing.assert_allclose(float(ph_from_h(h)) + float(poh_from_oh(Kw / h)), 14.0, atol=1e-10)
+np.testing.assert_allclose(float(ph_from_h(samples["0.01 M acetic acid"])), 3.38, atol=0.01)

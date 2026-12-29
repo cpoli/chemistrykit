@@ -64,3 +64,13 @@ print(f"T_c = {ising_2d_critical_temperature(J):.3f} K  (= 2.269 J/k_B)")
 print(f"K_c = {K_c:.6f}, K*(K_c) = {float(kramers_wannier_dual_coupling(K_c)):.6f}, sinh(2 K_c) = {np.sinh(2 * K_c):.6f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# sinh 2K sinh 2K* = 1, the dual of the dual is K again, and the self-dual
+# point gives T_c = 2/ln(1 + sqrt 2) J/k_B = 2.269 J/k_B.
+np.testing.assert_allclose(np.sinh(2 * K) * np.sinh(2 * K_dual), 1.0, rtol=1e-10)
+np.testing.assert_allclose(kramers_wannier_dual_coupling(K_dual), K, rtol=1e-10)
+np.testing.assert_allclose(kramers_wannier_dual_coupling(K_c), K_c, rtol=1e-12)
+np.testing.assert_allclose(ising_2d_critical_temperature(J), 2.0 / np.log(1.0 + np.sqrt(2.0)) * 100.0, rtol=1e-10)

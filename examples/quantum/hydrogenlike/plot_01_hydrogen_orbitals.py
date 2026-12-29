@@ -55,3 +55,14 @@ r_peak = r[np.argmax(P)]
 print(f"1s radial distribution peaks at r = {r_peak / a0:.4f} * a0 (expected: 1.0)")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# E_n = -13.606 eV/n^2, every R_nl is normalized, and the 1s radial
+# distribution peaks at r = a0.
+for n in (1, 2, 3, 4):
+    np.testing.assert_allclose(-h_atom.energy(n) / ELECTRONVOLT, 13.6057 / n**2, rtol=1e-4)
+for n, l in [(1, 0), (2, 0), (2, 1), (3, 0), (3, 1), (3, 2)]:
+    np.testing.assert_allclose(h_atom.check_radial_normalization(n, l), 1.0, atol=1e-5)
+assert abs(r_peak / a0 - 1.0) < 5e-3

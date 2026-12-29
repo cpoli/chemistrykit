@@ -102,3 +102,11 @@ for k, (label, partner) in enumerate(partners.items(), start=1):
     ax.set_title(label)
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The hexagon and the trigonal prism give three MA4B2 isomers each, against
+# the two Werner found; MA6 has the 4 C3 axes and inversion centre of O_h.
+assert counts["hexagonal plane"][0] == 3 and counts["trigonal prism"][0] == 3
+assert result.n_c3_axes == 4 and result.has_inversion_center

@@ -64,3 +64,12 @@ fig.tight_layout()
 print(f"self-diffusion coefficient (reduced units): D = {D:.4f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# At short times the MSD is ballistic, <v^2> t^2 with <v^2> = 3kT/m; at
+# long times it is Einstein's 6Dt.
+np.testing.assert_allclose(msd[1], v2 * lag_t[1] ** 2, rtol=0.1)
+assert D > 0
+np.testing.assert_allclose(msd[-1], 6.0 * D * lag_t[-1], rtol=0.1)

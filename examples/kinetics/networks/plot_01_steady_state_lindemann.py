@@ -90,3 +90,13 @@ for M, k_meas in zip(M_values[::4], k_measured[::4], strict=True):
 
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The integrated first-order rate constant follows
+# ``k1 k2 [M]/(k_-1 [M] + k2)``
+# to within the steady-state error, ``k1/k_-1`` = 1%.
+k_ssa = k1 * k2 * M_values / (k_m1 * M_values + k2)
+np.testing.assert_allclose(k_measured, k_ssa, rtol=0.02)
+assert abs(B_ssa - B_exact)[t > 2.0].max() < 0.01  # k2/k1 = 25: SSA tracks [B]

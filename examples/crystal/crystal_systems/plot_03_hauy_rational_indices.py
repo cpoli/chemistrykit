@@ -64,3 +64,12 @@ for i, (hkl, color) in enumerate((((1, 0, 0), "C0"), ((1, 1, 0), "C1"), ((1, 1, 
     ax.set_zlabel("c")
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Haüy's law: reciprocal intercepts clear to small integers -- (100), (110),
+# (111), (632), (210) and (321) -- and d_hkl = a/sqrt(h^2 + k^2 + l^2).
+expected = [(1, 0, 0), (1, 1, 0), (1, 1, 1), (6, 3, 2), (2, 1, 0), (3, 2, 1)]
+assert [miller_indices_from_intercepts(*i) for i in faces.values()] == expected
+np.testing.assert_allclose(d_spacing_cubic(a, 1, 1, 1), a / np.sqrt(3), rtol=1e-12)

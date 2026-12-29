@@ -51,3 +51,13 @@ axes[1].set_title("Critical value grows with n")
 axes[1].legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The 24.79 mL endpoint fails Grubbs's test, G_crit grows with n, and on
+# clean normal data the test rejects at about its nominal 5% rate.
+assert result.reject and result.suspect_value == 24.79
+np.testing.assert_allclose(result.G_statistic, np.max(np.abs(z)), rtol=1e-10)
+assert np.all(np.diff([grubbs_critical_value(n, 0.05) for n in n_grid]) > 0)
+assert all(abs(rate - 0.05) < 0.015 for rate in rates)

@@ -38,3 +38,12 @@ for L in (1.0, 2.0, 3.0):
     print(f"L = {L:.0f} A: triplet-triplet transfer dominates out to r = {r_max:.1f} A")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# k_ET = K J e^(-2r/L), so at r_max = (L/2) ln(KJ/k_T) transfer exactly
+# matches the 1e5 1/s triplet decay.
+for L in (1.0, 2.0, 3.0):
+    np.testing.assert_allclose(dexter_rate(r, K, J, L), K * J * np.exp(-2 * r / L), rtol=1e-12)
+    np.testing.assert_allclose(dexter_rate(0.5 * L * np.log(K * J / 1.0e5), K, J, L), 1.0e5, rtol=1e-10)

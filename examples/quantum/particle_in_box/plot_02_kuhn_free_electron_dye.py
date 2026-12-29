@@ -17,7 +17,7 @@ implements this on top of
 import matplotlib.pyplot as plt
 import numpy as np
 
-from chemistrykit.constants import ELECTRONVOLT
+from chemistrykit.constants import ELECTRON_MASS, ELECTRONVOLT, C, H
 from chemistrykit.quantum.systems.particle_in_box import ParticleInBox1D, conjugated_dye_absorption_wavelength
 
 # A cyanine-like chain: 10 pi electrons in a 1.2 nm box.
@@ -66,3 +66,12 @@ ax2.legend()
 fig2.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The HOMO -> LUMO photon has lambda = 8 m L^2 c/(h (N + 1)), and the
+# absorption red-shifts as the chain grows.
+np.testing.assert_allclose(wavelength, 8 * ELECTRON_MASS * L**2 * C / (H * (n_pi + 1)), rtol=1e-10)
+np.testing.assert_allclose(H * C / wavelength, box.energy(lumo) - box.energy(homo), rtol=1e-10)
+assert np.all(np.diff(wavelengths_nm) > 0)

@@ -23,7 +23,7 @@ linked to runnable code that reproduces it.
 - **For students:** watch the Belousov-Zhabotinsky reaction oscillate,
   see where ethanol's triplet and quartet come from, find the
   ethanol-water azeotrope, all in a few lines each.
-- **For instructors:** 14 domains, one consistent API, and over 200
+- **For instructors:** 14 domains, one consistent API, and 240
   gallery examples, each downloadable as a Python script or Jupyter
   notebook, ready to hand out as course material.
 - **Pure-numerical, built on numpy/scipy:** no cheminformatics
@@ -31,11 +31,6 @@ linked to runnable code that reproduces it.
   hood, with algorithms hand-rolled only where the steps themselves are
   what you're learning (see [Design](#design)).
 
-chemistrykit is part of a family of packages --
-[physicskit](https://github.com/cpoli/physicskit),
-[mathematicskit](https://github.com/cpoli/mathematicskit) and
-**chemistrykit** -- that share the same architecture, API conventions,
-and history-driven documentation.
 
 ## Install
 
@@ -199,25 +194,24 @@ Linux; every test runs nightly and before a release, on macOS too. See
 MPLBACKEND=Agg pytest -q -n auto --dist worksteal --cov=chemistrykit --cov-report=term
 ```
 
-774 tests, 96% line coverage overall. Per-subpackage coverage:
+1176 tests, 97% line coverage overall. Per-subpackage coverage:
 
 | Subpackage | Coverage | | Subpackage | Coverage |
 |:--|--:|---|:--|--:|
-| `analytical` | 99% | | `solutions` | 99% |
-| `crystal` | 99% | | `spectro` | 99% |
-| `electrochem` | 99% | | `statmech` | 99% |
-| `kinetics` | 93% | | `structure` | 98% |
-| `md` | 89% | | `surface` | 99% |
-| `photochem` | 95% | | `thermo` | 99% |
-| `polymer` | 99% | | `integrators` | 47% |
-| `quantum` | 98% | | `constants` | 84% |
+| `analytical` | 98% | | `solutions` | 99% |
+| `crystal` | 98% | | `spectro` | 99% |
+| `electrochem` | 100% | | `statmech` | 96% |
+| `kinetics` | 91% | | `structure` | 97% |
+| `md` | 86% | | `surface` | 98% |
+| `photochem` | 92% | | `thermo` | 99% |
+| `polymer` | 99% | | `integrators` | 33% |
+| `quantum` | 97% | | `constants` | 79% |
 
 `visualizers/` modules are smoke-tested only (correct return type/shape,
 or that `anim.save()` succeeds) rather than covered line-by-line, per the
 testing convention in [CLAUDE.md](CLAUDE.md). `integrators` sits lower
-because several of its fixed-step/adaptive methods aren't exercised
-directly by its own tests, only indirectly through the subpackages
-(`kinetics`, `md`) that call into it; `constants` includes a few
+because its fixed-step and adaptive steppers are numba-compiled, which
+`coverage.py` cannot trace; `constants` includes a few
 rarely-used unit-conversion helpers not hit by any test.
 
 ## Docs
@@ -234,6 +228,19 @@ See `docs/source/history/` for a chronology of each domain's foundational
 breakthroughs, linked to the corresponding implementation at each step.
 The README figures are regenerated with `python docs/make_readme_figure.py`
 and `python docs/make_readme_subpackage_figures.py`.
+
+## Related toolkits
+
+chemistrykit belongs to a family of Python toolkits for learning and teaching,
+built the same way:
+
+- [blockchainkit](https://github.com/cpoli/blockchainkit) -- cryptography, consensus and blockchain systems
+- [earthsciencekit](https://github.com/cpoli/earthsciencekit) -- Earth-system science
+- [engineeringkit](https://github.com/cpoli/engineeringkit) -- computational engineering
+- [financialkit](https://github.com/cpoli/financialkit) -- quantitative finance
+- [mathematicskit](https://github.com/cpoli/mathematicskit) -- computational mathematics
+- [physicskit](https://github.com/cpoli/physicskit) -- computational physics
+- [tbkit](https://github.com/cpoli/tbkit) -- tight-binding models, band topology and quantum transport
 
 ## Citation
 

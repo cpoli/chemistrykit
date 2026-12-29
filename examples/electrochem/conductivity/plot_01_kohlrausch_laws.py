@@ -61,3 +61,13 @@ ax2.set_ylabel(r"$\Lambda_m^\circ$ (S cm$^2$ mol$^{-1}$)")
 ax2.set_title("HAc = HCl + NaAc - NaCl")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Extrapolating Lambda_m to c = 0 recovers KCl's 149.9 S cm^2/mol; by
+# independent migration Lambda0(HAc) = lambda(H+) + lambda(Ac-) = 390.7.
+np.testing.assert_allclose(Lambda0_KCl * 1e4, 149.9, atol=0.2)
+np.testing.assert_allclose(fit.limiting_molar_conductivity, Lambda0_KCl, rtol=5e-3)
+np.testing.assert_allclose(values["HAc"], limiting_molar_conductivity({"H+": 1, "CH3COO-": 1}), rtol=1e-12)
+np.testing.assert_allclose(values["HAc"] * 1e4, 390.7, atol=0.5)

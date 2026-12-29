@@ -70,3 +70,17 @@ for eps in (1e-2, 1e-3, 1e-4, 1e-5):
     print(f"1 - T/T_c = {eps:.0e}: c/k_B = {model.heat_capacity_per_spin(Tc * (1 - eps)) / K_B:.4f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Yang's M = (1 - sinh^-4 2K)^(1/8) below T_c and zero above; u(T_c) =
+# -sqrt(2) J; each decade closer to T_c adds (8/pi) K_c^2 ln 10 to c/k_B.
+K_c = 0.5 * np.log(1.0 + np.sqrt(2.0))
+np.testing.assert_allclose(Tc, J / (K_B * K_c), rtol=1e-10)
+T_low = T[T < Tc]
+np.testing.assert_allclose(model.spontaneous_magnetization(T_low), (1.0 - np.sinh(2 * J / (K_B * T_low)) ** -4) ** 0.125, rtol=1e-8)
+assert np.all(model.spontaneous_magnetization(T[T > Tc]) == 0.0)
+np.testing.assert_allclose(model.internal_energy_per_spin(Tc * (1 - 1e-6)) / J, -np.sqrt(2.0), atol=1e-3)
+c = [model.heat_capacity_per_spin(Tc * (1 - eps)) / K_B for eps in (1e-4, 1e-5)]
+np.testing.assert_allclose(c[1] - c[0], 8 / np.pi * K_c**2 * np.log(10.0), rtol=0.01)

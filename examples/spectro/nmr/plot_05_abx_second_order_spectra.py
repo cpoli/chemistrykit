@@ -59,3 +59,12 @@ print("formula:", np.round(q.intensities, 4))
 print(f"ABX: {int(ab_part.sum())} AB lines, {int((~ab_part).sum())} X lines, total intensity {abx.intensities.sum():.1f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Diagonalizing the spin Hamiltonian reproduces the closed-form AB quartet;
+# the ABX transitions keep the total intensity n 2^(n-1) = 12 of three spins.
+np.testing.assert_allclose(np.sort(s.positions), np.sort(q.positions), atol=1e-10)
+np.testing.assert_allclose(s.intensities[np.argsort(s.positions)], q.intensities[np.argsort(q.positions)], rtol=1e-8)
+np.testing.assert_allclose(abx.intensities.sum(), 12.0, rtol=1e-8)

@@ -48,3 +48,12 @@ y_lin = 1.0 / q_data
 plot_linearization(x_lin, y_lin, fit=(1.0 / (fit.qmax * fit.K), 1.0 / fit.qmax), ax=axes[1], xlabel="1/P", ylabel="1/q")
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# theta = KP/(1 + KP) is exactly 1/2 at P = 1/K, and the double-reciprocal
+# line recovers K and qmax.
+np.testing.assert_allclose(theta_half, 0.5, rtol=1e-12)
+np.testing.assert_allclose(iso.loading(P_data), qmax_true * K_true * P_data / (1 + K_true * P_data), rtol=1e-12)
+assert abs(fit.K - K_true) / K_true < 0.05 and abs(fit.qmax - qmax_true) / qmax_true < 0.02

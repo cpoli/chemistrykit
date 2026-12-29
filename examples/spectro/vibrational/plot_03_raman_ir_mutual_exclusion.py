@@ -76,3 +76,12 @@ for ax in (ax1, ax2):
 fig.suptitle("CO2: mutual exclusion of Raman and infrared activity")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# CO2 has a centre of symmetry, so no mode is both IR and Raman active: the
+# symmetric stretch is Raman-only, the bend and antisymmetric stretch IR-only.
+ir_on, raman_on = ir_activity > 1e-6, raman_activity > 1e-6
+assert not np.any(ir_on & raman_on)
+assert ir_on.tolist() == [True, False, True] and raman_on.tolist() == [False, True, False]

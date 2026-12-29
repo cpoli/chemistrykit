@@ -58,3 +58,13 @@ for P_kPa in (101.325, 70.0, 47.0):
     print(f"P = {P_kPa:7.3f} kPa -> T_boil = {float(water.temperature(P_kPa / 100.0)) - 273.15:5.1f} degC")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Antoine's third constant fits the steam tables to 0.5%, far better than
+# two-constant Clausius-Clapeyron, and inverts to 100 degC at 1 atm.
+assert np.max(np.abs(err_antoine)) < 0.5
+assert np.max(np.abs(err_cc)) > 2 * np.max(np.abs(err_antoine))
+assert abs(float(water.temperature(101.325 / 100.0)) - 373.15) < 0.2
+np.testing.assert_allclose(water.pressure(water.temperature(0.47)), 0.47, rtol=1e-10)

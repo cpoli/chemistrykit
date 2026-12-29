@@ -39,3 +39,15 @@ for label, k in (("typical dye", 1e13), ("azulene-like (slow S2 -> S1)", 1e9)):
     print(f"{label:30s}: Phi(S2 emission) = {p2:.2e}, Phi(S1 emission) = {p1:.3f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Phi(S1) = [k_ic/(kf2 + k_ic)] kf1/(kf1 + knr1): with picosecond internal
+# conversion essentially all emission comes from S1; only a slow S2 -> S1
+# step (azulene) lets S2 emit.
+np.testing.assert_allclose(phi1, k_ic21 / (kf2 + k_ic21) * kf1 / (kf1 + knr1), rtol=1e-12)
+p2, p1 = kasha_emission_yields(kf2, 1e13, kf1, knr1)
+assert p2 / (p1 + p2) < 1e-4
+p2, p1 = kasha_emission_yields(kf2, 1e9, kf1, knr1)
+assert p2 / (p1 + p2) > 0.1

@@ -42,3 +42,12 @@ ax.set_title("Randles-Ševčík plot")
 ax.legend()
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# i_p = 0.4463 nFAC sqrt(nFvD/RT) grows as sqrt(v), so the slope of i_p
+# against sqrt(v) returns D.
+i_exact = randles_sevcik_peak_current(v, n, A, C, D_true)
+np.testing.assert_allclose(i_exact, 0.4463 * n * FARADAY * A * C * np.sqrt(n * FARADAY * v * D_true / (R * STANDARD_TEMPERATURE)), rtol=1e-3)
+assert abs(D_fit - D_true) / D_true < 0.03

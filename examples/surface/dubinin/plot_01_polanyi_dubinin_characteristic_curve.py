@@ -71,3 +71,12 @@ axes[2].set_title("Dubinin-Radushkevich linearization")
 axes[2].legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Polanyi: the loading depends only on A = RT ln(P0/P), so every isotherm
+# falls on W = W0 exp(-(A/E)^2); the DR fit recovers W0 and E.
+for _, W, A in data.values():
+    np.testing.assert_allclose(W, W0 * np.exp(-((A / E) ** 2)), rtol=0.02)
+assert abs(fit.W0 - W0) / W0 < 0.02 and abs(fit.E - E) / E < 0.03

@@ -47,3 +47,11 @@ for n in (100, 10_000, 1_000_000):
     print(f"n = {n:>9,}: sampled mean speed = {speeds.mean():.2f} m/s  (exact: {dist.mean_speed():.2f} m/s)")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The sampled beam reproduces the Maxwell-Boltzmann mean and rms speeds;
+# the million-molecule mean is within 0.2% of sqrt(8kT/(pi m)).
+np.testing.assert_allclose(speeds.mean(), dist.mean_speed(), rtol=2e-3)
+np.testing.assert_allclose(np.sqrt(np.mean(sampled_speeds**2)), dist.rms_speed(), rtol=5e-3)

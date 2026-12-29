@@ -50,3 +50,14 @@ axes[1].set_title("Stiffness collapses onto one curve in L/P")
 axes[1].legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# <R^2> = 2PL[1 - (P/L)(1 - e^(-L/P))]: a rigid rod (R^2 = L^2) for L << P
+# and a Kuhn coil (R^2 = 2PL) for L >> P, a function of L/P alone.
+np.testing.assert_allclose(R2, 2 * P * L * (1 - P / L * (1 - np.exp(-L / P))), rtol=1e-10)
+assert R2[0] / L[0] ** 2 > 0.99 and R2[-1] / (2 * P * L[-1]) > 0.99
+np.testing.assert_allclose(
+    worm_like_chain_mean_square_end_to_end(L, 5.0) / L**2, worm_like_chain_mean_square_end_to_end(10 * L, 50.0) / (10 * L) ** 2, rtol=1e-10
+)

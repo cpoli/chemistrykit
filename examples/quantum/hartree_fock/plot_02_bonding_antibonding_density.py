@@ -98,3 +98,12 @@ print(f"\nAt the midpoint: bonding density         = {psi_bonding[midpoint_index
 print(f"                 antibonding density     = {psi_antibonding[midpoint_index] ** 2:.4e} (interference contributes {antibonding_depletion:+.4e})")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Interference adds density between the nuclei for the bonding MO and leaves
+# a node at the midpoint for the antibonding MO.
+assert bonding_enhancement > 0
+assert psi_antibonding[midpoint_index] ** 2 < 1e-12 * np.max(psi_antibonding**2)
+assert antibonding_depletion < 0

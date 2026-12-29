@@ -12,6 +12,7 @@ the most-intense vibronic peak to higher `v'`.
 # %%
 import matplotlib.pyplot as plt
 import numpy as np
+from scipy.stats import poisson
 
 from chemistrykit.spectro.systems.electronic import franck_condon_progression, franck_condon_spectrum, huang_rhys_factor
 from chemistrykit.spectro.visualizers.spectro_plots import plot_broadened_spectrum, plot_stick_spectrum
@@ -60,3 +61,14 @@ ax3.set_title("Vibronic progression shape vs. displacement")
 ax3.legend()
 fig2.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# For a displaced harmonic surface the 0 -> v' factors are Poisson,
+# e^-S S^v/v!, summing to 1 and peaking at v' = floor(S); the sticks sit at
+# the origin plus v' vibrational quanta.
+np.testing.assert_allclose(progression, poisson.pmf(np.arange(len(progression)), S), rtol=1e-8, atol=1e-15)
+np.testing.assert_allclose(np.sum(progression), 1.0, rtol=1e-8)
+assert int(np.argmax(franck_condon_progression(v_max=20, S=5.0))) in (4, 5)
+np.testing.assert_allclose(spectrum.positions, 22000.0 + 1400.0 * np.arange(len(spectrum.positions)))

@@ -40,3 +40,20 @@ ax.set_title("Complexometric titration of 0.0100 M M$^{2+}$ with 0.0100 M EDTA")
 ax.legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# At equivalence pM = (1/2) log(K'/C_M) for a large K', and the jump at the
+# endpoint grows with K'.
+titration = EDTATitration(C_metal=0.0100, V_metal=0.050, K_conditional=1e12, C_edta=0.0100)
+V_eq = titration.equivalence_volume()
+C_M_eq = 0.0100 * 0.050 / (0.050 + V_eq)
+np.testing.assert_allclose(titration.response_at(np.array([V_eq]))[0], 0.5 * np.log10(1e12 / C_M_eq), atol=0.01)
+jumps = []
+for logK in (6, 8, 10, 12):
+    t_k = EDTATitration(C_metal=0.0100, V_metal=0.050, K_conditional=10.0**logK, C_edta=0.0100)
+    before, after = t_k.response_at(np.array([0.99 * V_eq, 1.01 * V_eq]))
+    jumps.append(after - before)
+assert np.all(np.diff(jumps) > 0)
+assert abs(titration.find_equivalence_point(V) - V_eq) < 2 * (V[1] - V[0])

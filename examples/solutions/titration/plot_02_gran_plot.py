@@ -61,3 +61,12 @@ print(f"Gran equivalence volume: {result.equivalence_volume * 1000:.3f} mL (true
 print(f"Slope = {result.slope:.4f} mol/L (-Cb = -0.1000); intercept = {result.intercept * 1000:.4f} mmol (CaVa = 5.0000)")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# G = (Va + Vb) 10^-pH = CaVa - Cb Vb before equivalence: the line's slope is
+# -Cb, its intercept CaVa, and its x-intercept Ve.
+np.testing.assert_allclose(result.equivalence_volume, Ve, rtol=0.01)
+np.testing.assert_allclose(result.slope, -0.100, rtol=0.03)
+np.testing.assert_allclose(result.intercept, 0.100 * 0.050, rtol=0.03)

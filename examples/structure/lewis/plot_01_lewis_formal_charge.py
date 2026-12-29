@@ -94,3 +94,14 @@ axes[0].set_ylabel("formal charge")
 fig.suptitle("Lewis structures ranked by formal charge (# = triple bond)")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Formal charges sum to the net charge; CO2 prefers O=C=O, and for N2O and
+# cyanate the electronegativity tie-break puts the -1 on oxygen.
+for molecule, structures in candidates.items():
+    for s in structures.values():
+        assert s.total_formal_charge() == (-1 if molecule == "OCN-" else 0)
+preferred = {m: min(s, key=lambda label, s=s: score(s[label])) for m, s in candidates.items()}
+assert preferred == {"CO2": "O=C=O", "N2O": "N#N-O", "OCN-": "O-C#N"}

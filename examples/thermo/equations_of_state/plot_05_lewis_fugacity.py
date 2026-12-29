@@ -58,3 +58,12 @@ print(f"Peng-Robinson saturation pressure of CO2 at {T_sub:.0f} K: {P_sat / 1e6:
 print(f"phi at saturation: {fugacity_coefficient(pr, P_sat, T_sub):.3f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Lewis: at saturation the liquid and vapor roots have equal fugacity, at
+# 4.16 MPa for CO2 at 280 K; at low pressure phi -> 1.
+np.testing.assert_allclose(fugacity(pr, P_sat, T_sub, "liquid"), fugacity(pr, P_sat, T_sub, "vapor"), rtol=1e-6)
+np.testing.assert_allclose(P_sat, 4.16e6, rtol=0.03)
+assert all(abs(fugacity_coefficient(eos, 1e4, T) - 1.0) < 1e-3 for eos in models.values())

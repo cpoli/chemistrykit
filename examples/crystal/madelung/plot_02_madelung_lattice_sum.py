@@ -66,3 +66,13 @@ ax.set_title("Madelung's lattice sum for NaCl, shell by shell (blue: opposite ch
 ax.legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The first shells are 6 opposite ions at r0, 12 like ions at sqrt 2 r0 and
+# 8 opposite ions at sqrt 3 r0; the full sum gives -861 kJ/mol, 1.75 times
+# an isolated ion pair.
+assert shells[1] == [6, 1] and shells[2] == [12, -1] and shells[3] == [8, 1]
+np.testing.assert_allclose(U_pair * NA / 1000.0, -861.0, rtol=2e-3)
+np.testing.assert_allclose(U_pair / (-(ELEMENTARY_CHARGE**2) / (4.0 * np.pi * VACUUM_PERMITTIVITY * r0)), M, rtol=1e-12)

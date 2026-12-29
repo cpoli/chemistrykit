@@ -51,3 +51,12 @@ for plate in range(1, 5):
     print(f"after plate {plate}: benzene mole fraction = {x_step:.3f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# P = x P_A* + (1 - x) P_B*, y = x P_A*/P; each equilibrium stage enriches
+# the vapor, past 99% benzene after four plates.
+np.testing.assert_allclose(solution.total_pressure(x), x * P_benzene + (1 - x) * P_toluene, rtol=1e-12)
+np.testing.assert_allclose(solution.vapor_composition(x), x * P_benzene / solution.total_pressure(x), rtol=1e-12)
+assert x_step > 0.99

@@ -46,3 +46,16 @@ for i, (centering, title) in enumerate((("P", "cP (simple cubic)"), ("I", "cI (b
     ax.set_axis_off()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Cubic P, I and F cells hold 1, 2 and 4 lattice points, with 6, 8 and 12
+# nearest neighbours at a, (sqrt 3/2)a and a/sqrt 2.
+for centering, n_cell, d_expected, z_expected in (("P", 1, 1.0, 6), ("I", 2, np.sqrt(3) / 2, 8), ("F", 4, 1 / np.sqrt(2), 12)):
+    pts = cubic_lattice_points(centering, a=1.0, n_cells=4)
+    assert np.sum(np.all(pts < 4.0 - 1e-9, axis=1)) == n_cell * 4**3
+    d_from_centre = np.linalg.norm(pts - pts[np.argmin(np.linalg.norm(pts - 2.0, axis=1))], axis=1)
+    d_from_centre = d_from_centre[d_from_centre > 1e-9]
+    np.testing.assert_allclose(d_from_centre.min(), d_expected, rtol=1e-12)
+    assert np.sum(np.isclose(d_from_centre, d_expected)) == z_expected

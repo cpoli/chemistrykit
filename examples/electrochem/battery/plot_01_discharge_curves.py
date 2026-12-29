@@ -46,3 +46,12 @@ ax2.legend()
 fig2.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Peukert's law: delivered capacity is independent of current for k = 1 and
+# falls as I^(1-k) otherwise, a log-log slope of -0.2 for k = 1.2.
+np.testing.assert_allclose(C_eff_ideal, C_p, rtol=1e-12)
+assert np.all(np.diff(C_eff_real) < 0)
+np.testing.assert_allclose(np.polyfit(np.log(currents), np.log(C_eff_real), 1)[0], 1.0 - 1.2, rtol=1e-8)

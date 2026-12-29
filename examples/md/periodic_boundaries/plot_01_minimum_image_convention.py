@@ -72,3 +72,14 @@ print("plain displacement:        ", r_i - r_j)
 print("minimum-image displacement:", minimum_image_displacement(r_i, r_j, L))
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Wrapped coordinates stay in [0, L); minimum-image displacements are never
+# longer than L/2 per component, so the two edge particles are 1 apart.
+assert np.all((wrapped >= 0) & (wrapped < L))
+np.testing.assert_allclose(wrapped, unwrapped - L * np.floor(unwrapped / L), atol=1e-12)
+for j in range(1, len(positions)):
+    assert np.all(np.abs(minimum_image_displacement(positions[j], positions[0], L)) <= L / 2)
+np.testing.assert_allclose(minimum_image_displacement(r_i, r_j, L), [1.0, 0.0], atol=1e-12)

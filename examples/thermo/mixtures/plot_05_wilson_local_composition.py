@@ -53,3 +53,13 @@ print(f"relative volatility at x = 0.5: {float(mix.relative_volatility(0.5)):.2f
 print(f"relative volatility at x = 0.95: {float(mix.relative_volatility(0.95)):.2f}  (< 1: water is now the more volatile)")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# At the azeotrope y = x, the relative volatility is 1 and the total
+# pressure is at its maximum (near 90 mol% ethanol for ethanol-water).
+np.testing.assert_allclose(float(mix.vapor_composition(x_az)), x_az, atol=1e-6)
+np.testing.assert_allclose(float(mix.relative_volatility(x_az)), 1.0, atol=1e-5)
+assert P_az >= mix.total_pressure(x).max() - 1e-6
+assert 0.85 < x_az < 0.95

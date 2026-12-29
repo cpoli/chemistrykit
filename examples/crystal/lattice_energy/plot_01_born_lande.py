@@ -77,3 +77,12 @@ axes[1].set_title("Born-Lande vs. experiment")
 axes[1].legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# B is chosen so U(r) has its minimum at r0, where
+# U = -N_A M e^2/(4 pi eps0 r0) (1 - 1/n) = -755 kJ/mol for NaCl.
+assert abs(r[np.argmin(U)] - r0) <= r[1] - r[0]
+np.testing.assert_allclose(U_born_lande, -A / r0 * (1 - 1 / n), rtol=1e-10)
+assert abs(U_born_lande / 1000 + 755) < 5

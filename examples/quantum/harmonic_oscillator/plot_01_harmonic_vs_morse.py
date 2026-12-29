@@ -71,3 +71,15 @@ ax3.legend()
 fig3.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# omega = sqrt(k/mu) gives HCl's 2990 cm^-1 fundamental; harmonic levels are
+# evenly spaced by hbar*omega, Morse spacings shrink by 2 x_e hbar*omega per
+# quantum; psi_0 is normalized.
+hw = sc.hbar * harmonic.angular_frequency
+assert abs(harmonic.angular_frequency / (2 * np.pi * sc.c * 100) - 2990) < 30
+np.testing.assert_allclose(np.diff(E_harmonic), hw, rtol=1e-10)
+np.testing.assert_allclose(np.diff(E_morse, 2), -2 * morse.anharmonicity_constant * hw, rtol=1e-6)
+np.testing.assert_allclose(np.trapezoid(harmonic.wavefunction(x, v=0) ** 2, x), 1.0, rtol=1e-3)

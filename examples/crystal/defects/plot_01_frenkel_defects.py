@@ -48,3 +48,11 @@ axes[1].set_ylabel(r"$\ln(n_F/N)$")
 axes[1].set_title(r"Arrhenius plot: slope $-\Delta H_F/2k_B$")
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# n_F = sqrt(N N_i) exp(-dH_F/(2 k_B T)), a tiny fraction even near the
+# melting point.
+np.testing.assert_allclose(n, np.sqrt(N * 2.0 * N) * np.exp(-delta_h / (2.0 * K_B * T)), rtol=1e-10)
+assert n[-1] / N < 1e-4 and n[-1] / n[0] > 1e5

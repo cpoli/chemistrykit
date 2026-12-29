@@ -43,3 +43,12 @@ ax2.set_ylabel("Activity correction (mV)")
 ax2.set_title("Correction vanishes at infinite dilution")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Activities below the concentrations lower E; the correction shrinks
+# towards zero at infinite dilution and grows with ionic strength.
+shift = E_dh - E_ideal
+assert np.all(shift < 0) and np.all(np.diff(shift) < 0)
+assert abs(shift[0]) < 5e-4 and abs(shift[-1]) > 0.01

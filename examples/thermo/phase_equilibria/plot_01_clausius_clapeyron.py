@@ -17,6 +17,7 @@ inverts the curve to find the boiling point at altitude.
 import matplotlib.pyplot as plt
 import numpy as np
 
+from chemistrykit.constants import R
 from chemistrykit.thermo.systems.phase_equilibria import ClausiusClapeyron
 
 water = ClausiusClapeyron(delta_h_vap=40700.0, T_ref=373.15, P_ref=101325.0)
@@ -49,3 +50,13 @@ T_boil = water.boiling_point(70_000.0)
 print(f"At 70 kPa, water boils at {T_boil:.2f} K ({T_boil - 273.15:.2f} degC)")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# ln P is linear in 1/T with slope -dH_vap/R, so two points return
+# dH_vap = 40.7 kJ/mol, and water boils near 90 degC at 70 kPa.
+np.testing.assert_allclose(np.polyfit(1.0 / T, np.log(P), 1)[0], -40700.0 / R, rtol=1e-10)
+np.testing.assert_allclose(fit.delta_h_vap, 40700.0, rtol=1e-8)
+np.testing.assert_allclose(float(water.pressure(T_boil)), 70_000.0, rtol=1e-8)
+assert 362.0 < T_boil < 364.5

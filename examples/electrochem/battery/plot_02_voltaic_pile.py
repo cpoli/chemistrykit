@@ -44,3 +44,12 @@ ax.set_title("Volta's pile: series stacking of two-metal cells")
 ax.legend()
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# E = E(cathode) - E(anode): 0.80 + 0.76 = 1.56 V for Zn | Ag, 1.10 V for
+# Zn | Cu, and zero for two identical metals; N pairs give N times that.
+np.testing.assert_allclose(pairs["Zn | Ag (Volta)"], 1.56, atol=0.005)
+np.testing.assert_allclose(pairs["Zn | Cu"], 1.10, atol=0.005)
+assert pairs["Zn | Zn"] == 0.0

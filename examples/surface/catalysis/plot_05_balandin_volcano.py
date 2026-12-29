@@ -60,3 +60,13 @@ ax.set_title("Balandin's volcano curve across a catalyst series")
 ax.legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The rate theta(1 - theta) peaks at 1/4 where K P = 1 and theta = 1/2,
+# falling off on both legs.
+assert abs(np.log(K_peak * P)) < 2 * np.log(K_values[1] / K_values[0])
+np.testing.assert_allclose(theta[peak_index], 0.5, atol=1e-3)
+np.testing.assert_allclose(rate.max(), 0.25, rtol=1e-5)
+assert rate[0] < 0.004 and rate[-1] < 0.004

@@ -45,3 +45,13 @@ s_approx = Ksp_AgCl / Cl_added
 print(f"At [Cl-]=0.10 M: exact s = {s_common[-1]:.3e}, approximation Ksp/[Cl-] = {s_approx[-1]:.3e}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# s = sqrt(Ksp) in pure water; with added chloride s(s + [Cl-]0) = Ksp, so
+# s falls towards Ksp/[Cl-].
+np.testing.assert_allclose(s_pure, np.sqrt(Ksp_AgCl), rtol=1e-10)
+s_common = np.array(s_common)
+np.testing.assert_allclose(s_common * (s_common + Cl_added), Ksp_AgCl, rtol=1e-8)
+np.testing.assert_allclose(s_common[-1], s_approx[-1], rtol=1e-6)

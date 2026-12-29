@@ -50,3 +50,12 @@ ax2.set_ylabel("Mass liberated by 1 F (g)")
 ax2.set_title("Second law: m proportional to M/n")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# m = Q M/(n F): proportional to current, and one faraday liberates one
+# equivalent weight M/n of every substance (107.87 g of silver).
+np.testing.assert_allclose(mass_deposited, currents * 3600.0 * 63.546 / (2 * FARADAY), rtol=1e-12)
+np.testing.assert_allclose(list(masses.values()), list(equivalents.values()), rtol=1e-12)
+np.testing.assert_allclose(masses["Ag"], 107.868, rtol=1e-12)

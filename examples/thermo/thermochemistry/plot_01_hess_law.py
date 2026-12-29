@@ -13,6 +13,8 @@ shown here for the combustion of methane.
 """
 
 # %%
+import math
+
 import matplotlib.pyplot as plt
 
 from chemistrykit.thermo.systems.thermochemistry import hess_law_enthalpy, reaction_enthalpy_from_formation
@@ -48,3 +50,11 @@ print(f"Two-step graphite combustion: {dH_direct:.1f} kJ/mol")
 print(f"Methane combustion from formation enthalpies: {dH_comb:.1f} kJ/mol")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Enthalpy is a state function: the two steps sum to -393.5 kJ/mol, and
+# methane's combustion enthalpy from formation enthalpies is -890.3 kJ/mol.
+assert math.isclose(dH_direct, -393.5, rel_tol=1e-12)
+assert math.isclose(dH_comb, -393.5 + 2 * -285.8 + 74.8, rel_tol=1e-12)

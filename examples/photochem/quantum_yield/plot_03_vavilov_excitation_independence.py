@@ -50,3 +50,11 @@ fig.tight_layout()
 print(f"Phi_f spans {phi_f.min():.6f} to {phi_f.max():.6f} across 300-520 nm (S1 value {phi_S1:.6f})")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Vavilov: whichever state absorbs, Phi_f equals the S1 value
+# kf/(kf + kic + kisc) = 4/7 across the spectrum.
+np.testing.assert_allclose(phi_S1, 4 / 7, rtol=1e-12)
+np.testing.assert_allclose(phi_f, phi_S1, rtol=1e-4)

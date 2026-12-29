@@ -58,3 +58,12 @@ print(f"H2 minimum near R = {R[i]:.2f} bohr, E = {E_h2[i]:.4f} hartree")
 print(f"at R = {R[-1]:.1f} bohr RHF lies {E_h2[-1] - 2 * E_H:.3f} hartree above two H atoms")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# RHF/STO-3G: HeH+ at Szabo & Ostlund's -2.860662 hartree, H2 bound near
+# 1.4 bohr at -1.117 hartree, and far above two H atoms at dissociation.
+np.testing.assert_allclose(heh.total_energy / HARTREE_ENERGY, -2.860662, atol=1e-5)
+assert abs(R[i] - 1.4) < 0.15 and abs(E_h2[i] - (-1.1167)) < 2e-3
+assert E_h2[-1] - 2 * E_H > 0.2

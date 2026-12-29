@@ -62,3 +62,12 @@ ax2.legend()
 fig2.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Benzene's resonance energy is exactly ``2|beta|``, cyclobutadiene's is zero,
+# and no linear polyene reaches benzene's ``|beta|/3`` per pi electron.
+np.testing.assert_allclose(resonance["benzene"], -2.0, atol=1e-12)
+np.testing.assert_allclose(resonance["cyclobutadiene"], 0.0, atol=1e-12)
+assert max(per_electron) < -resonance["benzene"] / 6

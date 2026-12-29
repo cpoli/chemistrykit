@@ -50,3 +50,14 @@ ax2.set_title("Cubic-box level degeneracies")
 fig2.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# E_n = n^2 h^2/(8 m L^2), 0.376 eV for n = 1 in a 1 nm box; in a cube the
+# (2,1,1) level is threefold degenerate.
+for n in (1, 2, 3, 4):
+    np.testing.assert_allclose(box.energy(n) / box.energy(1), n**2, rtol=1e-12)
+np.testing.assert_allclose(box.energy(1) / 1.602176634e-19, 0.376, rtol=2e-3)
+np.testing.assert_allclose([e211, e121, e112], e211, rtol=1e-12)
+assert counts[:2] == [1, 3]

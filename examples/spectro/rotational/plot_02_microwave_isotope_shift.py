@@ -61,3 +61,13 @@ ax.set_title("CO rotational lines in the microwave: heavier isotopologues shift 
 ax.legend()
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# A shared bond length reproduces each isotopologue's J = 1 <- 0 line, and
+# every line shifts by the same reduced-mass ratio.
+for name, (_, _, measured) in isotopologues.items():
+    np.testing.assert_allclose(frequencies_ghz[name][0], measured, rtol=2e-3)
+np.testing.assert_allclose(observed_ratio, ratio_13c, rtol=1e-12)
+np.testing.assert_allclose(ratio_13c, 110.201 / 115.271, rtol=1e-3)

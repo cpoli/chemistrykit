@@ -51,3 +51,12 @@ print(f"Redlich-Kwong: P(Vc, Tc)/Pc = {rk.pressure(Vc_rk, Tc) / Pc:.4f}, Zc = {P
 print(f"van der Waals: Zc = {Pc * 3.0 * vdw.b / (vdw.R * Tc):.4f}; measured CO2 Zc is about 0.274")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Redlich-Kwong's critical isotherm passes through P_c at V_c = RT_c/(3P_c),
+# so Z_c = 1/3, closer to CO2's 0.274 than van der Waals's 3/8.
+np.testing.assert_allclose(rk.pressure(Vc_rk, Tc), Pc, rtol=1e-5)
+Zc_vdw = Pc * 3.0 * vdw.b / (vdw.R * Tc)
+assert abs(1 / 3 - 0.274) < abs(Zc_vdw - 0.274)

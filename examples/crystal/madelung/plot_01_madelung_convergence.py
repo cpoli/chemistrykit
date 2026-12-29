@@ -53,3 +53,11 @@ plot_madelung_convergence(n_shells, naive_values, literature_value=MADELUNG_CONS
 axes[1].set_title("Naive truncation (oscillates)")
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Evjen's weighted sum settles on M = 1.74756 while the naive cube sum keeps
+# oscillating by orders of magnitude more.
+assert abs(evjen_values[-1] - MADELUNG_CONSTANT_NACL_LITERATURE) < 1e-4
+assert np.std(evjen_values[-6:]) < 1e-3 * np.std(naive_values[-6:])

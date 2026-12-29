@@ -58,3 +58,12 @@ ax2.legend()
 fig2.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# r = r0/(1 + tau/theta) with theta = eta V/kT: r -> r0 when rotation stops,
+# and the Perrin plot recovers r0 and the molecular volume.
+np.testing.assert_allclose(r, r0 / (1 + tau / rotational_correlation_time(eta, V, T)), rtol=1e-12)
+assert np.all(np.diff(r) > 0) and r[-1] > 0.99 * r0
+assert abs(1 / intercept - r0) / r0 < 0.03 and abs(V_fit - V) / V < 0.1

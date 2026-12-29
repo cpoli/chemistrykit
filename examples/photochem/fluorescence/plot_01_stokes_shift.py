@@ -45,3 +45,10 @@ ax.legend(loc="upper right")
 fig.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The Stokes shift is 1e7/350 - 1e7/450 = 6349 cm^-1.
+np.testing.assert_allclose(shift, 1e7 / lam_abs - 1e7 / lam_em, rtol=1e-12)
+assert abs(shift - 6349) < 1

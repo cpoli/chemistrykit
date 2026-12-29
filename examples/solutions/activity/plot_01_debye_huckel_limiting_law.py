@@ -53,3 +53,13 @@ for name, (c, z) in solutions.items():
     print(f"{name:14s}: I = {I:.4f} M; gamma({gammas})")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# log10 gamma = -A z^2 sqrt(I): I = 0.001, 0.003 and 0.004 M for the three
+# salts, and gamma(Na+) = 0.964 in 0.001 M NaCl.
+for z in (1, 2, 3):
+    np.testing.assert_allclose(np.log10(activity_coefficient_debye_huckel_limiting(z, 0.0025)), -DEBYE_HUCKEL_A_25C * z**2 * 0.05, rtol=1e-12)
+np.testing.assert_allclose([ionic_strength(c, z) for c, z in solutions.values()], [0.001, 0.003, 0.004], rtol=1e-12)
+np.testing.assert_allclose(activity_coefficient_debye_huckel_limiting(1, 0.001), 0.964, atol=1e-3)

@@ -64,3 +64,11 @@ ax2.set_title("Kirchhoff's law: emission and absorption at the same wavelengths 
 ax2.legend(loc="center right")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Kirchhoff: sodium emits and absorbs at the same two D-line wavelengths.
+step = wavelength[1] - wavelength[0]
+np.testing.assert_allclose(emission_peaks, na.positions, atol=step)
+np.testing.assert_allclose(absorption_dips, na.positions, atol=step)
