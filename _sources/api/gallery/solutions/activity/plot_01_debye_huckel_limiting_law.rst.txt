@@ -76,7 +76,7 @@ the screening is computed with
 Ionic strength of some dilute solutions, and the resulting activity
 coefficients of their ions:
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-56
+.. GENERATED FROM PYTHON SOURCE LINES 44-57
 
 .. code-block:: Python
 
@@ -96,6 +96,7 @@ coefficients of their ions:
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -107,10 +108,32 @@ coefficients of their ions:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 58-62
+
+Check
+-----
+log10 gamma = -A z^2 sqrt(I): I = 0.001, 0.003 and 0.004 M for the three
+salts, and gamma(Na+) = 0.964 in 0.001 M NaCl.
+
+.. GENERATED FROM PYTHON SOURCE LINES 62-66
+
+.. code-block:: Python
+
+    for z in (1, 2, 3):
+        np.testing.assert_allclose(np.log10(activity_coefficient_debye_huckel_limiting(z, 0.0025)), -DEBYE_HUCKEL_A_25C * z**2 * 0.05, rtol=1e-12)
+    np.testing.assert_allclose([ionic_strength(c, z) for c, z in solutions.values()], [0.001, 0.003, 0.004], rtol=1e-12)
+    np.testing.assert_allclose(activity_coefficient_debye_huckel_limiting(1, 0.001), 0.964, atol=1e-3)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.140 seconds)
+   **Total running time of the script:** (0 minutes 0.219 seconds)
 
 
 .. _sphx_glr_download_api_gallery_solutions_activity_plot_01_debye_huckel_limiting_law.py:

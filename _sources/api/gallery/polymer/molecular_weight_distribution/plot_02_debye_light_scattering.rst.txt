@@ -106,7 +106,7 @@ extrapolated to :math:`c=0`.
 
 Debye plot with a second virial coefficient; the intercept is 1/Mw.
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-75
+.. GENERATED FROM PYTHON SOURCE LINES 53-76
 
 .. code-block:: Python
 
@@ -135,6 +135,7 @@ Debye plot with a second virial coefficient; the intercept is 1/Mw.
 
 
 
+
 .. image-sg:: /api/gallery/polymer/molecular_weight_distribution/images/sphx_glr_plot_02_debye_light_scattering_001.png
    :alt: Debye plot: intercept = 1/Mw, Same blend, two different averages
    :srcset: /api/gallery/polymer/molecular_weight_distribution/images/sphx_glr_plot_02_debye_light_scattering_001.png
@@ -150,10 +151,34 @@ Debye plot with a second virial coefficient; the intercept is 1/Mw.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 77-82
+
+Check
+-----
+Scattered intensity weights each chain by its mass, so light scattering
+measures Mw = 260 kg/mol, while osmometry counts chains and measures
+Mn = 38.5 kg/mol; the Debye intercept is 1/Mw and the slope 2 A2.
+
+.. GENERATED FROM PYTHON SOURCE LINES 82-87
+
+.. code-block:: Python
+
+    np.testing.assert_allclose([Mn, Mw], [1 / np.sum(w_i / M_i), np.sum(w_i * M_i)], rtol=1e-12)
+    np.testing.assert_allclose(M_light, Mw, rtol=1e-10)
+    np.testing.assert_allclose(M_osmo, Mn, rtol=1e-6)
+    np.testing.assert_allclose(1 / intercept, Mw, rtol=0.03)
+    np.testing.assert_allclose(slope / 2, A2, rtol=0.1)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.135 seconds)
+   **Total running time of the script:** (0 minutes 0.188 seconds)
 
 
 .. _sphx_glr_download_api_gallery_polymer_molecular_weight_distribution_plot_02_debye_light_scattering.py:

@@ -57,3 +57,12 @@ ax.set_title("Cu powder pattern: smaller crystallites, broader lines")
 ax.legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Scherrer: the line width is K lambda/(tau cos theta), so a width computed
+# for a given size inverts back to that size exactly.
+for size in (5.0, 20.0, 100.0):
+    width = np.degrees(K * wavelength_nm / (size * np.cos(np.radians(first.two_theta / 2.0))))
+    np.testing.assert_allclose(scherrer_crystallite_size(width, first.two_theta, wavelength_nm, shape_factor=K), size, rtol=1e-10)

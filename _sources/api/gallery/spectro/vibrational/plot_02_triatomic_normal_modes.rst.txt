@@ -32,11 +32,12 @@ the eigenvalue problem :math:`GFL=L\Lambda`, with
 wavenumbers. Changing only the bend entry of :math:`F` shifts the bend
 frequency, while the stretches barely move.
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-36
+.. GENERATED FROM PYTHON SOURCE LINES 18-37
 
 .. code-block:: Python
 
     import matplotlib.pyplot as plt
+    import numpy as np
     import scipy.constants as sc
 
     from chemistrykit.spectro.systems.vibrational import TriatomicNormalModes
@@ -70,7 +71,7 @@ frequency, while the stretches barely move.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-51
+.. GENERATED FROM PYTHON SOURCE LINES 38-52
 
 .. code-block:: Python
 
@@ -105,7 +106,7 @@ frequency, while the stretches barely move.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-59
+.. GENERATED FROM PYTHON SOURCE LINES 53-63
 
 These come from a *simple diagonal* valence force field (no
 stretch-stretch or stretch-bend interaction constants) with
@@ -113,9 +114,12 @@ literature-typical, but not precisely fitted, force constants -- so
 they land in the right ballpark and reproduce the correct qualitative
 ordering (bend well below both stretches) without matching experiment
 to spectroscopic precision. Stiffening the bend force constant raises
-only the bend frequency, as expected for a diagonal force field:
+the bend frequency. The antisymmetric stretch belongs to a different
+symmetry species and does not move at all; the symmetric stretch shares
+the bend's symmetry, so the G matrix couples them and it shifts by a few
+cm^-1:
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-80
+.. GENERATED FROM PYTHON SOURCE LINES 63-84
 
 .. code-block:: Python
 
@@ -138,7 +142,7 @@ only the bend frequency, as expected for a diagonal force field:
     ).solve()
     print(f"\nBend wavenumber with soft k_theta: {soft_bend.wavenumbers[0]:.1f} cm^-1")
     print(f"Bend wavenumber with stiff k_theta: {stiff_bend.wavenumbers[0]:.1f} cm^-1")
-    print(f"Stretch wavenumbers unchanged: {soft_bend.wavenumbers[1:]} vs {stiff_bend.wavenumbers[1:]}")
+    print(f"Stretch wavenumbers: {soft_bend.wavenumbers[1:]} vs {stiff_bend.wavenumbers[1:]}")
 
 
 
@@ -151,17 +155,17 @@ only the bend frequency, as expected for a diagonal force field:
 
     Bend wavenumber with soft k_theta: 1087.8 cm^-1
     Bend wavenumber with stiff k_theta: 2174.0 cm^-1
-    Stretch wavenumbers unchanged: [3685.35491037 3739.86728328] vs [3688.02836743 3739.86728328]
+    Stretch wavenumbers: [3685.35491055 3739.86728349] vs [3688.02836762 3739.86728349]
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 81-83
+.. GENERATED FROM PYTHON SOURCE LINES 85-87
 
 Computed GF-matrix wavenumbers (solid) next to the experimental
 fundamentals (dashed) for both molecules:
 
-.. GENERATED FROM PYTHON SOURCE LINES 83-98
+.. GENERATED FROM PYTHON SOURCE LINES 87-103
 
 .. code-block:: Python
 
@@ -183,6 +187,7 @@ fundamentals (dashed) for both molecules:
 
 
 
+
 .. image-sg:: /api/gallery/spectro/vibrational/images/sphx_glr_plot_02_triatomic_normal_modes_001.png
    :alt: Wilson GF-matrix normal modes, CO2, H2O
    :srcset: /api/gallery/spectro/vibrational/images/sphx_glr_plot_02_triatomic_normal_modes_001.png
@@ -192,10 +197,35 @@ fundamentals (dashed) for both molecules:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 104-109
+
+Check
+-----
+A diagonal force field puts the bend far below both stretches, within 20%
+of experiment. Quadrupling k_theta nearly doubles the bend, leaves the
+antisymmetric stretch untouched and moves the symmetric one by under 0.1%.
+
+.. GENERATED FROM PYTHON SOURCE LINES 109-115
+
+.. code-block:: Python
+
+    for computed, measured in ((co2_result.wavenumbers, [667.0, 1388.0, 2349.0]), (water_result.wavenumbers, [1595.0, 3657.0, 3756.0])):
+        assert computed[0] < computed[1] < computed[2]
+        np.testing.assert_allclose(computed, measured, rtol=0.2)
+    np.testing.assert_allclose(stiff_bend.wavenumbers[2], soft_bend.wavenumbers[2], rtol=1e-10)
+    np.testing.assert_allclose(stiff_bend.wavenumbers[1], soft_bend.wavenumbers[1], rtol=1e-3)
+    assert 1.8 < stiff_bend.wavenumbers[0] / soft_bend.wavenumbers[0] <= 2.0
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.122 seconds)
+   **Total running time of the script:** (0 minutes 0.210 seconds)
 
 
 .. _sphx_glr_download_api_gallery_spectro_vibrational_plot_02_triatomic_normal_modes.py:

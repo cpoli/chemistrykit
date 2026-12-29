@@ -61,3 +61,15 @@ Cv_room = hcl_mode.heat_capacity_v(298.15, N=1.0) / K_B
 print(f"Cv_vib(298.15 K) / k_B = {Cv_room:.4f} (classical limit would be 1.0)")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Theta_vib = hc nu/k_B = 4152 K for HCl; one mode gives Einstein's
+# C_V/k_B = x^2 e^x/(e^x - 1)^2 with x = Theta/T, essentially zero at 298 K
+# and close to the classical 1 at 6000 K.
+theta = hcl_mode.vibrational_temperature
+np.testing.assert_allclose(theta, sc.h * sc.c * 288600.0 / K_B, rtol=1e-10)
+x = theta / T
+np.testing.assert_allclose(hcl_mode.heat_capacity_v(T, N=1.0) / K_B, x**2 * np.exp(x) / np.expm1(x) ** 2, rtol=1e-8)
+assert Cv_room < 1e-3 and hcl_mode.heat_capacity_v(6000.0, N=1.0) / K_B > 0.95

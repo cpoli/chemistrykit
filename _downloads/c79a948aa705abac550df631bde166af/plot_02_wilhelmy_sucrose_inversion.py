@@ -72,3 +72,12 @@ for n in range(4):
     print(f"after {n} half-lives ({tn:6.1f} min): [sugar]/[sugar]_0 = {sucrose.concentration(tn) / C0:.4f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The polarimeter log-plot is a straight line of slope -k, and each
+# half-life halves the remaining sucrose.
+assert abs(k_fit - k_true) / k_true < 0.05
+for n in range(4):
+    np.testing.assert_allclose(sucrose.concentration(n * sucrose.half_life()) / C0, 0.5**n, rtol=1e-12)

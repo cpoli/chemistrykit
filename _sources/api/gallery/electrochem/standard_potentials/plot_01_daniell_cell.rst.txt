@@ -80,7 +80,7 @@ Zn(s) + Cu2+(aq) -> Zn2+(aq) + Cu(s)
 As the cell discharges, Cu2+ is consumed and Zn2+ produced
 (starting from 1 M each). Q = [Zn2+]/[Cu2+].
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-48
+.. GENERATED FROM PYTHON SOURCE LINES 34-49
 
 .. code-block:: Python
 
@@ -101,6 +101,7 @@ As the cell discharges, Cu2+ is consumed and Zn2+ produced
 
 
 
+
 .. image-sg:: /api/gallery/electrochem/standard_potentials/images/sphx_glr_plot_01_daniell_cell_001.png
    :alt: Daniell cell voltage during discharge
    :srcset: /api/gallery/electrochem/standard_potentials/images/sphx_glr_plot_01_daniell_cell_001.png
@@ -110,10 +111,32 @@ As the cell discharges, Cu2+ is consumed and Zn2+ produced
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 50-54
+
+Check
+-----
+The Daniell cell has E0 = 0.34 - (-0.76) = 1.10 V with n = 2, and its
+voltage drops as Q = [Zn2+]/[Cu2+] grows during discharge.
+
+.. GENERATED FROM PYTHON SOURCE LINES 54-58
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(E0, 1.10, atol=0.005)
+    assert n == 2
+    np.testing.assert_allclose(E[0], E0, rtol=1e-12)
+    assert np.all(np.diff(E) < 0)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.079 seconds)
+   **Total running time of the script:** (0 minutes 0.111 seconds)
 
 
 .. _sphx_glr_download_api_gallery_electrochem_standard_potentials_plot_01_daniell_cell.py:

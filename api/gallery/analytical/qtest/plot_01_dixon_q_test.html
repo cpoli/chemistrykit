@@ -668,7 +668,18 @@ deviation), the Q-test would not reject it even at 90% confidence:</p>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Closer data set: Q=0.5000, Q_crit=0.6420, reject=False
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.001 seconds)</p>
+<section id="check">
+<h2>Check<a class="headerlink" href="#check" title="Link to this heading">#</a></h2>
+<p>Q = gap/range = (25.10 - 24.55)/(25.10 - 24.48) = 0.887, above Q_crit
+even at 99%; Q_crit rises with confidence and falls with n; the closer
+value is retained.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">dixon_q_test</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">replicates</span></a><span class="p">)</span><span class="o">.</span><span class="n">Q_statistic</span> <span class="o">-</span> <span class="mf">0.55</span> <span class="o">/</span> <span class="mf">0.62</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-9</span><span class="w">
+</span><span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">dixon_q_test</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">replicates</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">confidence</span></a><span class="o">=</span><span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">reject</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.90</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">assert</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">Q_CRITICAL_TABLE</span></a><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="p">[</span><span class="mf">0.90</span><span class="p">]</span> <span class="o">&lt;</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">Q_CRITICAL_TABLE</span></a><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="p">[</span><span class="mf">0.95</span><span class="p">]</span> <span class="o">&lt;</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">Q_CRITICAL_TABLE</span></a><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="p">[</span><span class="mf">0.99</span><span class="p">]</span><span class="w">
+</span><span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">Q_CRITICAL_TABLE</span></a><span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">n</span></a> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="p">[</span><span class="mf">0.95</span><span class="p">]</span> <span class="o">&lt;</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">Q_CRITICAL_TABLE</span></a><span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">n</span></a><span class="p">]</span><span class="p">[</span><span class="mf">0.95</span><span class="p">]</span> <span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">n</span></a> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">assert</span> <span class="ow">not</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="bool"><span class="n">result</span><span class="o">.</span><span class="n">reject</span></a><span class="w">
+</span></pre></div></div>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.002 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-api-gallery-analytical-qtest-plot-01-dixon-q-test-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../../../_downloads/1cd83c6f5f5f163bd5da695b26f34e2a/plot_01_dixon_q_test.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_01_dixon_q_test.ipynb</span></code></a></p>
@@ -681,6 +692,7 @@ deviation), the Q-test would not reject it even at 90% confidence:</p>
 </div>
 </div>
 <p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
 </section>
 
 
@@ -721,6 +733,18 @@ deviation), the Q-test would not reject it even at 90% confidence:</p>
                 <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check">Check</a></li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
 

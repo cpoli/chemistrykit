@@ -80,7 +80,7 @@ the fitted line.
 Error distortion: repeat the "experiment" many times with 3% noise and
 look at the spread of each point in reciprocal coordinates.
 
-.. GENERATED FROM PYTHON SOURCE LINES 40-51
+.. GENERATED FROM PYTHON SOURCE LINES 40-52
 
 .. code-block:: Python
 
@@ -99,6 +99,7 @@ look at the spread of each point in reciprocal coordinates.
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -113,10 +114,34 @@ look at the spread of each point in reciprocal coordinates.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 53-58
+
+Check
+-----
+Exact rates give a straight double-reciprocal line through 1/Vmax with
+slope Km/Vmax; 3% noise in v gives 1/v an error bar proportional to 1/v,
+so the lowest [S] point scatters ~4x more than the highest.
+
+.. GENERATED FROM PYTHON SOURCE LINES 58-63
+
+.. code-block:: Python
+
+    exact = fit_lineweaver_burk(S_samples, v_exact)
+    np.testing.assert_allclose([exact.Vmax, exact.Km], [Vmax, Km], rtol=1e-8)
+    assert abs(fit.Vmax - Vmax) / Vmax < 0.15 and abs(fit.Km - Km) / Km < 0.25
+    spread = trials.std(axis=0)
+    assert spread[0] > 3 * spread[-1]
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.136 seconds)
+   **Total running time of the script:** (0 minutes 0.190 seconds)
 
 
 .. _sphx_glr_download_api_gallery_kinetics_enzyme_plot_02_lineweaver_burk.py:

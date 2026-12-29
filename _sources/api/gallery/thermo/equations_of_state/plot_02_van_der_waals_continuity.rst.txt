@@ -76,7 +76,7 @@ Below :math:`T_c` the cubic has three positive roots at a given
 pressure (liquid, unstable, vapor); above it only one. At the critical
 point the universal compressibility factor is exactly 3/8.
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-52
+.. GENERATED FROM PYTHON SOURCE LINES 44-53
 
 .. code-block:: Python
 
@@ -92,6 +92,7 @@ point the universal compressibility factor is exactly 3/8.
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -103,10 +104,35 @@ point the universal compressibility factor is exactly 3/8.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 54-58
+
+Check
+-----
+The van der Waals critical point has P(V_c, T_c) = P_c and Z_c = 3/8;
+below T_c the cubic has three real volume roots, above it one.
+
+.. GENERATED FROM PYTHON SOURCE LINES 58-65
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(vdw.pressure(Vc, Tc), Pc, rtol=1e-10)
+    np.testing.assert_allclose(Pc * Vc / (vdw.R * Tc), 3 / 8, rtol=1e-10)
+    n_roots = []
+    for Tr, Pr in [(0.9, 0.6), (1.2, 0.6)]:
+        roots = np.roots([1.0, -(vdw.b + vdw.R * Tr * Tc / (Pr * Pc)), vdw.a / (Pr * Pc), -vdw.a * vdw.b / (Pr * Pc)])
+        n_roots.append(int(np.sum(np.abs(roots.imag) < 1e-12)))
+    assert n_roots == [3, 1]
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.185 seconds)
+   **Total running time of the script:** (0 minutes 0.361 seconds)
 
 
 .. _sphx_glr_download_api_gallery_thermo_equations_of_state_plot_02_van_der_waals_continuity.py:

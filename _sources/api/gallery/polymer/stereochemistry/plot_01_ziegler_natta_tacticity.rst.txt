@@ -69,7 +69,7 @@ make the difference visible.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-65
+.. GENERATED FROM PYTHON SOURCE LINES 38-66
 
 .. code-block:: Python
 
@@ -103,6 +103,7 @@ make the difference visible.
 
 
 
+
 .. image-sg:: /api/gallery/polymer/stereochemistry/images/sphx_glr_plot_01_ziegler_natta_tacticity_001.png
    :alt: Methyl side groups up/down along the chain, Bernoullian triad statistics
    :srcset: /api/gallery/polymer/stereochemistry/images/sphx_glr_plot_01_ziegler_natta_tacticity_001.png
@@ -112,10 +113,33 @@ make the difference visible.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 67-71
+
+Check
+-----
+Bernoullian triads: [mm] = Pm^2, [mr] = 2Pm(1 - Pm), [rr] = (1 - Pm)^2,
+matching the sampled chains; isotactic runs average 1/(1 - Pm) dyads.
+
+.. GENERATED FROM PYTHON SOURCE LINES 71-76
+
+.. code-block:: Python
+
+    np.testing.assert_allclose([mm, mr, rr], [Pm_grid**2, 2 * Pm_grid * (1 - Pm_grid), (1 - Pm_grid) ** 2], atol=1e-12)
+    for Pm in catalysts.values():
+        s = sample_dyad_sequence(100000, Pm, rng=1)
+        assert abs(np.mean(s[:-1] & s[1:]) - Pm**2) < 0.01
+        np.testing.assert_allclose(mean_isotactic_run_length(Pm), 1 / (1 - Pm), rtol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.143 seconds)
+   **Total running time of the script:** (0 minutes 0.200 seconds)
 
 
 .. _sphx_glr_download_api_gallery_polymer_stereochemistry_plot_01_ziegler_natta_tacticity.py:

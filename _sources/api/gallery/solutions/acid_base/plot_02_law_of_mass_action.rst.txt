@@ -90,7 +90,7 @@ The exact solver never imposes the quotient directly -- it solves a
 cubic from mass balance, charge balance, and water autoionization -- yet
 the recovered quotient matches :math:`K_a` to rounding error:
 
-.. GENERATED FROM PYTHON SOURCE LINES 58-65
+.. GENERATED FROM PYTHON SOURCE LINES 58-66
 
 .. code-block:: Python
 
@@ -105,6 +105,7 @@ the recovered quotient matches :math:`K_a` to rounding error:
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -114,10 +115,35 @@ the recovered quotient matches :math:`K_a` to rounding error:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 67-71
+
+Check
+-----
+The quotient [H+][A-]/[HA] equals Ka at every concentration, while
+[H+]/[HA] drifts over orders of magnitude.
+
+.. GENERATED FROM PYTHON SOURCE LINES 71-78
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(h * A_minus / (acid.Ca - A_minus), acid.Ka, rtol=1e-8)
+    for Ca in Ca_values[::10]:
+        acid_c = WeakAcid(Ca=Ca, Ka=1.8e-4)
+        h_c = acid_c.h_concentration()
+        A_c = acid_c.Ka * Ca / (acid_c.Ka + h_c)
+        np.testing.assert_allclose(h_c * A_c / (Ca - A_c), acid_c.Ka, rtol=1e-8)
+    assert max(Q_other) / min(Q_other) > 10
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.704 seconds)
+   **Total running time of the script:** (0 minutes 1.078 seconds)
 
 
 .. _sphx_glr_download_api_gallery_solutions_acid_base_plot_02_law_of_mass_action.py:

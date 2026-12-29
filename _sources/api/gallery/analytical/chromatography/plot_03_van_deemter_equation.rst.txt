@@ -63,7 +63,7 @@ gives a minimum plate height
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 31-44
+.. GENERATED FROM PYTHON SOURCE LINES 31-45
 
 .. code-block:: Python
 
@@ -83,6 +83,7 @@ gives a minimum plate height
 
 
 
+
 .. image-sg:: /api/gallery/analytical/chromatography/images/sphx_glr_plot_03_van_deemter_equation_001.png
    :alt: van Deemter curve and its three terms
    :srcset: /api/gallery/analytical/chromatography/images/sphx_glr_plot_03_van_deemter_equation_001.png
@@ -92,10 +93,33 @@ gives a minimum plate height
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 46-50
+
+Check
+-----
+H = A + B/u + Cu is smallest at u_opt = sqrt(B/C), where H = A + 2
+sqrt(BC) and the two velocity-dependent terms are equal.
+
+.. GENERATED FROM PYTHON SOURCE LINES 50-55
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(u_opt, np.sqrt(B / C), rtol=1e-12)
+    np.testing.assert_allclose(H_min, A + 2 * np.sqrt(B * C), rtol=1e-12)
+    assert abs(u[np.argmin(H)] - u_opt) <= u[1] - u[0]
+    np.testing.assert_allclose(H.min(), H_min, rtol=1e-6)
+    np.testing.assert_allclose(B / u_opt, C * u_opt, rtol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.161 seconds)
+   **Total running time of the script:** (0 minutes 0.231 seconds)
 
 
 .. _sphx_glr_download_api_gallery_analytical_chromatography_plot_03_van_deemter_equation.py:

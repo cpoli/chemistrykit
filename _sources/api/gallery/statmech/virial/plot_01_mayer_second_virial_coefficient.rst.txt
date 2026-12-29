@@ -96,7 +96,7 @@ Consequences for the gas: at 1 bar the compressibility factor is
 Z = PV/RT ~ 1 + B_2 P / RT. Attraction makes Z < 1 below the Boyle
 temperature; repulsion makes Z > 1 above it.
 
-.. GENERATED FROM PYTHON SOURCE LINES 64-72
+.. GENERATED FROM PYTHON SOURCE LINES 64-73
 
 .. code-block:: Python
 
@@ -108,6 +108,7 @@ temperature; repulsion makes Z > 1 above it.
         print(f"T = {t:.0f} K: B_2 = {B2 * 1e6:7.2f} cm^3/mol, Z(1 bar) = {1 + B2 * 1.0e5 / (8.314462618 * t):.5f}")
 
     plt.show()
+
 
 
 
@@ -125,10 +126,32 @@ temperature; repulsion makes Z > 1 above it.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 74-79
+
+Check
+-----
+The Lennard-Jones Boyle temperature is 3.42 epsilon/k_B; B2 is negative
+below it and positive above, staying under the hard-sphere value
+2 pi N_A sigma^3/3.
+
+.. GENERATED FROM PYTHON SOURCE LINES 79-82
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(T_boyle / (epsilon / K_B), 3.418, rtol=2e-3)
+    assert np.all(B_lj[T < T_boyle] < 0) and np.all(B_lj[T > T_boyle] > 0)
+    assert B_lj.max() < B_hs
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.307 seconds)
+   **Total running time of the script:** (0 minutes 0.416 seconds)
 
 
 .. _sphx_glr_download_api_gallery_statmech_virial_plot_01_mayer_second_virial_coefficient.py:

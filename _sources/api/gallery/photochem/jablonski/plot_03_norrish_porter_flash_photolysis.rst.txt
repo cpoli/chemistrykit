@@ -65,7 +65,7 @@ decay of noisy "measured" points recovers the triplet lifetime.
 
 Fit ln(dA) vs delay: slope = -1/tau_T (S1 is long gone after 10 us).
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-54
+.. GENERATED FROM PYTHON SOURCE LINES 38-55
 
 .. code-block:: Python
 
@@ -88,6 +88,7 @@ Fit ln(dA) vs delay: slope = -1/tau_T (S1 is long gone after 10 us).
 
 
 
+
 .. image-sg:: /api/gallery/photochem/jablonski/images/sphx_glr_plot_03_norrish_porter_flash_photolysis_001.png
    :alt: Flash photolysis of a transient triplet
    :srcset: /api/gallery/photochem/jablonski/images/sphx_glr_plot_03_norrish_porter_flash_photolysis_001.png
@@ -103,10 +104,30 @@ Fit ln(dA) vs delay: slope = -1/tau_T (S1 is long gone after 10 us).
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 56-60
+
+Check
+-----
+The transient absorbance decays with the triplet lifetime 1/(kp + kic_T)
+= 50 microseconds, which the probe-delay fit recovers.
+
+.. GENERATED FROM PYTHON SOURCE LINES 60-62
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(1 / (kp + kic_T), 50e-6, rtol=1e-12)
+    assert abs(tau_fit - 50e-6) / 50e-6 < 0.05
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.181 seconds)
+   **Total running time of the script:** (0 minutes 0.266 seconds)
 
 
 .. _sphx_glr_download_api_gallery_photochem_jablonski_plot_03_norrish_porter_flash_photolysis.py:

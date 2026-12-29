@@ -164,7 +164,7 @@ The :math:`O_h` character table, colored by character, with the
 dimension (character under :math:`E`) and the g/u parity (character
 under :math:`i`) visible in the first and sixth columns:
 
-.. GENERATED FROM PYTHON SOURCE LINES 97-110
+.. GENERATED FROM PYTHON SOURCE LINES 97-111
 
 .. code-block:: Python
 
@@ -184,6 +184,7 @@ under :math:`i`) visible in the first and sixth columns:
 
 
 
+
 .. image-sg:: /api/gallery/structure/point_group/images/sphx_glr_plot_03_mulliken_symbols_001.png
    :alt: Mulliken labels of the $O_h$ irreducible representations
    :srcset: /api/gallery/structure/point_group/images/sphx_glr_plot_03_mulliken_symbols_001.png
@@ -193,10 +194,33 @@ under :math:`i`) visible in the first and sixth columns:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 112-117
+
+Check
+-----
+The characters fix the labels: in C3v, E has chi(E) = 2 and chi(C3) = -1,
+and in every group the squared dimensions add up to the group order
+(48 for O_h).
+
+.. GENERATED FROM PYTHON SOURCE LINES 117-121
+
+.. code-block:: Python
+
+    assert n_checked > 0
+    np.testing.assert_allclose([c3v.character("E", "E"), c3v.character("E", "2C3")], [2, -1])
+    dims = np.array([oh.character(irrep, "E") for irrep in oh.irreps])
+    np.testing.assert_allclose(np.sum(dims**2), 48)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.330 seconds)
+   **Total running time of the script:** (0 minutes 0.473 seconds)
 
 
 .. _sphx_glr_download_api_gallery_structure_point_group_plot_03_mulliken_symbols.py:

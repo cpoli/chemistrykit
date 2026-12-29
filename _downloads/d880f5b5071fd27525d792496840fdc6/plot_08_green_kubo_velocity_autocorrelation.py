@@ -71,3 +71,11 @@ print(f"Green-Kubo D = {D_gk:.4f}, Einstein D = {D_einstein:.4f}")
 print(f"most negative C(t)/C(0) = {np.min(vacf / vacf[0]):.3f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The VACF has a negative cage-rebound lobe, and its Green-Kubo integral
+# agrees with the Einstein MSD estimate of D.
+assert np.min(vacf / vacf[0]) < 0
+np.testing.assert_allclose(D_gk, D_einstein, rtol=0.15)

@@ -32,13 +32,14 @@ computes the minimum electrolysis voltage for the molten chlorides with
 :func:`~chemistrykit.electrochem.systems.electrolysis.minimum_applied_voltage_electrolytic`,
 and uses Faraday's law to estimate how much potassium a current yields.
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-25
+.. GENERATED FROM PYTHON SOURCE LINES 18-26
 
 .. code-block:: Python
 
     import matplotlib.pyplot as plt
     import numpy as np
 
+    from chemistrykit.constants import FARADAY
     from chemistrykit.electrochem.systems.electrolysis import faradays_law_mass, minimum_applied_voltage_electrolytic
     from chemistrykit.electrochem.systems.standard_potentials import STANDARD_REDUCTION_POTENTIALS as T
     from chemistrykit.electrochem.systems.standard_potentials import cell_potential, is_spontaneous
@@ -50,12 +51,12 @@ and uses Faraday's law to estimate how much potassium a current yields.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 26-28
+.. GENERATED FROM PYTHON SOURCE LINES 27-29
 
 Could zinc or iron (the reducing agents available in 1807) reduce K+?
 The cell "K+ reduced by Zn" has a strongly negative potential: no.
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-33
+.. GENERATED FROM PYTHON SOURCE LINES 29-34
 
 .. code-block:: Python
 
@@ -80,13 +81,13 @@ The cell "K+ reduced by Zn" has a strongly negative potential: no.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-37
+.. GENERATED FROM PYTHON SOURCE LINES 35-38
 
 Driving the reaction electrically: minimum voltage to decompose the
 chloride into metal (cathode) and chlorine (anode), using standard
 aqueous potentials as an estimate for the molten salt.
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-44
+.. GENERATED FROM PYTHON SOURCE LINES 38-45
 
 .. code-block:: Python
 
@@ -113,7 +114,7 @@ aqueous potentials as an estimate for the molten salt.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-58
+.. GENERATED FROM PYTHON SOURCE LINES 46-60
 
 .. code-block:: Python
 
@@ -133,6 +134,7 @@ aqueous potentials as an estimate for the molten salt.
 
 
 
+
 .. image-sg:: /api/gallery/electrochem/electrolysis/images/sphx_glr_plot_03_davy_alkali_metals_001.png
    :alt: Davy's targets: K and Na near the bottom of the series
    :srcset: /api/gallery/electrochem/electrolysis/images/sphx_glr_plot_03_davy_alkali_metals_001.png
@@ -142,10 +144,33 @@ aqueous potentials as an estimate for the molten salt.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 61-65
+
+Check
+-----
+Neither Zn nor Fe can reduce K+ or Na+; electrolysis of KCl needs at
+least 2.93 + 1.36 = 4.29 V; 1 A for an hour gives 1.46 g of potassium.
+
+.. GENERATED FROM PYTHON SOURCE LINES 65-70
+
+.. code-block:: Python
+
+    for metal in ("Zn2+/Zn", "Fe2+/Fe"):
+        for target in ("K+/K", "Na+/Na"):
+            assert not is_spontaneous(cell_potential(cathode=T[target], anode=T[metal]))
+    np.testing.assert_allclose(minimum_applied_voltage_electrolytic(cell_potential(cathode=T["K+/K"], anode=T["Cl2/Cl-"])), 4.29, atol=0.01)
+    np.testing.assert_allclose(mass_K, 3600.0 * 39.098 / FARADAY, rtol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.177 seconds)
+   **Total running time of the script:** (0 minutes 0.251 seconds)
 
 
 .. _sphx_glr_download_api_gallery_electrochem_electrolysis_plot_03_davy_alkali_metals.py:

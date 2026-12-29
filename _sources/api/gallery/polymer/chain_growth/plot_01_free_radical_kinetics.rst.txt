@@ -105,7 +105,7 @@ of free-radical (vs. e.g. ionic) chain polymerization.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-61
+.. GENERATED FROM PYTHON SOURCE LINES 49-62
 
 .. code-block:: Python
 
@@ -124,6 +124,7 @@ of free-radical (vs. e.g. ionic) chain polymerization.
 
 
 
+
 .. image-sg:: /api/gallery/polymer/chain_growth/images/sphx_glr_plot_01_free_radical_kinetics_001.png
    :alt: Initiator and monomer depletion, Radical concentration relaxes to SSA
    :srcset: /api/gallery/polymer/chain_growth/images/sphx_glr_plot_01_free_radical_kinetics_001.png
@@ -133,10 +134,31 @@ of free-radical (vs. e.g. ionic) chain polymerization.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 63-67
+
+Check
+-----
+The radical concentration settles at sqrt(f kd [I]/kt), and
+Rp = kp [M] sqrt(f kd [I]/kt) grows as sqrt([I]).
+
+.. GENERATED FROM PYTHON SOURCE LINES 67-70
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(R_ss, np.sqrt(f * kd * I0 / kt), rtol=1e-12)
+    np.testing.assert_allclose(R_numeric_final, R_ss, rtol=0.01)
+    np.testing.assert_allclose(Rp_values / np.sqrt(I_values), Rp_values[0] / np.sqrt(I_values[0]), rtol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.227 seconds)
+   **Total running time of the script:** (0 minutes 1.638 seconds)
 
 
 .. _sphx_glr_download_api_gallery_polymer_chain_growth_plot_01_free_radical_kinetics.py:

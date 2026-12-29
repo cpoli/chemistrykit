@@ -57,3 +57,14 @@ for C in (1, 2):
 print("N2O4/NO2 gas with the reaction at equilibrium: F =", gibbs_phase_rule(n_components=2, n_phases=1, reactions=1))
 
 plt.show()
+
+# %%
+# Check
+# -----
+# F = C - P + 2 - r: one-phase regions are bivariant, lines univariant,
+# the triple point invariant; water's melting line slopes backwards.
+assert gibbs_phase_rule(1, 1) == 2 and gibbs_phase_rule(1, 2) == 1 and gibbs_phase_rule(1, 3) == 0
+assert gibbs_phase_rule(2, 1) == 3
+assert gibbs_phase_rule(n_components=2, n_phases=1, reactions=1) == 2
+assert slope < 0
+np.testing.assert_allclose(vaporization.pressure(T_tp), P_tp, rtol=1e-12)

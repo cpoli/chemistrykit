@@ -32,33 +32,7 @@ diffusion-limited for exergonic transfer and falls off exponentially for
 endergonic transfer; it does not show the Marcus inverted region at very
 negative :math:`\Delta G_{ET}`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-47
-
-
-
-.. image-sg:: /api/gallery/photochem/electron_transfer/images/sphx_glr_plot_01_rehm_weller_quenching_001.png
-   :alt: Rehm-Weller: quenching rate vs. electron-transfer free energy
-   :srcset: /api/gallery/photochem/electron_transfer/images/sphx_glr_plot_01_rehm_weller_quenching_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    E_ox = 0.8 V: dG_ET = -0.56 eV, kq = 1.32e+10 1/(M s)
-    E_ox = 1.0 V: dG_ET = -0.36 eV, kq = 1.18e+10 1/(M s)
-    E_ox = 1.2 V: dG_ET = -0.16 eV, kq = 6.86e+09 1/(M s)
-    E_ox = 1.4 V: dG_ET = +0.04 eV, kq = 5.11e+08 1/(M s)
-    E_ox = 1.6 V: dG_ET = +0.24 eV, kq = 1.21e+06 1/(M s)
-    E_ox = 1.8 V: dG_ET = +0.44 eV, kq = 7.60e+02 1/(M s)
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 18-48
 
 .. code-block:: Python
 
@@ -93,9 +67,54 @@ negative :math:`\Delta G_{ET}`.
     plt.show()
 
 
+
+
+.. image-sg:: /api/gallery/photochem/electron_transfer/images/sphx_glr_plot_01_rehm_weller_quenching_001.png
+   :alt: Rehm-Weller: quenching rate vs. electron-transfer free energy
+   :srcset: /api/gallery/photochem/electron_transfer/images/sphx_glr_plot_01_rehm_weller_quenching_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    E_ox = 0.8 V: dG_ET = -0.56 eV, kq = 1.32e+10 1/(M s)
+    E_ox = 1.0 V: dG_ET = -0.36 eV, kq = 1.18e+10 1/(M s)
+    E_ox = 1.2 V: dG_ET = -0.16 eV, kq = 6.86e+09 1/(M s)
+    E_ox = 1.4 V: dG_ET = +0.04 eV, kq = 5.11e+08 1/(M s)
+    E_ox = 1.6 V: dG_ET = +0.24 eV, kq = 1.21e+06 1/(M s)
+    E_ox = 1.8 V: dG_ET = +0.44 eV, kq = 7.60e+02 1/(M s)
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 49-53
+
+Check
+-----
+dG_ET = E_ox - E_red - E00 + w; k_q falls from near the diffusion plateau
+k_d/1.25 for strongly exergonic transfer to almost nothing for endergonic transfer.
+
+.. GENERATED FROM PYTHON SOURCE LINES 53-57
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(dG_pairs, E_ox + 1.6 - 2.9 - 0.06, rtol=1e-12)
+    assert np.all(np.diff(kq) < 0)
+    np.testing.assert_allclose(kq[0], 2.0e10 / 1.25, rtol=0.05)
+    assert kq[-1] < 1e-6 * kq[0]
+
+
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.145 seconds)
+   **Total running time of the script:** (0 minutes 0.203 seconds)
 
 
 .. _sphx_glr_download_api_gallery_photochem_electron_transfer_plot_01_rehm_weller_quenching.py:

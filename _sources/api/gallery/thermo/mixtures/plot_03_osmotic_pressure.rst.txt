@@ -31,13 +31,14 @@ depression and boiling-point elevation
 (:func:`~chemistrykit.thermo.systems.mixtures.freezing_point_depression`,
 :func:`~chemistrykit.thermo.systems.mixtures.boiling_point_elevation`).
 
-.. GENERATED FROM PYTHON SOURCE LINES 17-52
+.. GENERATED FROM PYTHON SOURCE LINES 17-53
 
 .. code-block:: Python
 
     import matplotlib.pyplot as plt
     import numpy as np
 
+    from chemistrykit.constants import R
     from chemistrykit.thermo.systems.equations_of_state import IdealGas
     from chemistrykit.thermo.systems.mixtures import (
         CRYOSCOPIC_CONSTANTS,
@@ -82,7 +83,7 @@ depression and boiling-point elevation
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-57
+.. GENERATED FROM PYTHON SOURCE LINES 54-59
 
 .. code-block:: Python
 
@@ -90,6 +91,7 @@ depression and boiling-point elevation
     print(f"Isotonic saline (0.154 M NaCl, i = 2) at 37 degC: Pi = {osmotic_pressure(154.0, 310.15, i=2.0) / 1e5:.2f} bar")
 
     plt.show()
+
 
 
 
@@ -104,10 +106,32 @@ depression and boiling-point elevation
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 60-64
+
+Check
+-----
+van 't Hoff's Pi = i c R T is the ideal-gas law for the solute: 2.48 bar
+for 0.1 M sucrose and 7.9 bar for isotonic saline; Delta T_f = i K_f b.
+
+.. GENERATED FROM PYTHON SOURCE LINES 64-68
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(osmotic_pressure(M, T, i=1.0), M * R * T, rtol=1e-12)
+    np.testing.assert_allclose(osmotic_pressure(100.0, T) / 1e5, 2.479, rtol=1e-3)
+    np.testing.assert_allclose(osmotic_pressure(154.0, 310.15, i=2.0) / 1e5, 7.94, rtol=2e-3)
+    np.testing.assert_allclose(freezing_point_depression(water["Kf"], b, i=2.0), 2.0 * water["Kf"] * b, rtol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.292 seconds)
+   **Total running time of the script:** (0 minutes 0.441 seconds)
 
 
 .. _sphx_glr_download_api_gallery_thermo_mixtures_plot_03_osmotic_pressure.py:

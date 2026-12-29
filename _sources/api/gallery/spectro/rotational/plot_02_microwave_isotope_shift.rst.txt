@@ -106,7 +106,7 @@ their reduced masses. It is the same for every line, and it matches
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-64
+.. GENERATED FROM PYTHON SOURCE LINES 54-65
 
 .. code-block:: Python
 
@@ -123,6 +123,7 @@ their reduced masses. It is the same for every line, and it matches
 
 
 
+
 .. image-sg:: /api/gallery/spectro/rotational/images/sphx_glr_plot_02_microwave_isotope_shift_001.png
    :alt: CO rotational lines in the microwave: heavier isotopologues shift down
    :srcset: /api/gallery/spectro/rotational/images/sphx_glr_plot_02_microwave_isotope_shift_001.png
@@ -132,10 +133,32 @@ their reduced masses. It is the same for every line, and it matches
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 66-70
+
+Check
+-----
+A shared bond length reproduces each isotopologue's J = 1 <- 0 line, and
+every line shifts by the same reduced-mass ratio.
+
+.. GENERATED FROM PYTHON SOURCE LINES 70-74
+
+.. code-block:: Python
+
+    for name, (_, _, measured) in isotopologues.items():
+        np.testing.assert_allclose(frequencies_ghz[name][0], measured, rtol=2e-3)
+    np.testing.assert_allclose(observed_ratio, ratio_13c, rtol=1e-12)
+    np.testing.assert_allclose(ratio_13c, 110.201 / 115.271, rtol=1e-3)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.057 seconds)
+   **Total running time of the script:** (0 minutes 0.081 seconds)
 
 
 .. _sphx_glr_download_api_gallery_spectro_rotational_plot_02_microwave_isotope_shift.py:

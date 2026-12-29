@@ -687,7 +687,16 @@ because real ions are not hard spheres.</p>
 </span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../../../_images/sphx_glr_plot_01_pauling_radius_ratio_001.png" srcset="../../../../_images/sphx_glr_plot_01_pauling_radius_ratio_001.png" alt="Pauling's radius-ratio bands vs. observed structures" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.106 seconds)</p>
+<img src="../../../../_images/sphx_glr_plot_01_pauling_radius_ratio_001.png" srcset="../../../../_images/sphx_glr_plot_01_pauling_radius_ratio_001.png" alt="Pauling's radius-ratio bands vs. observed structures" class = "sphx-glr-single-img"/><section id="check">
+<h2>Check<a class="headerlink" href="#check" title="Link to this heading">#</a></h2>
+<p>r+/r- picks CN 4 for ZnS, 6 for NaCl, MgO and rutile, 8 for CsCl and
+fluorite; only BeO and LiI, just past a limit, break the rule.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">name</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">cn</span></a> <span class="ow">in</span> <span class="p">(</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">ZnS (zinc blende)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">NaCl (rock salt)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">MgO (rock salt)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">CsCl</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">CaF2 (fluorite)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">assert</span> <span class="n">radius_ratio_coordination</span><span class="p">(</span><span class="o">*</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">compounds</span></a><span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">name</span></a><span class="p">]</span><span class="p">[</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">coordination_number</span> <span class="o">==</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">cn</span></a><span class="w">
+</span><span class="k">assert</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">hits</span></a> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">compounds</span></a><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="w">
+</span><span class="k">assert</span> <span class="n">radius_ratio_coordination</span><span class="p">(</span><span class="mf">76.0</span><span class="p">,</span> <span class="mf">220.0</span><span class="p">)</span><span class="o">.</span><span class="n">coordination_number</span> <span class="o">!=</span> <span class="mi">6</span><span class="w">
+</span></pre></div></div>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.148 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-api-gallery-crystal-crystal-chemistry-plot-01-pauling-radius-ratio-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../../../_downloads/69ddc048b1be3c78e902c3ae1cc56828/plot_01_pauling_radius_ratio.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_01_pauling_radius_ratio.ipynb</span></code></a></p>
@@ -700,6 +709,7 @@ because real ions are not hard spheres.</p>
 </div>
 </div>
 <p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
 </section>
 
 
@@ -740,6 +750,18 @@ because real ions are not hard spheres.</p>
                 <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check">Check</a></li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
 

@@ -45,3 +45,13 @@ print(f"fitted dH = {fit.delta_h / 1000:.2f} kJ/mol (true {dH_true / 1000:.2f})"
 print(f"fitted dS = {fit.delta_s:.1f} J/(mol K) (true {dS_true:.1f}); R^2 = {fit.r_squared:.4f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# ln K against 1/T is a line of slope -dH/R and intercept dS/R; the fit
+# recovers both from 5% noisy data.
+assert abs(fit.delta_h - dH_true) / dH_true < 0.05
+assert abs(fit.delta_s - dS_true) / dS_true < 0.1
+K_exact = van_t_hoff_equilibrium_constant(T_data, T_ref=T_ref, K_ref=K_ref, delta_h=dH_true)
+np.testing.assert_allclose(fit_van_t_hoff(T_data, K_exact).delta_h, dH_true, rtol=1e-8)

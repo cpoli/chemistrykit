@@ -17,6 +17,7 @@ depression and boiling-point elevation
 import matplotlib.pyplot as plt
 import numpy as np
 
+from chemistrykit.constants import R
 from chemistrykit.thermo.systems.equations_of_state import IdealGas
 from chemistrykit.thermo.systems.mixtures import (
     CRYOSCOPIC_CONSTANTS,
@@ -54,3 +55,13 @@ print(f"0.1 M sucrose at 25 degC: Pi = {osmotic_pressure(100.0, T) / 1e5:.3f} ba
 print(f"Isotonic saline (0.154 M NaCl, i = 2) at 37 degC: Pi = {osmotic_pressure(154.0, 310.15, i=2.0) / 1e5:.2f} bar")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# van 't Hoff's Pi = i c R T is the ideal-gas law for the solute: 2.48 bar
+# for 0.1 M sucrose and 7.9 bar for isotonic saline; Delta T_f = i K_f b.
+np.testing.assert_allclose(osmotic_pressure(M, T, i=1.0), M * R * T, rtol=1e-12)
+np.testing.assert_allclose(osmotic_pressure(100.0, T) / 1e5, 2.479, rtol=1e-3)
+np.testing.assert_allclose(osmotic_pressure(154.0, 310.15, i=2.0) / 1e5, 7.94, rtol=2e-3)
+np.testing.assert_allclose(freezing_point_depression(water["Kf"], b, i=2.0), 2.0 * water["Kf"] * b, rtol=1e-12)

@@ -107,3 +107,14 @@ ax.set_title(r"Mulliken labels of the $O_h$ irreducible representations")
 fig.colorbar(im, ax=ax, label="character")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The characters fix the labels: in C3v, E has chi(E) = 2 and chi(C3) = -1,
+# and in every group the squared dimensions add up to the group order
+# (48 for O_h).
+assert n_checked > 0
+np.testing.assert_allclose([c3v.character("E", "E"), c3v.character("E", "2C3")], [2, -1])
+dims = np.array([oh.character(irrep, "E") for irrep in oh.irreps])
+np.testing.assert_allclose(np.sum(dims**2), 48)

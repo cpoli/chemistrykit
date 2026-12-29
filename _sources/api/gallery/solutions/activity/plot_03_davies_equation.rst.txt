@@ -35,12 +35,13 @@ implemented by
 The comparison below shows the minimum near :math:`I \approx 0.4` mol/L
 and the upturn that the Debye-Huckel family misses.
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-43
+.. GENERATED FROM PYTHON SOURCE LINES 21-44
 
 .. code-block:: Python
 
     import matplotlib.pyplot as plt
     import numpy as np
+    from scipy.optimize import brentq
 
     from chemistrykit.solutions.systems.activity import (
         activity_coefficient_davies,
@@ -73,11 +74,11 @@ and the upturn that the Debye-Huckel family misses.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-45
+.. GENERATED FROM PYTHON SOURCE LINES 45-46
 
 Location of the Davies minimum for b = 0.3, found on a fine grid:
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-52
+.. GENERATED FROM PYTHON SOURCE LINES 46-54
 
 .. code-block:: Python
 
@@ -92,6 +93,7 @@ Location of the Davies minimum for b = 0.3, found on a fine grid:
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -101,10 +103,31 @@ Location of the Davies minimum for b = 0.3, found on a fine grid:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 55-59
+
+Check
+-----
+Davies' -A z^2 (sqrt(I)/(1 + sqrt(I)) - 0.3 I) has its minimum where
+1/(2 sqrt(I)(1 + sqrt(I))^2) = 0.3, near I = 0.47 M.
+
+.. GENERATED FROM PYTHON SOURCE LINES 59-62
+
+.. code-block:: Python
+
+    I_star = brentq(lambda I: 1 / (2 * np.sqrt(I) * (1 + np.sqrt(I)) ** 2) - 0.3, 0.05, 2.0)
+    assert abs(I_fine[i_min] - I_star) < 1e-3
+    np.testing.assert_allclose(activity_coefficient_davies(1, 1e-6), activity_coefficient_debye_huckel_limiting(1, 1e-6), rtol=1e-5)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.119 seconds)
+   **Total running time of the script:** (0 minutes 0.270 seconds)
 
 
 .. _sphx_glr_download_api_gallery_solutions_activity_plot_03_davies_equation.py:

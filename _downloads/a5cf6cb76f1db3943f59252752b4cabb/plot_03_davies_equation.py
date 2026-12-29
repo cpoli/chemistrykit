@@ -20,6 +20,7 @@ and the upturn that the Debye-Huckel family misses.
 # %%
 import matplotlib.pyplot as plt
 import numpy as np
+from scipy.optimize import brentq
 
 from chemistrykit.solutions.systems.activity import (
     activity_coefficient_davies,
@@ -49,3 +50,12 @@ i_min = int(np.argmin(gamma_fine))
 print(f"Davies minimum: gamma = {gamma_fine[i_min]:.4f} at I = {I_fine[i_min]:.3f} mol/L")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Davies' -A z^2 (sqrt(I)/(1 + sqrt(I)) - 0.3 I) has its minimum where
+# 1/(2 sqrt(I)(1 + sqrt(I))^2) = 0.3, near I = 0.47 M.
+I_star = brentq(lambda I: 1 / (2 * np.sqrt(I) * (1 + np.sqrt(I)) ** 2) - 0.3, 0.05, 2.0)
+assert abs(I_fine[i_min] - I_star) < 1e-3
+np.testing.assert_allclose(activity_coefficient_davies(1, 1e-6), activity_coefficient_debye_huckel_limiting(1, 1e-6), rtol=1e-5)

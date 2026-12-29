@@ -34,29 +34,7 @@ synthetic "measurements" with 3% seeded noise are fit back to recover
 :math:`K` and :math:`a`
 (:func:`~chemistrykit.polymer.systems.solution_viscosity.fit_mark_houwink`).
 
-.. GENERATED FROM PYTHON SOURCE LINES 20-50
-
-
-
-.. image-sg:: /api/gallery/polymer/solution_properties/images/sphx_glr_plot_02_mark_houwink_001.png
-   :alt: Mark-Houwink: $[\eta] = K M^a$
-   :srcset: /api/gallery/polymer/solution_properties/images/sphx_glr_plot_02_mark_houwink_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    theta solvent (nu=1/2): true a = 0.500, fitted a = 0.496; true K = 0.08, fitted K = 0.0835
-    good solvent (nu=3/5): true a = 0.800, fitted a = 0.811; true K = 0.01, fitted K = 0.00872
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 20-51
 
 .. code-block:: Python
 
@@ -92,9 +70,51 @@ synthetic "measurements" with 3% seeded noise are fit back to recover
     plt.show()
 
 
+
+
+.. image-sg:: /api/gallery/polymer/solution_properties/images/sphx_glr_plot_02_mark_houwink_001.png
+   :alt: Mark-Houwink: $[\eta] = K M^a$
+   :srcset: /api/gallery/polymer/solution_properties/images/sphx_glr_plot_02_mark_houwink_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    theta solvent (nu=1/2): true a = 0.500, fitted a = 0.496; true K = 0.08, fitted K = 0.0835
+    good solvent (nu=3/5): true a = 0.800, fitted a = 0.811; true K = 0.01, fitted K = 0.00872
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 52-56
+
+Check
+-----
+Flory-Fox gives a = 3 nu - 1: 0.5 in a theta solvent and 0.8 in a good
+one, and the log-log fit recovers both exponents.
+
+.. GENERATED FROM PYTHON SOURCE LINES 56-61
+
+.. code-block:: Python
+
+    np.testing.assert_allclose([mark_houwink_exponent_from_flory(0.5), mark_houwink_exponent_from_flory(0.6)], [0.5, 0.8], rtol=1e-12)
+    rng_check = np.random.default_rng(0)
+    for K, a in cases.values():
+        eta = mark_houwink_intrinsic_viscosity(M, K, a) * (1 + 0.03 * rng_check.standard_normal(M.size))
+        assert abs(fit_mark_houwink(M, eta)[1] - a) < 0.03
+
+
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.203 seconds)
+   **Total running time of the script:** (0 minutes 0.422 seconds)
 
 
 .. _sphx_glr_download_api_gallery_polymer_solution_properties_plot_02_mark_houwink.py:

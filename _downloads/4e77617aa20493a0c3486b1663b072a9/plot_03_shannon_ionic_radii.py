@@ -12,6 +12,7 @@ their periodic trends are plotted.
 
 # %%
 import matplotlib.pyplot as plt
+import numpy as np
 
 from chemistrykit.crystal.utils.reference_data import SHANNON_IONIC_RADII_PM as R
 
@@ -53,3 +54,11 @@ axes[1].set_ylabel(r"Shannon $r_+ + r_-$ (pm)")
 axes[1].set_title("Additivity of Shannon radii")
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Ionic radii grow down each group, and r+ + r- reproduces measured
+# nearest-neighbour distances to within 5%.
+assert np.all(np.diff([R[i] for i in alkali]) > 0) and np.all(np.diff([R[i] for i in halide]) > 0)
+np.testing.assert_allclose(sums, measured, rtol=0.05)

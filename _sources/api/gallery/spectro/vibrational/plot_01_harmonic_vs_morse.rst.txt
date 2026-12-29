@@ -28,11 +28,12 @@ band positions to recover the spectroscopic constants
 :math:`\omega_e`/:math:`\omega_ex_e` -- exactly the way real
 anharmonicity constants are measured from an observed overtone spectrum.
 
-.. GENERATED FROM PYTHON SOURCE LINES 14-34
+.. GENERATED FROM PYTHON SOURCE LINES 14-35
 
 .. code-block:: Python
 
     import matplotlib.pyplot as plt
+    import numpy as np
     import scipy.constants as sc
 
     from chemistrykit.quantum.systems.harmonic_oscillator import MorseOscillator
@@ -67,13 +68,13 @@ anharmonicity constants are measured from an observed overtone spectrum.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-38
+.. GENERATED FROM PYTHON SOURCE LINES 36-39
 
 Recovering the spectroscopic constants from just these two observed
 band positions -- exactly, no fitting -- and confirming they predict
 the (unused, held-out) third overtone correctly:
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-45
+.. GENERATED FROM PYTHON SOURCE LINES 39-46
 
 .. code-block:: Python
 
@@ -98,7 +99,7 @@ the (unused, held-out) third overtone correctly:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-51
+.. GENERATED FROM PYTHON SOURCE LINES 47-53
 
 .. code-block:: Python
 
@@ -107,6 +108,7 @@ the (unused, held-out) third overtone correctly:
     ax.set_xlabel("wavenumber (cm^-1)")
     ax.set_title("Morse-oscillator overtone progression (decreasing spacing)")
     plt.show()
+
 
 
 
@@ -119,10 +121,32 @@ the (unused, held-out) third overtone correctly:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 54-59
+
+Check
+-----
+Morse levels give nu(0->v) = v omega_e - v(v+1) omega_e x_e, so two bands
+fix both constants and predict the third exactly; omega_e is the harmonic
+sqrt(k/mu)/(2 pi c).
+
+.. GENERATED FROM PYTHON SOURCE LINES 59-62
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(predicted_nu03, nu03, rtol=1e-10)
+    np.testing.assert_allclose(omega_e, harmonic_nu, rtol=1e-6)
+    assert nu02 < 2 * nu01 and omega_e_xe > 0
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.074 seconds)
+   **Total running time of the script:** (0 minutes 0.117 seconds)
 
 
 .. _sphx_glr_download_api_gallery_spectro_vibrational_plot_01_harmonic_vs_morse.py:

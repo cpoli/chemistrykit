@@ -81,7 +81,7 @@ At high added Cl-, the salt's own contribution to [Cl-] becomes
 negligible, so ``s ~= Ksp/[Cl-]`` -- a straight line on this log-log
 plot, which the numerical solver's curve should approach:
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-48
+.. GENERATED FROM PYTHON SOURCE LINES 43-49
 
 .. code-block:: Python
 
@@ -90,6 +90,7 @@ plot, which the numerical solver's curve should approach:
     print(f"At [Cl-]=0.10 M: exact s = {s_common[-1]:.3e}, approximation Ksp/[Cl-] = {s_approx[-1]:.3e}")
 
     plt.show()
+
 
 
 
@@ -103,10 +104,32 @@ plot, which the numerical solver's curve should approach:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 50-54
+
+Check
+-----
+s = sqrt(Ksp) in pure water; with added chloride s(s + [Cl-]0) = Ksp, so
+s falls towards Ksp/[Cl-].
+
+.. GENERATED FROM PYTHON SOURCE LINES 54-58
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(s_pure, np.sqrt(Ksp_AgCl), rtol=1e-10)
+    s_common = np.array(s_common)
+    np.testing.assert_allclose(s_common * (s_common + Cl_added), Ksp_AgCl, rtol=1e-8)
+    np.testing.assert_allclose(s_common[-1], s_approx[-1], rtol=1e-6)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.223 seconds)
+   **Total running time of the script:** (0 minutes 0.304 seconds)
 
 
 .. _sphx_glr_download_api_gallery_solutions_solubility_plot_01_le_chatelier_common_ion_effect.py:

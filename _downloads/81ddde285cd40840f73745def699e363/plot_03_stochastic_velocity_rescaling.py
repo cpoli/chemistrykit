@@ -71,3 +71,13 @@ for name, ks in samples.items():
     print(f"{name}: mean K = {ks.mean():.1f} (canonical {k_bar:.1f}), std = {ks.std():.2f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Both reach the target mean K, but only stochastic rescaling has the
+# canonical Gamma(N_f/2, kT) spread; Berendsen's is far too narrow.
+for ks in samples.values():
+    assert abs(ks.mean() - k_bar) < 0.03 * k_bar
+np.testing.assert_allclose(samples["stochastic velocity rescaling"].std(), canonical.std(), rtol=0.15)
+assert samples["Berendsen"].std() < 0.5 * canonical.std()

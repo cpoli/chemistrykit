@@ -40,6 +40,7 @@ def lotka_invariant(X, Y):
     return k2 * X - k3 * np.log(X) + k2 * Y - k1A * np.log(Y)
 
 
+drift = []
 fig, axes = plt.subplots(1, 3, figsize=(16, 4.5))
 for X0, color in [(1.2, "steelblue"), (1.6, "darkorange"), (2.2, "seagreen"), (3.0, "crimson")]:
     net = StoichiometricNetwork(species, stoich, [k1A, k2, k3], orders, state0=[X0, 1.0, 0.0])
@@ -48,7 +49,8 @@ for X0, color in [(1.2, "steelblue"), (1.6, "darkorange"), (2.2, "seagreen"), (3
     axes[0].plot(X, Y, color=color, label=f"X0 = {X0}")
     V = lotka_invariant(X, Y)
     axes[1].plot(result.t, V - V[0], color=color)
-    print(f"X0={X0}: relative drift of the invariant V = {np.ptp(V) / abs(V[0]):.1e}")
+    drift.append(np.ptp(V) / abs(V[0]))
+    print(f"X0={X0}: relative drift of the invariant V = {drift[-1]:.1e}")
     if X0 == 2.2:
         axes[2].plot(result.t, X, color="steelblue", label="[X]")
         axes[2].plot(result.t, Y, color="darkorange", label="[Y]")
@@ -73,3 +75,10 @@ fig.tight_layout()
 # amplitude persists forever.
 
 plt.show()
+
+# %%
+# Check
+# -----
+# V = k2 X - k3 ln X + k2 Y - k1[A] ln Y is conserved on every orbit, so the
+# orbits are neutral closed curves, not a limit cycle.
+assert max(drift) < 1e-8

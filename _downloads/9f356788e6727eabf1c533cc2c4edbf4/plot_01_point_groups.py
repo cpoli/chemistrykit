@@ -85,3 +85,13 @@ for i, (name, molecule) in enumerate(molecules.items(), start=1):
 fig.suptitle("Schoenflies symbols found from the geometry")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The elements behind each symbol: water has a C2 axis and two mirror
+# planes, methane four C3 axes and no inversion centre, CO2 an inversion
+# centre and a horizontal mirror.
+assert results["water"].principal_axis_order == 2 and results["water"].n_mirror_planes == 2
+assert results["methane"].n_c3_axes == 4 and not results["methane"].has_inversion_center
+assert results["carbon dioxide"].has_inversion_center and results["carbon dioxide"].has_sigma_h

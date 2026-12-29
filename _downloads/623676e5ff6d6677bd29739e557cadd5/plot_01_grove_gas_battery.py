@@ -19,6 +19,7 @@ compared with the Carnot limit of a heat engine.
 import matplotlib.pyplot as plt
 import numpy as np
 
+from chemistrykit.constants import FARADAY
 from chemistrykit.electrochem.systems.fuel_cell import (
     fuel_cell_efficiency_limit,
     reversible_cell_voltage,
@@ -56,3 +57,15 @@ ax2.legend()
 fig.suptitle("Grove's hydrogen-oxygen cell")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# E = -dG/(nF) = 1.229 V, matching the table; the efficiency limit is
+# dG/dH = 83%. It falls with T while Carnot's rises, so the fuel cell wins
+# at low temperature and loses at high temperature.
+np.testing.assert_allclose(E_gibbs, 1.229, atol=1e-3)
+np.testing.assert_allclose(E_table, E_gibbs, atol=2e-3)
+np.testing.assert_allclose(fuel_cell_efficiency_limit(dG, dH), dG / dH, rtol=1e-12)
+np.testing.assert_allclose(np.diff(E_T) / np.diff(T), dS / (n * FARADAY), rtol=1e-6)
+assert eff_fc[0] > eff_carnot[0] and eff_fc[-1] < eff_carnot[-1]

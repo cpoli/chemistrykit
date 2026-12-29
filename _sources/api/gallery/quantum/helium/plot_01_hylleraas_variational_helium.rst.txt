@@ -97,7 +97,7 @@ free electron (-0.5 hartree), wrongly predicting H- unbound; Bethe and
 Hylleraas (1929-1930) showed with correlated trial functions that it is
 in fact bound.
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-70
+.. GENERATED FROM PYTHON SOURCE LINES 54-71
 
 .. code-block:: Python
 
@@ -120,6 +120,7 @@ in fact bound.
 
 
 
+
 .. image-sg:: /api/gallery/quantum/helium/images/sphx_glr_plot_01_hylleraas_variational_helium_002.png
    :alt: Screened-charge helium-like ions: error vs. nuclear charge
    :srcset: /api/gallery/quantum/helium/images/sphx_glr_plot_01_hylleraas_variational_helium_002.png
@@ -139,10 +140,33 @@ in fact bound.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 72-77
+
+Check
+-----
+The screened-charge minimum is zeta = Z - 5/16 with E = -zeta^2 (-2.8477
+hartree for He); it lies above every exact energy, more so for small Z,
+and leaves H- above -0.5 hartree (unbound).
+
+.. GENERATED FROM PYTHON SOURCE LINES 77-81
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(result.effective_charge, 27 / 16, rtol=1e-6)
+    np.testing.assert_allclose(result.energy / HARTREE_ENERGY, -((27 / 16) ** 2), rtol=1e-6)
+    assert np.all(errors > 0) and np.all(np.diff(errors) < 0)
+    assert variational[0] > -0.5
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.159 seconds)
+   **Total running time of the script:** (0 minutes 0.226 seconds)
 
 
 .. _sphx_glr_download_api_gallery_quantum_helium_plot_01_hylleraas_variational_helium.py:

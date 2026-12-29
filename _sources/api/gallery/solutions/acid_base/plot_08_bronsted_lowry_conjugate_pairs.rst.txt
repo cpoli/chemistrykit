@@ -95,7 +95,7 @@ conjugate pairs are placed on the line :math:`pK_a + pK_b = 14`.
 
 Acetate as a Bronsted base in its own right:
 
-.. GENERATED FROM PYTHON SOURCE LINES 63-68
+.. GENERATED FROM PYTHON SOURCE LINES 63-69
 
 .. code-block:: Python
 
@@ -104,6 +104,7 @@ Acetate as a Bronsted base in its own right:
     print(f"0.10 M sodium acetate: Kb = {acetate.Kb:.3e}, pH = {acetate.pH():.3f}")
 
     plt.show()
+
 
 
 
@@ -117,10 +118,34 @@ Acetate as a Bronsted base in its own right:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 70-74
+
+Check
+-----
+pKa + pKb = 14 for each pair; each acid is acidic and its conjugate base
+basic, with 0.10 M acetate at pH 8.87.
+
+.. GENERATED FROM PYTHON SOURCE LINES 74-80
+
+.. code-block:: Python
+
+    for Ka in pairs.values():
+        np.testing.assert_allclose(-np.log10(Ka) - np.log10(Kw / Ka), 14.0, rtol=1e-12)
+    assert all(a < 7 < b for a, b in zip(pH_acid, pH_base, strict=True))
+    Ka_values = np.array(list(pairs.values()))
+    assert np.all(np.diff(np.array(pH_base)[np.argsort(Ka_values)]) < 0)  # weaker acid, stronger conjugate base
+    np.testing.assert_allclose(acetate.pH(), 8.87, atol=0.01)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.202 seconds)
+   **Total running time of the script:** (0 minutes 0.259 seconds)
 
 
 .. _sphx_glr_download_api_gallery_solutions_acid_base_plot_08_bronsted_lowry_conjugate_pairs.py:

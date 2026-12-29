@@ -108,7 +108,7 @@ The same machinery applies to a whole molecule: for independent modes
 the partition function factorizes, so ln q and every derived function
 are sums over modes. ``thermodynamic_functions`` bundles them:
 
-.. GENERATED FROM PYTHON SOURCE LINES 76-84
+.. GENERATED FROM PYTHON SOURCE LINES 76-85
 
 .. code-block:: Python
 
@@ -124,6 +124,7 @@ are sums over modes. ``thermodynamic_functions`` bundles them:
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -135,10 +136,34 @@ are sums over modes. ``thermodynamic_functions`` bundles them:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 86-90
+
+Check
+-----
+A = -kT ln Q, U = kT^2 d ln Q/dT, S = (U - A)/T and C_V = dU/dT from the
+direct sum over states agree with the harmonic-oscillator closed forms.
+
+.. GENERATED FROM PYTHON SOURCE LINES 90-96
+
+.. code-block:: Python
+
+    scale = K_B * theta
+    np.testing.assert_allclose(A / scale, mode.helmholtz_free_energy(T, N=1.0) / scale, atol=1e-8)
+    np.testing.assert_allclose(U / scale, mode.internal_energy(T, N=1.0) / scale, atol=1e-4)
+    np.testing.assert_allclose(S / K_B, mode.entropy(T, N=1.0) / K_B, atol=1e-4)
+    np.testing.assert_allclose(Cv[1:-1] / K_B, mode.heat_capacity_v(T[1:-1], N=1.0) / K_B, atol=2e-3)
+    np.testing.assert_allclose(tf.A, tf.U - 298.15 * tf.S, rtol=1e-10)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.373 seconds)
+   **Total running time of the script:** (0 minutes 0.460 seconds)
 
 
 .. _sphx_glr_download_api_gallery_statmech_partition_functions_plot_03_gibbs_canonical_partition_function.py:

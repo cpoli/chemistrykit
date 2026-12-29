@@ -68,3 +68,14 @@ print(f"free NH3 = {eq.free_ligand:.2e} M, nbar = {eq.average_ligand_number:.2f}
 print("species (M):", np.array2string(eq.species, precision=2))
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The species fractions sum to 1, nbar runs from 0 towards 4, the half-integer
+# nbar points sit within 0.3 of each log K_n, and the solver satisfies the
+# ligand mass balance L_total = [L] + nbar M_total.
+np.testing.assert_allclose(alpha.sum(axis=0), 1.0, rtol=1e-12)
+assert nbar[0] > 3.9 and nbar[-1] < 0.05
+np.testing.assert_allclose(estimates, log_K, atol=0.3)
+np.testing.assert_allclose(eq.free_ligand + eq.average_ligand_number * 0.01, 0.05, rtol=1e-6)

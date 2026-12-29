@@ -21,6 +21,7 @@ friction coefficient :math:`\xi`.
 
 # %%
 import matplotlib.pyplot as plt
+import numpy as np
 
 from chemistrykit.md.systems.lj_fluid import LJFluid
 from chemistrykit.md.systems.thermostats import NoseHooverThermostat
@@ -78,3 +79,13 @@ for line in axes[0].get_lines()[1:3]:
     print(f"{line.get_label()}: mean T over second half = {sum(temps[len(temps) // 2 :]) / (len(temps) - len(temps) // 2):.3f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The NVE fluid stays hot, while either Nose-Hoover mass brings the mean
+# temperature over the second half to the target.
+assert np.mean(result.temperature[len(result.temperature) // 2 :]) > 1.3 * T_target
+for line in axes[0].get_lines()[1:3]:
+    temps = np.asarray(line.get_ydata())
+    assert abs(temps[len(temps) // 2 :].mean() - T_target) < 0.05 * T_target

@@ -106,7 +106,7 @@ Gaussian, even though both have fallen to the same half-maximum at
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 55-67
+.. GENERATED FROM PYTHON SOURCE LINES 55-68
 
 .. code-block:: Python
 
@@ -125,6 +125,7 @@ Gaussian, even though both have fallen to the same half-maximum at
 
 
 
+
 .. image-sg:: /api/gallery/spectro/lineshapes/images/sphx_glr_plot_01_lineshapes_001.png
    :alt: Lineshapes at matched FWHM = 4
    :srcset: /api/gallery/spectro/lineshapes/images/sphx_glr_plot_01_lineshapes_001.png
@@ -134,10 +135,35 @@ Gaussian, even though both have fallen to the same half-maximum at
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 69-74
+
+Check
+-----
+Unit-area profiles with peak heights 2 sqrt(ln2/pi)/FWHM (Gaussian) and
+2/(pi FWHM) (Lorentzian); the Voigt FWHM follows Olivero's
+0.5346 fL + sqrt(0.2166 fL^2 + fG^2).
+
+.. GENERATED FROM PYTHON SOURCE LINES 74-80
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(np.max(g), 2 * np.sqrt(np.log(2) / np.pi) / fwhm, rtol=1e-6)
+    np.testing.assert_allclose(np.max(lorentz), 2 / (np.pi * fwhm), rtol=1e-6)
+    np.testing.assert_allclose([area_g, area_l, area_v], 1.0, rtol=1e-3)
+    above = x[v >= v.max() / 2]
+    np.testing.assert_allclose(above[-1] - above[0], 0.5346 * fwhm + np.sqrt(0.2166 * fwhm**2 + fwhm**2), rtol=0.01)
+    assert ratio > 1e3
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.233 seconds)
+   **Total running time of the script:** (0 minutes 0.345 seconds)
 
 
 .. _sphx_glr_download_api_gallery_spectro_lineshapes_plot_01_lineshapes.py:

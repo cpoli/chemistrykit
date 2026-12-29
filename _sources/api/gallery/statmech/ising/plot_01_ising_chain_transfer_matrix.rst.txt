@@ -82,7 +82,7 @@ The transfer-matrix result equals brute-force enumeration of all 2^N states:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-65
+.. GENERATED FROM PYTHON SOURCE LINES 39-66
 
 .. code-block:: Python
 
@@ -115,6 +115,7 @@ The transfer-matrix result equals brute-force enumeration of all 2^N states:
 
 
 
+
 .. image-sg:: /api/gallery/statmech/ising/images/sphx_glr_plot_01_ising_chain_transfer_matrix_001.png
    :alt: m(h) is smooth for every T > 0, Finite correlation length, Smooth heat capacity: no transition
    :srcset: /api/gallery/statmech/ising/images/sphx_glr_plot_01_ising_chain_transfer_matrix_001.png
@@ -124,10 +125,33 @@ The transfer-matrix result equals brute-force enumeration of all 2^N states:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 67-71
+
+Check
+-----
+Z_N = tr T^N equals the brute-force sum; at h = 0 the chain has m = 0 at
+every T > 0, xi = -1/ln tanh K and c/k_B = K^2 sech^2 K, all smooth.
+
+.. GENERATED FROM PYTHON SOURCE LINES 71-76
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(Ising1D(J, h_check).partition_function(T_check, N), Z_exact, rtol=1e-10)
+    assert all(abs(chain.magnetization(t)) < 1e-12 for t in (25.0, 100.0, 300.0))
+    K = J / (K_B * T)
+    np.testing.assert_allclose(chain.correlation_length(T), -1.0 / np.log(np.tanh(K)), rtol=1e-10)
+    np.testing.assert_allclose(chain.heat_capacity_per_spin(T) / K_B, K**2 / np.cosh(K) ** 2, rtol=1e-6)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.437 seconds)
+   **Total running time of the script:** (0 minutes 0.629 seconds)
 
 
 .. _sphx_glr_download_api_gallery_statmech_ising_plot_01_ising_chain_transfer_matrix.py:

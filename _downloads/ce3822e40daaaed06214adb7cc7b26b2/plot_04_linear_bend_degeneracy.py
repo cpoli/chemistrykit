@@ -54,3 +54,12 @@ for ax, name, res in ((axes[0], "CO2 (linear, 3N-5 = 4)", co2), (axes[1], "H2O (
 fig.suptitle("Counting vibrations: a linear molecule's degenerate bend")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# A linear triatomic has 3N-5 = 4 vibrations (the bend counts twice), a
+# bent one 3N-6 = 3.
+assert co2.is_linear and not h2o.is_linear
+for res, expected in ((co2, 4), (h2o, 3)):
+    assert sum(2 if (res.is_linear and k == 0) else 1 for k in range(3)) == expected

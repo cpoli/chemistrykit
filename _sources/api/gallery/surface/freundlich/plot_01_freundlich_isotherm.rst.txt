@@ -86,7 +86,7 @@ extrapolating it far beyond the fitted pressure range is unphysical.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-45
+.. GENERATED FROM PYTHON SOURCE LINES 37-46
 
 .. code-block:: Python
 
@@ -101,6 +101,7 @@ extrapolating it far beyond the fitted pressure range is unphysical.
 
 
 
+
 .. image-sg:: /api/gallery/surface/freundlich/images/sphx_glr_plot_01_freundlich_isotherm_001.png
    :alt: FreundlichIsotherm isotherm, Isotherm linearization
    :srcset: /api/gallery/surface/freundlich/images/sphx_glr_plot_01_freundlich_isotherm_001.png
@@ -110,10 +111,30 @@ extrapolating it far beyond the fitted pressure range is unphysical.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 47-50
+
+Check
+-----
+q = Kf P^(1/n): q(1) = Kf, and the log-log line recovers Kf and n.
+
+.. GENERATED FROM PYTHON SOURCE LINES 50-53
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(iso.loading(1.0), Kf_true, rtol=1e-12)
+    np.testing.assert_allclose(iso.loading(P_data), Kf_true * P_data ** (1 / n_true), rtol=1e-12)
+    assert abs(fit.Kf - Kf_true) / Kf_true < 0.03 and abs(fit.n - n_true) / n_true < 0.03
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.144 seconds)
+   **Total running time of the script:** (0 minutes 0.203 seconds)
 
 
 .. _sphx_glr_download_api_gallery_surface_freundlich_plot_01_freundlich_isotherm.py:

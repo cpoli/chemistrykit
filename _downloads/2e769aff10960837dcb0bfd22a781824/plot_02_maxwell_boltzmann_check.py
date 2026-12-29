@@ -44,3 +44,10 @@ print(f"predicted mean speed:  {distribution.mean_speed():.4f}")
 print(f"relative difference:   {abs(speeds.mean() - distribution.mean_speed()) / distribution.mean_speed():.2%}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The MD speeds follow Maxwell-Boltzmann: the mean speed matches
+# sqrt(8 k_B T/(pi m)) to within sampling noise for 343 atoms.
+assert abs(speeds.mean() - distribution.mean_speed()) / distribution.mean_speed() < 0.05

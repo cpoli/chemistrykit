@@ -116,7 +116,7 @@ well before the naive sum's oscillation amplitude has shrunk at all:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-56
+.. GENERATED FROM PYTHON SOURCE LINES 49-57
 
 .. code-block:: Python
 
@@ -130,6 +130,7 @@ well before the naive sum's oscillation amplitude has shrunk at all:
 
 
 
+
 .. image-sg:: /api/gallery/crystal/madelung/images/sphx_glr_plot_01_madelung_convergence_001.png
    :alt: Evjen's method (converges), Naive truncation (oscillates)
    :srcset: /api/gallery/crystal/madelung/images/sphx_glr_plot_01_madelung_convergence_001.png
@@ -139,10 +140,30 @@ well before the naive sum's oscillation amplitude has shrunk at all:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 58-62
+
+Check
+-----
+Evjen's weighted sum settles on M = 1.74756 while the naive cube sum keeps
+oscillating by orders of magnitude more.
+
+.. GENERATED FROM PYTHON SOURCE LINES 62-64
+
+.. code-block:: Python
+
+    assert abs(evjen_values[-1] - MADELUNG_CONSTANT_NACL_LITERATURE) < 1e-4
+    assert np.std(evjen_values[-6:]) < 1e-3 * np.std(naive_values[-6:])
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.299 seconds)
+   **Total running time of the script:** (0 minutes 0.429 seconds)
 
 
 .. _sphx_glr_download_api_gallery_crystal_madelung_plot_01_madelung_convergence.py:

@@ -90,7 +90,7 @@ for bonding is reproduced well.
 The same fitted contraction, rescaled for helium (:math:`\zeta=2.0925`),
 reproduces Szabo & Ostlund's minimal-basis results:
 
-.. GENERATED FROM PYTHON SOURCE LINES 58-63
+.. GENERATED FROM PYTHON SOURCE LINES 58-64
 
 .. code-block:: Python
 
@@ -99,6 +99,7 @@ reproduces Szabo & Ostlund's minimal-basis results:
         print(f"{name:5s} STO-3G RHF energy: {rhf.scf().total_energy / HARTREE_ENERGY:.4f} hartree (Szabo & Ostlund: {reference})")
 
     plt.show()
+
 
 
 
@@ -113,10 +114,32 @@ reproduces Szabo & Ostlund's minimal-basis results:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 65-70
+
+Check
+-----
+The STO-3G contraction carries the same norm as the Slater orbital on this
+grid, and reproduces Szabo & Ostlund's RHF energies: H2 -1.1167 and HeH+
+-2.8607 hartree.
+
+.. GENERATED FROM PYTHON SOURCE LINES 70-73
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(np.trapezoid(r**2 * sto3g**2, r), np.trapezoid(r**2 * slater**2, r), rtol=1e-3)
+    np.testing.assert_allclose(RestrictedHartreeFock.h2().scf().total_energy / HARTREE_ENERGY, -1.1167, atol=1e-4)
+    np.testing.assert_allclose(RestrictedHartreeFock.heh_plus().scf().total_energy / HARTREE_ENERGY, -2.8607, atol=1e-4)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.261 seconds)
+   **Total running time of the script:** (0 minutes 0.568 seconds)
 
 
 .. _sphx_glr_download_api_gallery_quantum_hartree_fock_plot_08_sto3g_minimal_basis.py:

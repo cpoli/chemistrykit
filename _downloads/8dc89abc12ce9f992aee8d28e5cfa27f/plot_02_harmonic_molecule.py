@@ -94,3 +94,12 @@ drift = abs(total_energy.max() - total_energy.min()) / abs(total_energy[0])
 print(f"Relative energy drift over the run: {drift:.2e}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Velocity Verlet keeps the total energy constant to a small bounded error,
+# while bonds and angle oscillate about their equilibrium values.
+assert drift < 1e-3
+assert abs(np.mean(bond12) - r0) < 0.05 and abs(np.mean(angle_deg) - np.degrees(theta0)) < 5.0
+assert np.ptp(angle_deg) > 1.0

@@ -72,3 +72,15 @@ axes[1].set_ylabel("apparent M (kg/mol)")
 axes[1].set_title("Same blend, two different averages")
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Scattered intensity weights each chain by its mass, so light scattering
+# measures Mw = 260 kg/mol, while osmometry counts chains and measures
+# Mn = 38.5 kg/mol; the Debye intercept is 1/Mw and the slope 2 A2.
+np.testing.assert_allclose([Mn, Mw], [1 / np.sum(w_i / M_i), np.sum(w_i * M_i)], rtol=1e-12)
+np.testing.assert_allclose(M_light, Mw, rtol=1e-10)
+np.testing.assert_allclose(M_osmo, Mn, rtol=1e-6)
+np.testing.assert_allclose(1 / intercept, Mw, rtol=0.03)
+np.testing.assert_allclose(slope / 2, A2, rtol=0.1)

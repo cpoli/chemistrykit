@@ -81,7 +81,7 @@ static (ground-state complexation) one.
 For purely dynamic quenching, the lifetime ratio tracks the intensity
 ratio exactly -- the two Stern-Volmer slopes agree.
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-52
+.. GENERATED FROM PYTHON SOURCE LINES 42-53
 
 .. code-block:: Python
 
@@ -99,6 +99,7 @@ ratio exactly -- the two Stern-Volmer slopes agree.
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -110,10 +111,32 @@ ratio exactly -- the two Stern-Volmer slopes agree.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 54-58
+
+Check
+-----
+Ksv = kq tau0 = 100 1/M, recovered by the fit; equal intensity and
+lifetime slopes mean dynamic quenching, an unchanged lifetime static.
+
+.. GENERATED FROM PYTHON SOURCE LINES 58-62
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(Ksv, 100.0, rtol=1e-12)
+    np.testing.assert_allclose(fit.Ksv, Ksv, rtol=1e-8)
+    np.testing.assert_allclose(intensity_ratio, 1 + Ksv * Q, rtol=1e-12)
+    assert mechanism_dynamic == "dynamic" and mechanism_static == "static"
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.095 seconds)
+   **Total running time of the script:** (0 minutes 0.133 seconds)
 
 
 .. _sphx_glr_download_api_gallery_photochem_stern_volmer_plot_01_stern_volmer.py:

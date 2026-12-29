@@ -38,3 +38,14 @@ ax.set_title("Removing the eddy-diffusion term lowers H")
 ax.legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Without the A term the capillary's H_min is 2 sqrt(BC), under a third of
+# the packed column's, and its 30 m length gives many times more plates.
+H_packed = minimum_plate_height(packed["A"], packed["B"], packed["C"])
+H_cap = minimum_plate_height(capillary["A"], capillary["B"], capillary["C"])
+np.testing.assert_allclose(H_cap, 2 * np.sqrt(capillary["B"] * capillary["C"]), rtol=1e-12)
+assert H_cap < H_packed / 3
+assert capillary["length_cm"] / H_cap > 10 * packed["length_cm"] / H_packed

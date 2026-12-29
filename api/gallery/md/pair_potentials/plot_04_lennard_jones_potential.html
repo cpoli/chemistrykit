@@ -680,7 +680,16 @@ the force vanishes:</p>
 U(sigma) = 0.0e+00 K, force at r_min = -8.4e-14
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.343 seconds)</p>
+<section id="check">
+<h2>Check<a class="headerlink" href="#check" title="Link to this heading">#</a></h2>
+<p>U = 0 at r = sigma; the minimum, U = -epsilon with zero force, is at
+r_min = 2^(1/6) sigma.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-numpy-testing sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_allclose.html#numpy.testing.assert_allclose" title="numpy.testing.assert_allclose"><span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span></a><span class="p">(</span><a class="sphx-glr-backref-module-chemistrykit-md sphx-glr-backref-type-py-property reference internal" href="../../../md.html#chemistrykit.md.LennardJones.r_min" title="chemistrykit.md.LennardJones.r_min"><span class="n">lj</span><span class="o">.</span><span class="n">r_min</span></a><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span><span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">6</span><span class="p">)</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">sigma_A</span></a><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy-testing sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_allclose.html#numpy.testing.assert_allclose" title="numpy.testing.assert_allclose"><span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span></a><span class="p">(</span><a class="sphx-glr-backref-module-chemistrykit-md sphx-glr-backref-type-py-method reference internal" href="../../../md.html#chemistrykit.md.LennardJones.energy" title="chemistrykit.md.LennardJones.energy"><span class="n">lj</span><span class="o">.</span><span class="n">energy</span></a><span class="p">(</span><a class="sphx-glr-backref-module-chemistrykit-md sphx-glr-backref-type-py-property reference internal" href="../../../md.html#chemistrykit.md.LennardJones.r_min" title="chemistrykit.md.LennardJones.r_min"><span class="n">lj</span><span class="o">.</span><span class="n">r_min</span></a><span class="p">)</span><span class="p">,</span> <span class="o">-</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">epsilon_K</span></a><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span><span class="w">
+</span><span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><a class="sphx-glr-backref-module-chemistrykit-md sphx-glr-backref-type-py-method reference internal" href="../../../md.html#chemistrykit.md.LennardJones.energy" title="chemistrykit.md.LennardJones.energy"><span class="n">lj</span><span class="o">.</span><span class="n">energy</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">sigma_A</span></a><span class="p">)</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-10</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><a class="sphx-glr-backref-module-chemistrykit-md sphx-glr-backref-type-py-method reference internal" href="../../../md.html#chemistrykit.md.LennardJones.force_scalar" title="chemistrykit.md.LennardJones.force_scalar"><span class="n">lj</span><span class="o">.</span><span class="n">force_scalar</span></a><span class="p">(</span><a class="sphx-glr-backref-module-chemistrykit-md sphx-glr-backref-type-py-property reference internal" href="../../../md.html#chemistrykit.md.LennardJones.r_min" title="chemistrykit.md.LennardJones.r_min"><span class="n">lj</span><span class="o">.</span><span class="n">r_min</span></a><span class="p">)</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-10</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy-testing sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_allclose.html#numpy.testing.assert_allclose" title="numpy.testing.assert_allclose"><span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span></a><span class="p">(</span><a class="sphx-glr-backref-module-chemistrykit-md sphx-glr-backref-type-py-method reference internal" href="../../../md.html#chemistrykit.md.LennardJones.energy" title="chemistrykit.md.LennardJones.energy"><span class="n">lj</span><span class="o">.</span><span class="n">energy</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">r</span></a><span class="p">)</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">repulsion</span></a> <span class="o">+</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">attraction</span></a><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.410 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-api-gallery-md-pair-potentials-plot-04-lennard-jones-potential-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../../../_downloads/a3fe42f5ae555612c62b76116f5ea371/plot_04_lennard_jones_potential.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_04_lennard_jones_potential.ipynb</span></code></a></p>
@@ -693,6 +702,7 @@ U(sigma) = 0.0e+00 K, force at r_min = -8.4e-14
 </div>
 </div>
 <p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
 </section>
 
 
@@ -733,6 +743,18 @@ U(sigma) = 0.0e+00 K, force at r_min = -8.4e-14
                 <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check">Check</a></li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
 

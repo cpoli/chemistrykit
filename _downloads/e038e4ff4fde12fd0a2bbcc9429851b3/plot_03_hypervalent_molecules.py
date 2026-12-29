@@ -21,6 +21,7 @@ symmetry with
 
 # %%
 import matplotlib.pyplot as plt
+import numpy as np
 
 from chemistrykit.structure.systems.point_group import determine_point_group
 from chemistrykit.structure.systems.vsepr import VSEPRGeometry, build_vsepr_molecule
@@ -59,3 +60,13 @@ for i, (name, molecule) in enumerate(molecules.items(), start=1):
 fig.suptitle("Hypervalent molecules: more than an octet, shapes still from VSEPR")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Ten electrons around P, S, Cl and Xe in the five-domain molecules, twelve
+# in SF6 and XeF4; SF6's F-S-F angles are all 90 or 180 degrees.
+assert [2 * hypervalent[m][0] for m in hypervalent] == [10, 10, 10, 10, 12, 12]
+sf6 = molecules["SF6"]
+angles = [sf6.bond_angle(i, 0, j) for i in range(1, 7) for j in range(i + 1, 7)]
+assert np.all(np.isclose(angles, 90.0, atol=1e-6) | np.isclose(angles, 180.0, atol=1e-6))

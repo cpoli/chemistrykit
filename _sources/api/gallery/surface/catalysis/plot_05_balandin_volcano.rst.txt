@@ -106,7 +106,7 @@ against binding strength, they fall on the two legs of the volcano.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 50-63
+.. GENERATED FROM PYTHON SOURCE LINES 50-64
 
 .. code-block:: Python
 
@@ -126,6 +126,7 @@ against binding strength, they fall on the two legs of the volcano.
 
 
 
+
 .. image-sg:: /api/gallery/surface/catalysis/images/sphx_glr_plot_05_balandin_volcano_001.png
    :alt: Balandin's volcano curve across a catalyst series
    :srcset: /api/gallery/surface/catalysis/images/sphx_glr_plot_05_balandin_volcano_001.png
@@ -135,10 +136,32 @@ against binding strength, they fall on the two legs of the volcano.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 65-69
+
+Check
+-----
+The rate theta(1 - theta) peaks at 1/4 where K P = 1 and theta = 1/2,
+falling off on both legs.
+
+.. GENERATED FROM PYTHON SOURCE LINES 69-73
+
+.. code-block:: Python
+
+    assert abs(np.log(K_peak * P)) < 2 * np.log(K_values[1] / K_values[0])
+    np.testing.assert_allclose(theta[peak_index], 0.5, atol=1e-3)
+    np.testing.assert_allclose(rate.max(), 0.25, rtol=1e-5)
+    assert rate[0] < 0.004 and rate[-1] < 0.004
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.250 seconds)
+   **Total running time of the script:** (0 minutes 0.397 seconds)
 
 
 .. _sphx_glr_download_api_gallery_surface_catalysis_plot_05_balandin_volcano.py:

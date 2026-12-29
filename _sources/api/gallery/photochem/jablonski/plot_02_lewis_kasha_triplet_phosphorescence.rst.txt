@@ -78,7 +78,7 @@ fraction of absorbed photons re-emitted from the triplet.
 The phosphorescence yield is the product of two branchings: reaching
 the triplet, then emitting from it.
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-52
+.. GENERATED FROM PYTHON SOURCE LINES 46-53
 
 .. code-block:: Python
 
@@ -88,6 +88,7 @@ the triplet, then emitting from it.
     print(f"Phi_isc = {phi_isc:.3f}, triplet emission probability = {kp / (kp + kic_T):.3f}, Phi_p = {phi_p:.3f}")
 
     plt.show()
+
 
 
 
@@ -102,10 +103,35 @@ the triplet, then emitting from it.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 54-59
+
+Check
+-----
+Phi_p = Phi_isc kp/(kp + kic_T) = (5/7)(1/5); the time-integrated emission
+gives back Phi_f and Phi_p, and after a microsecond only the triplet
+still emits.
+
+.. GENERATED FROM PYTHON SOURCE LINES 59-65
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(phi_isc, kisc / (kf + kic + kisc), rtol=1e-12)
+    np.testing.assert_allclose(phi_p, phi_isc * kp / (kp + kic_T), rtol=1e-12)
+    np.testing.assert_allclose(np.trapezoid(fluorescence, t), kf / (kf + kic + kisc), rtol=0.01)
+    np.testing.assert_allclose(np.trapezoid(phosphorescence, t), phi_p, rtol=0.01)
+    i = np.argmin(np.abs(t - 1e-6))
+    assert phosphorescence[i] > 1e6 * fluorescence[i]
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.275 seconds)
+   **Total running time of the script:** (0 minutes 0.383 seconds)
 
 
 .. _sphx_glr_download_api_gallery_photochem_jablonski_plot_02_lewis_kasha_triplet_phosphorescence.py:

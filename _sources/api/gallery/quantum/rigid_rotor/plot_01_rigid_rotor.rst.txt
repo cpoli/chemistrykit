@@ -105,7 +105,7 @@ many short segments at the same height:
 The J -> J+1 absorption transitions are evenly spaced by 2B -- the
 defining signature of a rigid-rotor rotational spectrum:
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-61
+.. GENERATED FROM PYTHON SOURCE LINES 47-62
 
 .. code-block:: Python
 
@@ -126,6 +126,7 @@ defining signature of a rigid-rotor rotational spectrum:
 
 
 
+
 .. image-sg:: /api/gallery/quantum/rigid_rotor/images/sphx_glr_plot_01_rigid_rotor_002.png
    :alt: Predicted rigid-rotor microwave spectrum
    :srcset: /api/gallery/quantum/rigid_rotor/images/sphx_glr_plot_01_rigid_rotor_002.png
@@ -141,10 +142,32 @@ defining signature of a rigid-rotor rotational spectrum:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 63-67
+
+Check
+-----
+HCl's rotational constant is about 10.6 cm^-1, levels are (2J+1)-fold
+degenerate, and the J -> J+1 lines are spaced by exactly 2B.
+
+.. GENERATED FROM PYTHON SOURCE LINES 67-71
+
+.. code-block:: Python
+
+    B_cm = rotor.rotational_constant / sc.h / sc.c / 100.0
+    assert abs(B_cm - 10.59) < 0.1
+    assert [rotor.degeneracy(J) for J in J_values] == [2 * J + 1 for J in J_values]
+    np.testing.assert_allclose(spacings, 2 * B_cm, rtol=1e-10)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.140 seconds)
+   **Total running time of the script:** (0 minutes 0.198 seconds)
 
 
 .. _sphx_glr_download_api_gallery_quantum_rigid_rotor_plot_01_rigid_rotor.py:

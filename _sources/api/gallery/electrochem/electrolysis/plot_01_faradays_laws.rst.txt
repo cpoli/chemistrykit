@@ -90,7 +90,7 @@ Second law: the same charge (here one faraday) through several
 electrolytes connected in series liberates each substance in proportion
 to its equivalent weight M/n.
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-53
+.. GENERATED FROM PYTHON SOURCE LINES 39-54
 
 .. code-block:: Python
 
@@ -112,6 +112,7 @@ to its equivalent weight M/n.
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -125,10 +126,31 @@ to its equivalent weight M/n.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 55-59
+
+Check
+-----
+m = Q M/(n F): proportional to current, and one faraday liberates one
+equivalent weight M/n of every substance (107.87 g of silver).
+
+.. GENERATED FROM PYTHON SOURCE LINES 59-62
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(mass_deposited, currents * 3600.0 * 63.546 / (2 * FARADAY), rtol=1e-12)
+    np.testing.assert_allclose(list(masses.values()), list(equivalents.values()), rtol=1e-12)
+    np.testing.assert_allclose(masses["Ag"], 107.868, rtol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.099 seconds)
+   **Total running time of the script:** (0 minutes 0.191 seconds)
 
 
 .. _sphx_glr_download_api_gallery_electrochem_electrolysis_plot_01_faradays_laws.py:

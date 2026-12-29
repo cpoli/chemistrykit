@@ -77,7 +77,7 @@ is checked with :func:`~chemistrykit.solutions.systems.acid_base.poh_from_oh`.
 
 pH and pOH of each sample always sum to :math:`pK_w = 14` at 25 degC:
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-52
+.. GENERATED FROM PYTHON SOURCE LINES 45-53
 
 .. code-block:: Python
 
@@ -88,6 +88,7 @@ pH and pOH of each sample always sum to :math:`pK_w = 14` at 25 degC:
         print(f"{name:24s}: [H+] = {h:.2e} M, pH = {pH:5.2f}, pOH = {pOH:5.2f}, sum = {pH + pOH:.2f}")
 
     plt.show()
+
 
 
 
@@ -106,10 +107,32 @@ pH and pOH of each sample always sum to :math:`pK_w = 14` at 25 degC:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 54-58
+
+Check
+-----
+pH = -log10[H+]: 1 for 0.1 M HCl, 7 for pure water, 13 for 0.1 M NaOH;
+pH + pOH = pKw = 14 for every sample.
+
+.. GENERATED FROM PYTHON SOURCE LINES 58-62
+
+.. code-block:: Python
+
+    np.testing.assert_allclose([float(ph_from_h(samples[k])) for k in ("0.1 M HCl", "pure water", "0.1 M NaOH")], [1.0, 7.0, 13.0], atol=1e-12)
+    for h in samples.values():
+        np.testing.assert_allclose(float(ph_from_h(h)) + float(poh_from_oh(Kw / h)), 14.0, atol=1e-10)
+    np.testing.assert_allclose(float(ph_from_h(samples["0.01 M acetic acid"])), 3.38, atol=0.01)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.299 seconds)
+   **Total running time of the script:** (0 minutes 0.367 seconds)
 
 
 .. _sphx_glr_download_api_gallery_solutions_acid_base_plot_05_sorensen_ph_scale.py:

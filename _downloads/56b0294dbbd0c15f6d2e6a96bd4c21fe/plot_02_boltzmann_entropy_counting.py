@@ -66,3 +66,15 @@ plt.show()
 # a completely full or empty lattice has exactly one (S = 0): the
 # overwhelming statistical weight of "disordered" states is what the second
 # law expresses.
+
+# %%
+# Check
+# -----
+# exp(S/k_B) = W = C(M, N) exactly; S = 0 for an empty or full lattice; the
+# half-filled 100-site lattice has C(100, 50) = 1.01e29 arrangements, and
+# S/(M k_B) tends to the Stirling limit ln 2 at half filling.
+for N in range(M_small + 1):
+    np.testing.assert_allclose(np.exp(LatticeGasAdsorption.canonical_entropy(N, M_small) / K_B), float(math.comb(M_small, N)), rtol=1e-10)
+assert lnW[0] == lnW[-1] == 0.0
+np.testing.assert_allclose(np.exp(lnW[50]), float(math.comb(100, 50)), rtol=1e-9)
+np.testing.assert_allclose(LatticeGasAdsorption.canonical_entropy(500, 1000) / (1000 * K_B), np.log(2.0), rtol=0.01)

@@ -86,7 +86,7 @@ integration of the same mechanism with
 The height and timing of the intermediate's peak depend only on the
 ratio of the two rate constants.
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-63
+.. GENERATED FROM PYTHON SOURCE LINES 47-64
 
 .. code-block:: Python
 
@@ -114,9 +114,31 @@ ratio of the two rate constants.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 65-69
+
+Check
+-----
+The numerical integration reproduces Bateman's [B](t), and [B] peaks at
+t_max = ln(k2/k1)/(k2 - k1).
+
+.. GENERATED FROM PYTHON SOURCE LINES 69-72
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(result.concentration("B"), B_exact, atol=1e-9)
+    assert abs(result.t[np.argmax(result.concentration("B"))] - t_max) < 2e-3
+    np.testing.assert_allclose(result.concentration("A") + result.concentration("B") + result.concentration("C"), A0, atol=1e-12)
+
+
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.730 seconds)
+   **Total running time of the script:** (0 minutes 2.426 seconds)
 
 
 .. _sphx_glr_download_api_gallery_kinetics_networks_plot_03_bateman_consecutive.py:

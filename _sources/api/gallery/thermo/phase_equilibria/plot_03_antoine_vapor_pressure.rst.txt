@@ -88,7 +88,7 @@ values for water. The Antoine curve uses the NIST constants for
 The equation inverts in closed form, giving the boiling point at any
 pressure -- here, water boiling at reduced pressure:
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-61
+.. GENERATED FROM PYTHON SOURCE LINES 56-62
 
 .. code-block:: Python
 
@@ -97,6 +97,7 @@ pressure -- here, water boiling at reduced pressure:
         print(f"P = {P_kPa:7.3f} kPa -> T_boil = {float(water.temperature(P_kPa / 100.0)) - 273.15:5.1f} degC")
 
     plt.show()
+
 
 
 
@@ -112,10 +113,32 @@ pressure -- here, water boiling at reduced pressure:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 63-67
+
+Check
+-----
+Antoine's third constant fits the steam tables to 0.5%, far better than
+two-constant Clausius-Clapeyron, and inverts to 100 degC at 1 atm.
+
+.. GENERATED FROM PYTHON SOURCE LINES 67-71
+
+.. code-block:: Python
+
+    assert np.max(np.abs(err_antoine)) < 0.5
+    assert np.max(np.abs(err_cc)) > 2 * np.max(np.abs(err_antoine))
+    assert abs(float(water.temperature(101.325 / 100.0)) - 373.15) < 0.2
+    np.testing.assert_allclose(water.pressure(water.temperature(0.47)), 0.47, rtol=1e-10)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.170 seconds)
+   **Total running time of the script:** (0 minutes 0.238 seconds)
 
 
 .. _sphx_glr_download_api_gallery_thermo_phase_equilibria_plot_03_antoine_vapor_pressure.py:

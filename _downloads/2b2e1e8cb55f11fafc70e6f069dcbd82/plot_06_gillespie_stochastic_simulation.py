@@ -27,6 +27,7 @@ species = ("A", "B", "C")
 t_grid = np.linspace(0.0, 15.0, 301)
 rng = np.random.default_rng(1976)
 
+error, spread = {}, {}
 fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
 for ax, N in zip(axes, (20, 2000), strict=True):
     _, B_det, _ = consecutive_analytic(1.0, c1, c2, t_grid)
@@ -42,7 +43,18 @@ for ax, N in zip(axes, (20, 2000), strict=True):
     ax.set_ylabel("[B] / N_A(0)")
     ax.set_title(f"A -> B -> C with N = {N} molecules (5 sample paths)")
     ax.legend()
-    print(f"N={N}: max |mean SSA - deterministic| = {np.max(np.abs(np.mean(runs, axis=0) - B_det)):.4f}")
+    error[N] = np.max(np.abs(np.mean(runs, axis=0) - B_det))
+    spread[N] = np.max(np.std(runs, axis=0))
+    print(f"N={N}: max |mean SSA - deterministic| = {error[N]:.4f}")
 
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# For first-order steps the SSA mean is the rate-equation solution at any N,
+# while the run-to-run scatter falls as 1/sqrt(N): 100 times the molecules,
+# a tenth the noise.
+assert error[20] < 0.05 and error[2000] < 0.01
+assert 6 < spread[20] / spread[2000] < 16

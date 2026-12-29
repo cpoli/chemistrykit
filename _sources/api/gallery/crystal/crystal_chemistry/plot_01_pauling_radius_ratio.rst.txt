@@ -102,7 +102,7 @@ because real ions are not hard spheres.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-59
+.. GENERATED FROM PYTHON SOURCE LINES 44-60
 
 .. code-block:: Python
 
@@ -124,6 +124,7 @@ because real ions are not hard spheres.
 
 
 
+
 .. image-sg:: /api/gallery/crystal/crystal_chemistry/images/sphx_glr_plot_01_pauling_radius_ratio_001.png
    :alt: Pauling's radius-ratio bands vs. observed structures
    :srcset: /api/gallery/crystal/crystal_chemistry/images/sphx_glr_plot_01_pauling_radius_ratio_001.png
@@ -133,10 +134,32 @@ because real ions are not hard spheres.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 61-65
+
+Check
+-----
+r+/r- picks CN 4 for ZnS, 6 for NaCl, MgO and rutile, 8 for CsCl and
+fluorite; only BeO and LiI, just past a limit, break the rule.
+
+.. GENERATED FROM PYTHON SOURCE LINES 65-69
+
+.. code-block:: Python
+
+    for name, cn in (("ZnS (zinc blende)", 4), ("NaCl (rock salt)", 6), ("MgO (rock salt)", 6), ("CsCl", 8), ("CaF2 (fluorite)", 8)):
+        assert radius_ratio_coordination(*compounds[name][:2]).coordination_number == cn
+    assert hits == len(compounds) - 1
+    assert radius_ratio_coordination(76.0, 220.0).coordination_number != 6
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.106 seconds)
+   **Total running time of the script:** (0 minutes 0.148 seconds)
 
 
 .. _sphx_glr_download_api_gallery_crystal_crystal_chemistry_plot_01_pauling_radius_ratio.py:

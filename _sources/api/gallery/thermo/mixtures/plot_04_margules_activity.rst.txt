@@ -84,7 +84,7 @@ infinite dilution.
 The azeotrope is where :math:`x_1 = y_1`, and the Henry's-law constant
 of component 1 at infinite dilution is :math:`P_1^* e^{A}`:
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-60
+.. GENERATED FROM PYTHON SOURCE LINES 52-61
 
 .. code-block:: Python
 
@@ -100,6 +100,7 @@ of component 1 at infinite dilution is :math:`P_1^* e^{A}`:
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -110,10 +111,37 @@ of component 1 at infinite dilution is :math:`P_1^* e^{A}`:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 62-66
+
+Check
+-----
+ln gamma_1 = A x_2^2, K_H(1) = P_1* e^A, and the azeotrope (x = y) is a
+pressure maximum for A > 0 and a minimum for A < 0.
+
+.. GENERATED FROM PYTHON SOURCE LINES 66-75
+
+.. code-block:: Python
+
+    for A in (-1.5, 1.5):
+        sol = MargulesSolution(A=A, P1_star=P1_star, P2_star=P2_star)
+        g1, _ = sol.activity_coefficients(x1)
+        np.testing.assert_allclose(np.log(g1), A * (1 - x1) ** 2, atol=1e-12)
+        np.testing.assert_allclose(sol.henry_constant_1, P1_star * np.exp(A), rtol=1e-12)
+        P = sol.total_pressure(x1)
+        i_ext = int(np.argmax(P) if A > 0 else np.argmin(P))
+        assert 0 < i_ext < len(x1) - 1
+        assert abs(float(sol.vapor_composition(x1[i_ext])) - x1[i_ext]) < 0.01
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.434 seconds)
+   **Total running time of the script:** (0 minutes 0.589 seconds)
 
 
 .. _sphx_glr_download_api_gallery_thermo_mixtures_plot_04_margules_activity.py:

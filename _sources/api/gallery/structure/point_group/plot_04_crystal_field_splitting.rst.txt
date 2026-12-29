@@ -112,7 +112,7 @@ symmetry, but the barycentre rule is: the 2 :math:`e_g` orbitals rise by
 :math:`\tfrac{3}{5}\Delta_o` and the 3 :math:`t_{2g}` orbitals fall by
 :math:`\tfrac{2}{5}\Delta_o`, so the average energy is unchanged.
 
-.. GENERATED FROM PYTHON SOURCE LINES 74-96
+.. GENERATED FROM PYTHON SOURCE LINES 74-97
 
 .. code-block:: Python
 
@@ -141,6 +141,7 @@ symmetry, but the barycentre rule is: the 2 :math:`e_g` orbitals rise by
 
 
 
+
 .. image-sg:: /api/gallery/structure/point_group/images/sphx_glr_plot_04_crystal_field_splitting_001.png
    :alt: Bethe (1929): d orbitals in an $O_h$ field
    :srcset: /api/gallery/structure/point_group/images/sphx_glr_plot_04_crystal_field_splitting_001.png
@@ -150,10 +151,31 @@ symmetry, but the barycentre rule is: the 2 :math:`e_g` orbitals rise by
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 98-102
+
+Check
+-----
+In O_h, p orbitals stay degenerate (T1u), d orbitals split into eg + t2g
+(2 + 3), and f orbitals into a2u + t1u + t2u.
+
+.. GENERATED FROM PYTHON SOURCE LINES 102-105
+
+.. code-block:: Python
+
+    assert oh.reduce(orbital_characters(1)) == {"T1u": 1}
+    assert oh.reduce(orbital_characters(3)) == {"A2u": 1, "T1u": 1, "T2u": 1}
+    assert dims == {"Eg": 2, "T2g": 3}
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.142 seconds)
+   **Total running time of the script:** (0 minutes 0.197 seconds)
 
 
 .. _sphx_glr_download_api_gallery_structure_point_group_plot_04_crystal_field_splitting.py:

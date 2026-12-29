@@ -90,7 +90,7 @@ The Arrhenius slope of ln(n_F) vs 1/T is -Delta H_F / (2 k_B): the factor
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-51
+.. GENERATED FROM PYTHON SOURCE LINES 38-52
 
 .. code-block:: Python
 
@@ -110,6 +110,7 @@ The Arrhenius slope of ln(n_F) vs 1/T is -Delta H_F / (2 k_B): the factor
 
 
 
+
 .. image-sg:: /api/gallery/crystal/defects/images/sphx_glr_plot_01_frenkel_defects_001.png
    :alt: Frenkel defects: more interstitial sites, more defects ($\propto\sqrt{N_i}$), Arrhenius plot: slope $-\Delta H_F/2k_B$
    :srcset: /api/gallery/crystal/defects/images/sphx_glr_plot_01_frenkel_defects_001.png
@@ -119,10 +120,30 @@ The Arrhenius slope of ln(n_F) vs 1/T is -Delta H_F / (2 k_B): the factor
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 53-57
+
+Check
+-----
+n_F = sqrt(N N_i) exp(-dH_F/(2 k_B T)), a tiny fraction even near the
+melting point.
+
+.. GENERATED FROM PYTHON SOURCE LINES 57-59
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(n, np.sqrt(N * 2.0 * N) * np.exp(-delta_h / (2.0 * K_B * T)), rtol=1e-10)
+    assert n[-1] / N < 1e-4 and n[-1] / n[0] > 1e5
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.298 seconds)
+   **Total running time of the script:** (0 minutes 0.429 seconds)
 
 
 .. _sphx_glr_download_api_gallery_crystal_defects_plot_01_frenkel_defects.py:

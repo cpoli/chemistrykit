@@ -28,18 +28,7 @@ fixed at every instant -- the kinetic basis of product selectivity.
 Integrated with
 :meth:`~chemistrykit.kinetics.systems.networks.StoichiometricNetwork.parallel`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 14-32
-
-
-
-.. image-sg:: /api/gallery/kinetics/networks/images/sphx_glr_plot_05_parallel_reactions_001.png
-   :alt: Parallel channels: final [B]/[C] = 4.000 (k1/k2 = 4)
-   :srcset: /api/gallery/kinetics/networks/images/sphx_glr_plot_05_parallel_reactions_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 14-33
 
 .. code-block:: Python
 
@@ -63,9 +52,40 @@ Integrated with
     plt.show()
 
 
+
+
+.. image-sg:: /api/gallery/kinetics/networks/images/sphx_glr_plot_05_parallel_reactions_001.png
+   :alt: Parallel channels: final [B]/[C] = 4.000 (k1/k2 = 4)
+   :srcset: /api/gallery/kinetics/networks/images/sphx_glr_plot_05_parallel_reactions_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 34-37
+
+Check
+-----
+A decays with k1 + k2, and [B]/[C] = k1/k2 at every instant.
+
+.. GENERATED FROM PYTHON SOURCE LINES 37-39
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(result.concentration("A"), np.exp(-(k1 + k2) * result.t), atol=1e-10)
+    np.testing.assert_allclose(result.concentration("B")[1:] / result.concentration("C")[1:], k1 / k2, rtol=1e-8)
+
+
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.525 seconds)
+   **Total running time of the script:** (0 minutes 2.071 seconds)
 
 
 .. _sphx_glr_download_api_gallery_kinetics_networks_plot_05_parallel_reactions.py:

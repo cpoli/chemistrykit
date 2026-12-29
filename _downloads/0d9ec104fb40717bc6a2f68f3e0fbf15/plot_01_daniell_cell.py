@@ -45,3 +45,13 @@ ax.set_title("Daniell cell voltage during discharge")
 ax.legend()
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The Daniell cell has E0 = 0.34 - (-0.76) = 1.10 V with n = 2, and its
+# voltage drops as Q = [Zn2+]/[Cu2+] grows during discharge.
+np.testing.assert_allclose(E0, 1.10, atol=0.005)
+assert n == 2
+np.testing.assert_allclose(E[0], E0, rtol=1e-12)
+assert np.all(np.diff(E) < 0)

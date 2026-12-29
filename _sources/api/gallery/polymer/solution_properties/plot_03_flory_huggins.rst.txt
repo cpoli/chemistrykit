@@ -77,7 +77,7 @@ as the chains get longer.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-65
+.. GENERATED FROM PYTHON SOURCE LINES 42-66
 
 .. code-block:: Python
 
@@ -107,6 +107,7 @@ as the chains get longer.
 
 
 
+
 .. image-sg:: /api/gallery/polymer/solution_properties/images/sphx_glr_plot_03_flory_huggins_001.png
    :alt: Free energy of mixing, N = 100, Spinodals and critical points (dots)
    :srcset: /api/gallery/polymer/solution_properties/images/sphx_glr_plot_03_flory_huggins_001.png
@@ -116,10 +117,34 @@ as the chains get longer.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 67-71
+
+Check
+-----
+phi_c = 1/(1 + sqrt N) and chi_c = (1 + 1/sqrt N)^2/2, the minimum of the
+spinodal; chi_c -> 1/2 for long chains.
+
+.. GENERATED FROM PYTHON SOURCE LINES 71-77
+
+.. code-block:: Python
+
+    for Nv in (10, 100, 1000):
+        pc, cc = flory_huggins_critical_point(Nv)
+        np.testing.assert_allclose([pc, cc], [1 / (1 + np.sqrt(Nv)), 0.5 * (1 + 1 / np.sqrt(Nv)) ** 2], rtol=1e-12)
+        chi_s = flory_huggins_spinodal_chi(phi_s, Nv)
+        np.testing.assert_allclose(chi_s.min(), cc, rtol=1e-4)
+    assert abs(flory_huggins_critical_point(10**6)[1] - 0.5) < 2e-3
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.223 seconds)
+   **Total running time of the script:** (0 minutes 0.426 seconds)
 
 
 .. _sphx_glr_download_api_gallery_polymer_solution_properties_plot_03_flory_huggins.py:

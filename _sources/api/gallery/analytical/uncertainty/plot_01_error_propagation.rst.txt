@@ -29,9 +29,11 @@ which :func:`~chemistrykit.analytical.systems.uncertainty.propagate_uncertainty`
 evaluates directly via numerical partial derivatives -- useful when no
 simple closed form is at hand.
 
-.. GENERATED FROM PYTHON SOURCE LINES 15-22
+.. GENERATED FROM PYTHON SOURCE LINES 15-24
 
 .. code-block:: Python
+
+    import math
 
     from chemistrykit.analytical.systems.uncertainty import (
         propagate_power,
@@ -47,12 +49,12 @@ simple closed form is at hand.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 23-25
+.. GENERATED FROM PYTHON SOURCE LINES 25-27
 
 A titration's net volume, Vb_final - Vb_initial, both read from a buret
 with the same reading uncertainty:
 
-.. GENERATED FROM PYTHON SOURCE LINES 25-29
+.. GENERATED FROM PYTHON SOURCE LINES 27-31
 
 .. code-block:: Python
 
@@ -73,12 +75,12 @@ with the same reading uncertainty:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-32
+.. GENERATED FROM PYTHON SOURCE LINES 32-34
 
 Molarity from mass, molar mass, and volume: M = m / (MW * V) -- a
 product/quotient of three measured quantities.
 
-.. GENERATED FROM PYTHON SOURCE LINES 32-44
+.. GENERATED FROM PYTHON SOURCE LINES 34-46
 
 .. code-block:: Python
 
@@ -108,11 +110,11 @@ product/quotient of three measured quantities.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-46
+.. GENERATED FROM PYTHON SOURCE LINES 47-48
 
 A cell's volume from a measured edge length, V = L^3:
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-52
+.. GENERATED FROM PYTHON SOURCE LINES 48-54
 
 .. code-block:: Python
 
@@ -136,12 +138,12 @@ A cell's volume from a measured edge length, V = L^3:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-55
+.. GENERATED FROM PYTHON SOURCE LINES 55-57
 
 General numerical propagation reproduces the molarity closed-form
 result for an arbitrary function of the same three variables:
 
-.. GENERATED FROM PYTHON SOURCE LINES 55-62
+.. GENERATED FROM PYTHON SOURCE LINES 57-65
 
 .. code-block:: Python
 
@@ -152,6 +154,7 @@ result for an arbitrary function of the same three variables:
     sigma_molarity_numeric = propagate_uncertainty(molarity_func, [mass, molar_mass, volume], [sigma_mass, sigma_molar_mass, sigma_volume_L])
     print(f"\nMolarity uncertainty (closed form):  {sigma_molarity:.6f}")
     print(f"Molarity uncertainty (general/numeric): {sigma_molarity_numeric:.6f}")
+
 
 
 
@@ -167,10 +170,34 @@ result for an arbitrary function of the same three variables:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 66-71
+
+Check
+-----
+Sums add absolute uncertainties in quadrature, products add relative
+ones, a cube triples the relative uncertainty, and the numerical
+propagation agrees with the closed form.
+
+.. GENERATED FROM PYTHON SOURCE LINES 71-76
+
+.. code-block:: Python
+
+    assert math.isclose(sigma_volume, math.sqrt(2) * sigma_reading, rel_tol=1e-12)
+    rel = math.sqrt((sigma_mass / mass) ** 2 + (sigma_molar_mass / molar_mass) ** 2 + (sigma_volume_L / volume) ** 2)
+    assert math.isclose(sigma_molarity, molarity * rel, rel_tol=1e-10)
+    assert math.isclose(sigma_V / V, 3 * sigma_L / L, rel_tol=1e-12)
+    assert math.isclose(sigma_molarity_numeric, sigma_molarity, rel_tol=1e-4)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.002 seconds)
+   **Total running time of the script:** (0 minutes 0.003 seconds)
 
 
 .. _sphx_glr_download_api_gallery_analytical_uncertainty_plot_01_error_propagation.py:

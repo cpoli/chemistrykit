@@ -67,3 +67,14 @@ plot_molecule_3d(ring, ax=ax2)
 ax2.set_title("Chair cyclohexane: puckered, no angle strain")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Baeyer's strain is half the gap to the tetrahedral angle: 24.7 degrees
+# per bond for cyclopropane and nearly none for planar cyclopentane, which
+# is indeed only mildly strained.
+for n in sizes:
+    np.testing.assert_allclose(baeyer_angle_strain(int(n)), (TETRAHEDRAL_ANGLE - planar_ring_angle(int(n))) / 2, rtol=1e-12)
+np.testing.assert_allclose(baeyer_angle_strain(3), 24.736, atol=1e-3)
+assert abs(baeyer_angle_strain(5)) < 1.0 and measured_strain[5] < measured_strain[3] / 4

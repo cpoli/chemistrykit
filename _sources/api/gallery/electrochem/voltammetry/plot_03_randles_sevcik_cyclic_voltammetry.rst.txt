@@ -70,7 +70,7 @@ diagnostic for a diffusion-controlled electrode reaction.
 
 Slope of i_p vs sqrt(v) through the origin gives D.
 
-.. GENERATED FROM PYTHON SOURCE LINES 31-45
+.. GENERATED FROM PYTHON SOURCE LINES 31-46
 
 .. code-block:: Python
 
@@ -91,6 +91,7 @@ Slope of i_p vs sqrt(v) through the origin gives D.
 
 
 
+
 .. image-sg:: /api/gallery/electrochem/voltammetry/images/sphx_glr_plot_03_randles_sevcik_cyclic_voltammetry_001.png
    :alt: Randles-Ševčík plot
    :srcset: /api/gallery/electrochem/voltammetry/images/sphx_glr_plot_03_randles_sevcik_cyclic_voltammetry_001.png
@@ -107,10 +108,31 @@ Slope of i_p vs sqrt(v) through the origin gives D.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 47-51
+
+Check
+-----
+i_p = 0.4463 nFAC sqrt(nFvD/RT) grows as sqrt(v), so the slope of i_p
+against sqrt(v) returns D.
+
+.. GENERATED FROM PYTHON SOURCE LINES 51-54
+
+.. code-block:: Python
+
+    i_exact = randles_sevcik_peak_current(v, n, A, C, D_true)
+    np.testing.assert_allclose(i_exact, 0.4463 * n * FARADAY * A * C * np.sqrt(n * FARADAY * v * D_true / (R * STANDARD_TEMPERATURE)), rtol=1e-3)
+    assert abs(D_fit - D_true) / D_true < 0.03
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.084 seconds)
+   **Total running time of the script:** (0 minutes 0.208 seconds)
 
 
 .. _sphx_glr_download_api_gallery_electrochem_voltammetry_plot_03_randles_sevcik_cyclic_voltammetry.py:

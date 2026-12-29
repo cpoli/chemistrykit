@@ -35,3 +35,13 @@ ax = plot_arrhenius(T, k_noisy, fit=fit)
 ax.set_title(f"Arrhenius plot (fitted Ea = {fit.Ea / 1000:.1f} kJ/mol)")
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Noise-free data lie exactly on ln k = ln A - Ea/RT, so the fit returns the
+# true Ea and A; 2% noise moves Ea by only a few percent.
+exact = fit_arrhenius(T, k_exact)
+np.testing.assert_allclose([exact.Ea, exact.A], [Ea_true, A_true], rtol=1e-8)
+assert abs(fit.Ea - Ea_true) / Ea_true < 0.05
+assert fit.r_squared > 0.99

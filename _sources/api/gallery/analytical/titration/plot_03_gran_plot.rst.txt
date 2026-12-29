@@ -65,7 +65,7 @@ so the endpoint follows from data taken well before it.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-55
+.. GENERATED FROM PYTHON SOURCE LINES 34-56
 
 .. code-block:: Python
 
@@ -93,6 +93,7 @@ so the endpoint follows from data taken well before it.
 
 
 
+
 .. image-sg:: /api/gallery/analytical/titration/images/sphx_glr_plot_03_gran_plot_001.png
    :alt: Weak acid + strong base, Gran plot
    :srcset: /api/gallery/analytical/titration/images/sphx_glr_plot_03_gran_plot_001.png
@@ -102,10 +103,30 @@ so the endpoint follows from data taken well before it.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 57-61
+
+Check
+-----
+For a weak acid V_b 10^-pH = Ka(V_e - V_b): the x-intercept is V_e and
+the slope is -Ka.
+
+.. GENERATED FROM PYTHON SOURCE LINES 61-63
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(result.equivalence_volume, V_eq_true, rtol=0.01)
+    np.testing.assert_allclose(result.Ka, 1.8e-5, rtol=0.05)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.505 seconds)
+   **Total running time of the script:** (0 minutes 0.636 seconds)
 
 
 .. _sphx_glr_download_api_gallery_analytical_titration_plot_03_gran_plot.py:

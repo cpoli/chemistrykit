@@ -50,3 +50,13 @@ ax.set_title("One couple, two historical signs")
 ax.legend(fontsize=8, loc="lower right")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# With both values as reduction potentials Ag+/Ag vs Cu gives the measured
+# +0.46 V; mixing in an oxidation potential gives 1.14 V instead.
+np.testing.assert_allclose(E_ok, 0.46, atol=0.005)
+assert is_spontaneous(E_ok)
+np.testing.assert_allclose(E_mixed, T["Ag+/Ag"].E_standard + T["Cu2+/Cu"].E_standard, rtol=1e-12)
+assert abs(E_mixed - 0.46) > 0.5

@@ -114,7 +114,7 @@ relaxes with tau = 1/(kf + kr).
 Association A + B <-> C: small perturbations about equilibrium decay
 with 1/tau = kf([A]_eq + [B]_eq) + kr, which grows with concentration.
 
-.. GENERATED FROM PYTHON SOURCE LINES 63-90
+.. GENERATED FROM PYTHON SOURCE LINES 63-91
 
 .. code-block:: Python
 
@@ -153,9 +153,31 @@ with 1/tau = kf([A]_eq + [B]_eq) + kr, which grows with concentration.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 92-96
+
+Check
+-----
+A <-> B relaxes with tau = 1/(kf + kr), which with K = kf/kr returns both
+rate constants; A + B <-> C relaxes with 1/tau = kf([A]eq + [B]eq) + kr.
+
+.. GENERATED FROM PYTHON SOURCE LINES 96-99
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(-1 / slope, tau, rtol=1e-4)
+    np.testing.assert_allclose([K * kr_rec, kr_rec], [kf, kr], rtol=1e-4)
+    np.testing.assert_allclose(inv_tau_meas, inv_tau_theory, rtol=0.01)
+
+
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 12.925 seconds)
+   **Total running time of the script:** (0 minutes 16.836 seconds)
 
 
 .. _sphx_glr_download_api_gallery_kinetics_networks_plot_04_eigen_relaxation.py:

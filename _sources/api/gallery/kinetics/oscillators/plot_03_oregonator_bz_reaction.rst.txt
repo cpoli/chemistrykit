@@ -76,7 +76,7 @@ and the oscillation disappears.
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x7f76e53f1fd0>
+    <matplotlib.legend.Legend object at 0x7fa61aab7710>
 
 
 
@@ -109,7 +109,7 @@ Period estimate from successive HBrO2 spikes.
 
 With f = 3 the same mechanism simply relaxes to its steady state.
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-63
+.. GENERATED FROM PYTHON SOURCE LINES 52-64
 
 .. code-block:: Python
 
@@ -132,9 +132,31 @@ With f = 3 the same mechanism simply relaxes to its steady state.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 65-69
+
+Check
+-----
+For f = 1 the Oregonator spikes periodically (a limit cycle); for f = 3 it
+relaxes to its steady state.
+
+.. GENERATED FROM PYTHON SOURCE LINES 69-72
+
+.. code-block:: Python
+
+    assert len(peaks) >= 4
+    assert np.std(periods[1:]) < 0.02 * periods[1:].mean()
+    np.testing.assert_allclose(res_stable.y[-1], stable.fixed_point(), rtol=1e-3)
+
+
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.743 seconds)
+   **Total running time of the script:** (0 minutes 4.594 seconds)
 
 
 .. _sphx_glr_download_api_gallery_kinetics_oscillators_plot_03_oregonator_bz_reaction.py:

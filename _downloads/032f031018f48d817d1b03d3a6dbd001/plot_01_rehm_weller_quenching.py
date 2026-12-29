@@ -44,3 +44,13 @@ for E, g, k in zip(E_ox, dG_pairs, kq_meas, strict=True):
     print(f"E_ox = {E:.1f} V: dG_ET = {g:+.2f} eV, kq = {k:.2e} 1/(M s)")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# dG_ET = E_ox - E_red - E00 + w; k_q falls from near the diffusion plateau
+# k_d/1.25 for strongly exergonic transfer to almost nothing for endergonic transfer.
+np.testing.assert_allclose(dG_pairs, E_ox + 1.6 - 2.9 - 0.06, rtol=1e-12)
+assert np.all(np.diff(kq) < 0)
+np.testing.assert_allclose(kq[0], 2.0e10 / 1.25, rtol=0.05)
+assert kq[-1] < 1e-6 * kq[0]

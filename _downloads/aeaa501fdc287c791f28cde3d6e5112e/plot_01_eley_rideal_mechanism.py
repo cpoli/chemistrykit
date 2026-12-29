@@ -51,3 +51,14 @@ axes[1].set_title("Rate vs. pressure of gas-phase reactant B")
 axes[1].legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Eley-Rideal: rate = k P_B K_A P_A/(1 + K_A P_A), monotonic in P_A up to
+# k P_B and first order in P_B. Langmuir-Hinshelwood peaks at
+# P_A = (1 + K_B P_B)/K_A = 1.
+assert np.all(np.diff(rate_er) > 0) and rate_er[-1] < k * P_B
+np.testing.assert_allclose(rate_er, k * P_B * K_A * P_A / (1 + K_A * P_A), rtol=1e-12)
+np.testing.assert_allclose(er_vs_B[1:] / P_B_scan[1:], er_vs_B[1] / P_B_scan[1], rtol=1e-12)
+assert abs(P_A[np.argmax(rate_lh)] - (1 + K_B * P_B) / K_A) < 2 * (P_A[1] - P_A[0])

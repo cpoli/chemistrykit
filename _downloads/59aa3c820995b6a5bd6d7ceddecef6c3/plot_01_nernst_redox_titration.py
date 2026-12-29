@@ -56,3 +56,14 @@ ax.set_title("Potentiometric redox titrations (Nernst equation)")
 ax.legend(fontsize=8)
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# E = E1 at half equivalence, (E1 + E2)/2 at equivalence and E2 at twice
+# equivalence; a tenfold [Fe3+]/[Fe2+] moves E by 59.16 mV; for n1 = 2 the
+# equivalence potential is (2E1 + E2)/3.
+np.testing.assert_allclose([E_half, E_eq, E_double], [0.771, (0.771 + 1.72) / 2, 1.72], atol=1e-3)
+np.testing.assert_allclose(dE, 0.05916, rtol=2e-3)
+np.testing.assert_allclose(sn_ce.response_at(np.array([sn_ce.equivalence_volume()]))[0], (2 * 0.139 + 1.72) / 3, atol=1e-3)
+assert abs(fe_ce.find_equivalence_point(V) - V_eq) < 2 * (V[1] - V[0])

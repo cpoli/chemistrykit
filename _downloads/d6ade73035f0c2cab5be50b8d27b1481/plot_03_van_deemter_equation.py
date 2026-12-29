@@ -41,3 +41,14 @@ ax.set_title("van Deemter curve and its three terms")
 ax.legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# H = A + B/u + Cu is smallest at u_opt = sqrt(B/C), where H = A + 2
+# sqrt(BC) and the two velocity-dependent terms are equal.
+np.testing.assert_allclose(u_opt, np.sqrt(B / C), rtol=1e-12)
+np.testing.assert_allclose(H_min, A + 2 * np.sqrt(B * C), rtol=1e-12)
+assert abs(u[np.argmin(H)] - u_opt) <= u[1] - u[0]
+np.testing.assert_allclose(H.min(), H_min, rtol=1e-6)
+np.testing.assert_allclose(B / u_opt, C * u_opt, rtol=1e-12)

@@ -56,3 +56,16 @@ models = {"ideal (theta)": ideal, "good solvent": good, "poor solvent": poor}
 ax = plot_chain_scaling(models, n_values, b)
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# R ~ n^nu with nu = 1/2 (ideal, theta), 3/5 (good solvent) and 1/3 (poor);
+# so the good solvent swells and the poor one collapses the chain.
+np.testing.assert_allclose(ratio, 4.0, rtol=1e-12)
+assert match
+np.testing.assert_allclose([flory_exponent("theta"), flory_exponent("good"), flory_exponent("poor")], [0.5, 0.6, 1 / 3], rtol=1e-12)
+R = {name: m.end_to_end_distance(n_test, b) for name, m in (("ideal", ideal), ("good", good), ("poor", poor))}
+assert R["poor"] < R["ideal"] < R["good"]
+slope = np.polyfit(np.log(n_values), np.log(good.end_to_end_distance(n_values, b)), 1)[0]
+np.testing.assert_allclose(slope, 0.6, rtol=1e-8)

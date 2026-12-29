@@ -65,3 +65,15 @@ acetate = WeakBase(Cb=0.10, Kb=Kw / 1.8e-5)
 print(f"0.10 M sodium acetate: Kb = {acetate.Kb:.3e}, pH = {acetate.pH():.3f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# pKa + pKb = 14 for each pair; each acid is acidic and its conjugate base
+# basic, with 0.10 M acetate at pH 8.87.
+for Ka in pairs.values():
+    np.testing.assert_allclose(-np.log10(Ka) - np.log10(Kw / Ka), 14.0, rtol=1e-12)
+assert all(a < 7 < b for a, b in zip(pH_acid, pH_base, strict=True))
+Ka_values = np.array(list(pairs.values()))
+assert np.all(np.diff(np.array(pH_base)[np.argsort(Ka_values)]) < 0)  # weaker acid, stronger conjugate base
+np.testing.assert_allclose(acetate.pH(), 8.87, atol=0.01)

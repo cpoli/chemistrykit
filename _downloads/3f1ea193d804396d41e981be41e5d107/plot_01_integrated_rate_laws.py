@@ -75,3 +75,16 @@ ax2.legend()
 fig2.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Each law reaches [A]0/2 at its half-life, the log-log initial-rate slope
+# is the order n, and only the first-order half-life is independent of [A]0.
+for law in (zero, first, second):
+    np.testing.assert_allclose(law.concentration(law.half_life()), C0 / 2, rtol=1e-12)
+for cls, n in ((ZeroOrder, 0), (FirstOrder, 1), (SecondOrder, 2)):
+    v0 = [cls(k=0.1, C0=c).rate(0.0) for c in C0_values]
+    assert abs(np.polyfit(np.log(C0_values), np.log(v0), 1)[0] - n) < 1e-9
+np.testing.assert_allclose(FirstOrder(k=first.k, C0=4 * C0).half_life(), first.half_life(), rtol=1e-12)
+assert abs(SecondOrder(k=second.k, C0=4 * C0).half_life() - second.half_life() / 4) < 1e-12

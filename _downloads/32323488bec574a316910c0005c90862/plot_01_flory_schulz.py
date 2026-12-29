@@ -56,3 +56,13 @@ plot_molecular_weight_distribution(x[:150], N_x[:150], ax=axes[0], label="number
 plot_molecular_weight_distribution(x[:150], w_x[:150], ax=axes[1], label="weight fraction", color="crimson")
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Most-probable distribution: both fractions sum to 1, Xn = 1/(1 - p) = 20,
+# Xw = (1 + p)/(1 - p) = 39, and PDI = 1 + p -> 2.
+np.testing.assert_allclose([np.sum(N_x), np.sum(w_x)], 1.0, rtol=1e-10)
+np.testing.assert_allclose([Xn_closed, Xw_closed], [1 / (1 - p), (1 + p) / (1 - p)], rtol=1e-12)
+np.testing.assert_allclose([Xn_numeric, Xw_numeric], [Xn_closed, Xw_closed], rtol=1e-8)
+np.testing.assert_allclose(flory_schulz_pdi(p_values), 1 + p_values, rtol=1e-12)

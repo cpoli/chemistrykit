@@ -112,7 +112,7 @@ starting concentrations. Since :math:`\log v_0 = \log k + n\log[A]_0`,
 the slope of a log-log plot of initial rate against initial
 concentration reads off the order :math:`n` directly.
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-78
+.. GENERATED FROM PYTHON SOURCE LINES 59-79
 
 .. code-block:: Python
 
@@ -138,6 +138,7 @@ concentration reads off the order :math:`n` directly.
 
 
 
+
 .. image-sg:: /api/gallery/kinetics/rate_laws/images/sphx_glr_plot_01_integrated_rate_laws_002.png
    :alt: Reading off the reaction order from initial rates
    :srcset: /api/gallery/kinetics/rate_laws/images/sphx_glr_plot_01_integrated_rate_laws_002.png
@@ -155,10 +156,35 @@ concentration reads off the order :math:`n` directly.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 80-84
+
+Check
+-----
+Each law reaches [A]0/2 at its half-life, the log-log initial-rate slope
+is the order n, and only the first-order half-life is independent of [A]0.
+
+.. GENERATED FROM PYTHON SOURCE LINES 84-91
+
+.. code-block:: Python
+
+    for law in (zero, first, second):
+        np.testing.assert_allclose(law.concentration(law.half_life()), C0 / 2, rtol=1e-12)
+    for cls, n in ((ZeroOrder, 0), (FirstOrder, 1), (SecondOrder, 2)):
+        v0 = [cls(k=0.1, C0=c).rate(0.0) for c in C0_values]
+        assert abs(np.polyfit(np.log(C0_values), np.log(v0), 1)[0] - n) < 1e-9
+    np.testing.assert_allclose(FirstOrder(k=first.k, C0=4 * C0).half_life(), first.half_life(), rtol=1e-12)
+    assert abs(SecondOrder(k=second.k, C0=4 * C0).half_life() - second.half_life() / 4) < 1e-12
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.279 seconds)
+   **Total running time of the script:** (0 minutes 0.393 seconds)
 
 
 .. _sphx_glr_download_api_gallery_kinetics_rate_laws_plot_01_integrated_rate_laws.py:

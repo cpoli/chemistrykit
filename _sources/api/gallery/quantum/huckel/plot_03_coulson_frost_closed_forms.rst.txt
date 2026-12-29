@@ -73,9 +73,9 @@ are checked here against numerical diagonalization.
 
  .. code-block:: none
 
-    ring n=3: max |numeric - Frost| = 6.7e-16
-    ring n=4: max |numeric - Frost| = 4.4e-16
-    ring n=5: max |numeric - Frost| = 4.4e-16
+    ring n=3: max |numeric - Frost| = 4.4e-16
+    ring n=4: max |numeric - Frost| = 3.7e-16
+    ring n=5: max |numeric - Frost| = 3.3e-16
     ring n=6: max |numeric - Frost| = 8.9e-16
 
 
@@ -87,7 +87,7 @@ Coulson's linear-chain formula against diagonalization, and the
 HOMO-LUMO gap it predicts, :math:`4|\beta|\sin(\pi/(2(n+1)))` for even
 `n`, shrinking toward zero for long chains.
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-66
+.. GENERATED FROM PYTHON SOURCE LINES 46-67
 
 .. code-block:: Python
 
@@ -114,6 +114,7 @@ HOMO-LUMO gap it predicts, :math:`4|\beta|\sin(\pi/(2(n+1)))` for even
 
 
 
+
 .. image-sg:: /api/gallery/quantum/huckel/images/sphx_glr_plot_03_coulson_frost_closed_forms_002.png
    :alt: Linear polyenes: Coulson's HOMO-LUMO gap
    :srcset: /api/gallery/quantum/huckel/images/sphx_glr_plot_03_coulson_frost_closed_forms_002.png
@@ -129,10 +130,32 @@ HOMO-LUMO gap it predicts, :math:`4|\beta|\sin(\pi/(2(n+1)))` for even
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 68-72
+
+Check
+-----
+Diagonalization reproduces Frost's ring levels alpha + 2beta cos(2 pi k/n)
+and Coulson's chain levels, whose HOMO-LUMO gap is 4|beta| sin(pi/2(n+1)).
+
+.. GENERATED FROM PYTHON SOURCE LINES 72-76
+
+.. code-block:: Python
+
+    for n in (3, 4, 5, 6):
+        np.testing.assert_allclose(np.sort(HuckelSystem.cyclic_polyene(n).solve().energies), cyclic_polyene_eigenvalues(n), atol=1e-10)
+    assert max(errors) < 1e-10
+    np.testing.assert_allclose(gaps, 4.0 * np.sin(np.pi / (2.0 * (n_values + 1))), rtol=1e-10)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.388 seconds)
+   **Total running time of the script:** (0 minutes 0.559 seconds)
 
 
 .. _sphx_glr_download_api_gallery_quantum_huckel_plot_03_coulson_frost_closed_forms.py:

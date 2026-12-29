@@ -96,7 +96,7 @@ Lattice points per conventional cell (corners shared by 8 cells, faces by
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-49
+.. GENERATED FROM PYTHON SOURCE LINES 37-50
 
 .. code-block:: Python
 
@@ -115,6 +115,7 @@ Lattice points per conventional cell (corners shared by 8 cells, faces by
 
 
 
+
 .. image-sg:: /api/gallery/crystal/crystal_systems/images/sphx_glr_plot_04_bravais_cubic_lattices_001.png
    :alt: cP (simple cubic), cI (body-centered), cF (face-centered)
    :srcset: /api/gallery/crystal/crystal_systems/images/sphx_glr_plot_04_bravais_cubic_lattices_001.png
@@ -124,10 +125,35 @@ Lattice points per conventional cell (corners shared by 8 cells, faces by
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 51-55
+
+Check
+-----
+Cubic P, I and F cells hold 1, 2 and 4 lattice points, with 6, 8 and 12
+nearest neighbours at a, (sqrt 3/2)a and a/sqrt 2.
+
+.. GENERATED FROM PYTHON SOURCE LINES 55-62
+
+.. code-block:: Python
+
+    for centering, n_cell, d_expected, z_expected in (("P", 1, 1.0, 6), ("I", 2, np.sqrt(3) / 2, 8), ("F", 4, 1 / np.sqrt(2), 12)):
+        pts = cubic_lattice_points(centering, a=1.0, n_cells=4)
+        assert np.sum(np.all(pts < 4.0 - 1e-9, axis=1)) == n_cell * 4**3
+        d_from_centre = np.linalg.norm(pts - pts[np.argmin(np.linalg.norm(pts - 2.0, axis=1))], axis=1)
+        d_from_centre = d_from_centre[d_from_centre > 1e-9]
+        np.testing.assert_allclose(d_from_centre.min(), d_expected, rtol=1e-12)
+        assert np.sum(np.isclose(d_from_centre, d_expected)) == z_expected
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.138 seconds)
+   **Total running time of the script:** (0 minutes 0.199 seconds)
 
 
 .. _sphx_glr_download_api_gallery_crystal_crystal_systems_plot_04_bravais_cubic_lattices.py:

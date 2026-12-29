@@ -95,7 +95,7 @@ minimum counts the nearest neighbors of an atom: a little more than a
 dozen, a nearly close-packed first shell like that of the crystal the
 liquid freezes into:
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-66
+.. GENERATED FROM PYTHON SOURCE LINES 57-67
 
 .. code-block:: Python
 
@@ -112,6 +112,7 @@ liquid freezes into:
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -122,10 +123,31 @@ liquid freezes into:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 68-72
+
+Check
+-----
+Rahman's argon: the first g(r) peak near 3.7 angstrom, a first shell of
+about 12-14 neighbours, and g(r) -> 1 at long range.
+
+.. GENERATED FROM PYTHON SOURCE LINES 72-75
+
+.. code-block:: Python
+
+    assert 3.5 < r_A[i_peak] < 3.9
+    assert 11.5 < coordination < 14.5
+    assert abs(g[(r_A > 9.0) & (r_A < r_A.max())].mean() - 1.0) < 0.05
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 11.759 seconds)
+   **Total running time of the script:** (0 minutes 14.316 seconds)
 
 
 .. _sphx_glr_download_api_gallery_md_lj_fluid_plot_01_rahman_liquid_argon.py:

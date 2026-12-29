@@ -101,7 +101,7 @@ well-dispersed Pt sample.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-61
+.. GENERATED FROM PYTHON SOURCE LINES 49-62
 
 .. code-block:: Python
 
@@ -120,6 +120,7 @@ well-dispersed Pt sample.
 
 
 
+
 .. image-sg:: /api/gallery/surface/catalysis/images/sphx_glr_plot_06_boudart_turnover_frequency_001.png
    :alt: Per gram: misleading, Per active site: Boudart's turnover frequency
    :srcset: /api/gallery/surface/catalysis/images/sphx_glr_plot_06_boudart_turnover_frequency_001.png
@@ -129,10 +130,31 @@ well-dispersed Pt sample.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 63-67
+
+Check
+-----
+Rate per gram scales with dispersion, but the TOF per surface site is the
+metal's own; TON = TOF x time.
+
+.. GENERATED FROM PYTHON SOURCE LINES 67-70
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(tofs, [2.0, 2.0, 0.3], rtol=1e-12)
+    np.testing.assert_allclose(rate_per_gram[1] / rate_per_gram[0], 10.0, rtol=1e-12)
+    np.testing.assert_allclose(turnover_number(converted, sites), 2.0 * 10 * 3600, rtol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.125 seconds)
+   **Total running time of the script:** (0 minutes 0.175 seconds)
 
 
 .. _sphx_glr_download_api_gallery_surface_catalysis_plot_06_boudart_turnover_frequency.py:

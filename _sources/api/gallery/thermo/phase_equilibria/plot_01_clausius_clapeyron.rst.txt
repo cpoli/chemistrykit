@@ -31,13 +31,14 @@ recovers :math:`\Delta H_{vap}` from two measured points, and
 :meth:`~chemistrykit.thermo.systems.phase_equilibria.ClausiusClapeyron.boiling_point`
 inverts the curve to find the boiling point at altitude.
 
-.. GENERATED FROM PYTHON SOURCE LINES 17-41
+.. GENERATED FROM PYTHON SOURCE LINES 17-42
 
 .. code-block:: Python
 
     import matplotlib.pyplot as plt
     import numpy as np
 
+    from chemistrykit.constants import R
     from chemistrykit.thermo.systems.phase_equilibria import ClausiusClapeyron
 
     water = ClausiusClapeyron(delta_h_vap=40700.0, T_ref=373.15, P_ref=101325.0)
@@ -71,13 +72,13 @@ inverts the curve to find the boiling point at altitude.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-45
+.. GENERATED FROM PYTHON SOURCE LINES 43-46
 
 Two points on the curve fix :math:`\Delta H_{vap}`, and inverting the
 model gives the boiling point at a mountain-altitude pressure of about
 70 kPa:
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-52
+.. GENERATED FROM PYTHON SOURCE LINES 46-54
 
 .. code-block:: Python
 
@@ -92,6 +93,7 @@ model gives the boiling point at a mountain-altitude pressure of about
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -102,10 +104,32 @@ model gives the boiling point at a mountain-altitude pressure of about
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 55-59
+
+Check
+-----
+ln P is linear in 1/T with slope -dH_vap/R, so two points return
+dH_vap = 40.7 kJ/mol, and water boils near 90 degC at 70 kPa.
+
+.. GENERATED FROM PYTHON SOURCE LINES 59-63
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(np.polyfit(1.0 / T, np.log(P), 1)[0], -40700.0 / R, rtol=1e-10)
+    np.testing.assert_allclose(fit.delta_h_vap, 40700.0, rtol=1e-8)
+    np.testing.assert_allclose(float(water.pressure(T_boil)), 70_000.0, rtol=1e-8)
+    assert 362.0 < T_boil < 364.5
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.219 seconds)
+   **Total running time of the script:** (0 minutes 0.306 seconds)
 
 
 .. _sphx_glr_download_api_gallery_thermo_phase_equilibria_plot_01_clausius_clapeyron.py:

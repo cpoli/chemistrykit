@@ -46,3 +46,14 @@ for ax, (noise, (signal, cal)) in zip(axes, calibrations.items(), strict=True):
     ax.legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# LOD = 3.3 s_y/x/m and LOQ = 10 s_y/x/m, so LOQ/LOD = 10/3.3 always, and
+# four times the noise gives a proportionally higher LOD.
+for _, cal in calibrations.values():
+    np.testing.assert_allclose(cal.lod(), 3.3 * cal.residual_std_error / cal.slope, rtol=1e-12)
+    np.testing.assert_allclose(cal.loq() / cal.lod(), 10 / 3.3, rtol=1e-12)
+np.testing.assert_allclose(cal_lo.predict_signal(cal_lo.lod()), cal_lo.intercept + 3.3 * cal_lo.residual_std_error, rtol=1e-12)
+assert calibrations[6.0][1].lod() > 2 * cal_lo.lod()

@@ -105,7 +105,7 @@ at, and below T_iso: the ordering flips at T_iso.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-71
+.. GENERATED FROM PYTHON SOURCE LINES 53-72
 
 .. code-block:: Python
 
@@ -130,6 +130,7 @@ at, and below T_iso: the ordering flips at T_iso.
 
 
 
+
 .. image-sg:: /api/gallery/surface/catalysis/images/sphx_glr_plot_04_constable_compensation_001.png
    :alt: Arrhenius lines cross at $T_{iso}$, Constable plot: ln A rises with $E_a$
    :srcset: /api/gallery/surface/catalysis/images/sphx_glr_plot_04_constable_compensation_001.png
@@ -139,10 +140,38 @@ at, and below T_iso: the ordering flips at T_iso.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 73-77
+
+Check
+-----
+ln A = alpha + Ea/(R T_iso): the Constable slope returns T_iso, all the
+catalysts have the same k at T_iso, and their ordering flips across it.
+
+.. GENERATED FROM PYTHON SOURCE LINES 77-87
+
+.. code-block:: Python
+
+    assert abs(1.0 / (R * slope) - T_iso) / T_iso < 0.1
+    for T, sign in ((450.0, -1), (T_iso, 0), (650.0, 1)):
+        ratios = [
+            compare_catalyzed_rate(ref_Ea, Ea, T, A_uncatalyzed=ref_A, A_catalyzed=np.exp(lnA)).rate_enhancement
+            for Ea, lnA in zip(Ea_series, lnA_series, strict=True)
+        ]
+        if sign == 0:
+            np.testing.assert_allclose(ratios, 1.0, rtol=1e-8)
+        else:
+            assert np.all(sign * np.diff(ratios) > 0)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.281 seconds)
+   **Total running time of the script:** (0 minutes 0.402 seconds)
 
 
 .. _sphx_glr_download_api_gallery_surface_catalysis_plot_04_constable_compensation.py:

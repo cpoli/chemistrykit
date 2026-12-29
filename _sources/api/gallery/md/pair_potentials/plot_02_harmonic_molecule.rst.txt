@@ -123,7 +123,7 @@ total energy stays constant to within the integrator's usual small,
 bounded error, exactly the symplectic-integration behavior expected of
 velocity-Verlet applied to a conservative force field:
 
-.. GENERATED FROM PYTHON SOURCE LINES 91-97
+.. GENERATED FROM PYTHON SOURCE LINES 91-98
 
 .. code-block:: Python
 
@@ -137,6 +137,7 @@ velocity-Verlet applied to a conservative force field:
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -146,10 +147,31 @@ velocity-Verlet applied to a conservative force field:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 99-103
+
+Check
+-----
+Velocity Verlet keeps the total energy constant to a small bounded error,
+while bonds and angle oscillate about their equilibrium values.
+
+.. GENERATED FROM PYTHON SOURCE LINES 103-106
+
+.. code-block:: Python
+
+    assert drift < 1e-3
+    assert abs(np.mean(bond12) - r0) < 0.05 and abs(np.mean(angle_deg) - np.degrees(theta0)) < 5.0
+    assert np.ptp(angle_deg) > 1.0
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.703 seconds)
+   **Total running time of the script:** (0 minutes 1.692 seconds)
 
 
 .. _sphx_glr_download_api_gallery_md_pair_potentials_plot_02_harmonic_molecule.py:

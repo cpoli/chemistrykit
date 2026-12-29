@@ -27,12 +27,13 @@ sum to 1 -- the required correctness check for any Franck-Condon
 calculation), and shows how a larger excited-state displacement shifts
 the most-intense vibronic peak to higher `v'`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 13-28
+.. GENERATED FROM PYTHON SOURCE LINES 13-29
 
 .. code-block:: Python
 
     import matplotlib.pyplot as plt
     import numpy as np
+    from scipy.stats import poisson
 
     from chemistrykit.spectro.systems.electronic import franck_condon_progression, franck_condon_spectrum, huang_rhys_factor
     from chemistrykit.spectro.visualizers.spectro_plots import plot_broadened_spectrum, plot_stick_spectrum
@@ -61,13 +62,13 @@ the most-intense vibronic peak to higher `v'`.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 29-32
+.. GENERATED FROM PYTHON SOURCE LINES 30-33
 
 Building the full vibronic spectrum -- stick positions at the
 electronic origin plus v' quanta of excited-state vibrational spacing,
 stick heights the Franck-Condon factors:
 
-.. GENERATED FROM PYTHON SOURCE LINES 32-47
+.. GENERATED FROM PYTHON SOURCE LINES 33-48
 
 .. code-block:: Python
 
@@ -98,14 +99,14 @@ stick heights the Franck-Condon factors:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-52
+.. GENERATED FROM PYTHON SOURCE LINES 49-53
 
 A larger displacement (bigger S) shifts the peak of the vibronic
 envelope to higher v' and broadens the whole progression -- the
 textbook signature of a large geometry change upon electronic
 excitation:
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-63
+.. GENERATED FROM PYTHON SOURCE LINES 53-65
 
 .. code-block:: Python
 
@@ -123,6 +124,7 @@ excitation:
 
 
 
+
 .. image-sg:: /api/gallery/spectro/electronic/images/sphx_glr_plot_01_franck_condon_002.png
    :alt: Vibronic progression shape vs. displacement
    :srcset: /api/gallery/spectro/electronic/images/sphx_glr_plot_01_franck_condon_002.png
@@ -132,10 +134,33 @@ excitation:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 66-71
+
+Check
+-----
+For a displaced harmonic surface the 0 -> v' factors are Poisson,
+e^-S S^v/v!, summing to 1 and peaking at v' = floor(S); the sticks sit at
+the origin plus v' vibrational quanta.
+
+.. GENERATED FROM PYTHON SOURCE LINES 71-75
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(progression, poisson.pmf(np.arange(len(progression)), S), rtol=1e-8, atol=1e-15)
+    np.testing.assert_allclose(np.sum(progression), 1.0, rtol=1e-8)
+    assert int(np.argmax(franck_condon_progression(v_max=20, S=5.0))) in (4, 5)
+    np.testing.assert_allclose(spectrum.positions, 22000.0 + 1400.0 * np.arange(len(spectrum.positions)))
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.235 seconds)
+   **Total running time of the script:** (0 minutes 0.325 seconds)
 
 
 .. _sphx_glr_download_api_gallery_spectro_electronic_plot_01_franck_condon.py:

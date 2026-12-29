@@ -76,7 +76,7 @@ have.
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x7f2d8eb084d0>
+    <matplotlib.legend.Legend object at 0x7f3adcaf7cb0>
 
 
 
@@ -86,7 +86,7 @@ In a dense liquid, compare the spread of the kinetic energy under
 Berendsen coupling with the canonical value
 :math:`\sigma_K = \bar K\sqrt{2/N_f}`:
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-67
+.. GENERATED FROM PYTHON SOURCE LINES 48-68
 
 .. code-block:: Python
 
@@ -113,6 +113,7 @@ Berendsen coupling with the canonical value
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -122,10 +123,32 @@ Berendsen coupling with the canonical value
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 69-74
+
+Check
+-----
+Weak coupling relaxes T as T0 + (T_start - T0) e^(-t/tau) in a dilute gas,
+and in the liquid it squeezes the kinetic-energy spread well below the
+canonical K_bar sqrt(2/N_f).
+
+.. GENERATED FROM PYTHON SOURCE LINES 74-77
+
+.. code-block:: Python
+
+    assert np.max(np.abs(axes[0].get_lines()[4].get_ydata() - axes[0].get_lines()[5].get_ydata())) < 0.1
+    assert result.kinetic_energy.std() < 0.7 * k_bar * np.sqrt(2 / nf)
+    assert abs(result.kinetic_energy.mean() - k_bar) < 0.02 * k_bar
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 5.206 seconds)
+   **Total running time of the script:** (0 minutes 6.327 seconds)
 
 
 .. _sphx_glr_download_api_gallery_md_thermostats_plot_02_berendsen_weak_coupling.py:

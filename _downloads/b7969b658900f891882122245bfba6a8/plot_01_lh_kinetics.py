@@ -45,3 +45,12 @@ axes[1].axvline(P_A[peak_idx], color="gray", linestyle="--", linewidth=0.8)
 axes[1].set_title("Dual-site: non-monotonic")
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Single site: rate = k K P/(1 + K P), k/2 at P = 1/K and k at saturation.
+# Dual site: rate peaks where K_A P_A = 1 + K_B P_B, here P_A = 1.
+np.testing.assert_allclose(lh_rate_single_site(k, K_A, 1.0 / K_A), k / 2, rtol=1e-12)
+np.testing.assert_allclose(lh_rate_single_site(k, K_A, 1.0e6), k, rtol=1e-5)
+assert abs(P_A[peak_idx] - (1 + K_B * P_B) / K_A) < 2 * (P_A[1] - P_A[0])

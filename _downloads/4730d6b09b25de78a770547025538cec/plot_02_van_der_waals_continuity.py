@@ -49,3 +49,16 @@ for Tr, Pr in [(0.9, 0.6), (1.2, 0.6)]:
 print(f"Zc = Pc Vc / (R Tc) = {Pc * Vc / (vdw.R * Tc):.4f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The van der Waals critical point has P(V_c, T_c) = P_c and Z_c = 3/8;
+# below T_c the cubic has three real volume roots, above it one.
+np.testing.assert_allclose(vdw.pressure(Vc, Tc), Pc, rtol=1e-10)
+np.testing.assert_allclose(Pc * Vc / (vdw.R * Tc), 3 / 8, rtol=1e-10)
+n_roots = []
+for Tr, Pr in [(0.9, 0.6), (1.2, 0.6)]:
+    roots = np.roots([1.0, -(vdw.b + vdw.R * Tr * Tc / (Pr * Pc)), vdw.a / (Pr * Pc), -vdw.a * vdw.b / (Pr * Pc)])
+    n_roots.append(int(np.sum(np.abs(roots.imag) < 1e-12)))
+assert n_roots == [3, 1]

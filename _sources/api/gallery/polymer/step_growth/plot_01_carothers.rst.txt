@@ -117,7 +117,7 @@ A stoichiometric imbalance (r < 1) caps the attainable Xn even as p -> 1.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-50
+.. GENERATED FROM PYTHON SOURCE LINES 43-51
 
 .. code-block:: Python
 
@@ -131,6 +131,7 @@ A stoichiometric imbalance (r < 1) caps the attainable Xn even as p -> 1.
 
 
 
+
 .. image-sg:: /api/gallery/polymer/step_growth/images/sphx_glr_plot_01_carothers_001.png
    :alt: Carothers equation
    :srcset: /api/gallery/polymer/step_growth/images/sphx_glr_plot_01_carothers_001.png
@@ -140,10 +141,32 @@ A stoichiometric imbalance (r < 1) caps the attainable Xn even as p -> 1.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 52-56
+
+Check
+-----
+Carothers: Xn = 1/(1 - p), so Xn = 100 needs p = 0.99; an imbalance r
+gives Xn = (1 + r)/(1 + r - 2rp), capped at (1 + r)/(1 - r) = 99.
+
+.. GENERATED FROM PYTHON SOURCE LINES 56-60
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(Xn_balanced, 1 / (1 - p_scan), rtol=1e-12)
+    np.testing.assert_allclose(p_for_100, 0.99, rtol=1e-12)
+    np.testing.assert_allclose(Xn_imbalanced_at_p999, 1.98 / (1.98 - 2 * 0.98 * 0.999), rtol=1e-12)
+    np.testing.assert_allclose(degree_of_polymerization_stoichiometric_imbalance(1.0, r=0.98), 99.0, rtol=1e-10)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.082 seconds)
+   **Total running time of the script:** (0 minutes 0.114 seconds)
 
 
 .. _sphx_glr_download_api_gallery_polymer_step_growth_plot_01_carothers.py:

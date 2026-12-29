@@ -89,7 +89,7 @@ falls as A crowds B off the surface.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-48
+.. GENERATED FROM PYTHON SOURCE LINES 38-49
 
 .. code-block:: Python
 
@@ -106,6 +106,7 @@ falls as A crowds B off the surface.
 
 
 
+
 .. image-sg:: /api/gallery/surface/langmuir_hinshelwood/images/sphx_glr_plot_01_lh_kinetics_001.png
    :alt: Single-site: saturates to k, Dual-site: non-monotonic
    :srcset: /api/gallery/surface/langmuir_hinshelwood/images/sphx_glr_plot_01_lh_kinetics_001.png
@@ -115,10 +116,31 @@ falls as A crowds B off the surface.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 50-54
+
+Check
+-----
+Single site: rate = k K P/(1 + K P), k/2 at P = 1/K and k at saturation.
+Dual site: rate peaks where K_A P_A = 1 + K_B P_B, here P_A = 1.
+
+.. GENERATED FROM PYTHON SOURCE LINES 54-57
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(lh_rate_single_site(k, K_A, 1.0 / K_A), k / 2, rtol=1e-12)
+    np.testing.assert_allclose(lh_rate_single_site(k, K_A, 1.0e6), k, rtol=1e-5)
+    assert abs(P_A[peak_idx] - (1 + K_B * P_B) / K_A) < 2 * (P_A[1] - P_A[0])
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.140 seconds)
+   **Total running time of the script:** (0 minutes 0.199 seconds)
 
 
 .. _sphx_glr_download_api_gallery_surface_langmuir_hinshelwood_plot_01_lh_kinetics.py:

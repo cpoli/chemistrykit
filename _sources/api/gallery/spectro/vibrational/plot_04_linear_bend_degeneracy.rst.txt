@@ -79,7 +79,7 @@ In the linear molecule the bend coordinate is the transverse
 displacement :math:`(x_0-2x_1+x_2)/r`. The out-of-plane (y) bend gives
 the same frequency, so a stick for the bend carries twice the weight.
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-57
+.. GENERATED FROM PYTHON SOURCE LINES 43-58
 
 .. code-block:: Python
 
@@ -100,6 +100,7 @@ the same frequency, so a stick for the bend carries twice the weight.
 
 
 
+
 .. image-sg:: /api/gallery/spectro/vibrational/images/sphx_glr_plot_04_linear_bend_degeneracy_001.png
    :alt: Counting vibrations: a linear molecule's degenerate bend, CO2 (linear, 3N-5 = 4), H2O (bent, 3N-6 = 3)
    :srcset: /api/gallery/spectro/vibrational/images/sphx_glr_plot_04_linear_bend_degeneracy_001.png
@@ -109,10 +110,31 @@ the same frequency, so a stick for the bend carries twice the weight.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 59-63
+
+Check
+-----
+A linear triatomic has 3N-5 = 4 vibrations (the bend counts twice), a
+bent one 3N-6 = 3.
+
+.. GENERATED FROM PYTHON SOURCE LINES 63-66
+
+.. code-block:: Python
+
+    assert co2.is_linear and not h2o.is_linear
+    for res, expected in ((co2, 4), (h2o, 3)):
+        assert sum(2 if (res.is_linear and k == 0) else 1 for k in range(3)) == expected
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.190 seconds)
+   **Total running time of the script:** (0 minutes 0.303 seconds)
 
 
 .. _sphx_glr_download_api_gallery_spectro_vibrational_plot_04_linear_bend_degeneracy.py:

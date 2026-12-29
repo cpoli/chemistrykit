@@ -60,3 +60,12 @@ axes[2].legend()
 
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# For f = 1 the Oregonator spikes periodically (a limit cycle); for f = 3 it
+# relaxes to its steady state.
+assert len(peaks) >= 4
+assert np.std(periods[1:]) < 0.02 * periods[1:].mean()
+np.testing.assert_allclose(res_stable.y[-1], stable.fixed_point(), rtol=1e-3)

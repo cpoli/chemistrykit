@@ -94,7 +94,7 @@ Hinshelwood's, and later RRK and RRKM, energy-dependent :math:`k_2`.
 The two agree to within the steady-state approximation's own error,
 of order :math:`k_1[M]/(k_{-1}[M]+k_2)`, about 1% here.
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-67
+.. GENERATED FROM PYTHON SOURCE LINES 62-68
 
 .. code-block:: Python
 
@@ -103,6 +103,7 @@ of order :math:`k_1[M]/(k_{-1}[M]+k_2)`, about 1% here.
         print(f"[M] = {m:7.1f}: steady state {float(lh.rate_constant(m)):.4f}, integrated {k:.4f} s^-1")
 
     plt.show()
+
 
 
 
@@ -119,10 +120,31 @@ of order :math:`k_1[M]/(k_{-1}[M]+k_2)`, about 1% here.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 69-73
+
+Check
+-----
+``k_uni = k1 k2 [M]/(k_-1 [M] + k2)``: the full mechanism agrees, k_uni is
+k_inf/2 at ``[M] = k2/k_-1``, and 1/k_uni = 1/k_inf + 1/(k1 [M]) is linear.
+
+.. GENERATED FROM PYTHON SOURCE LINES 73-76
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(k_numeric, lh.rate_constant(M_check), rtol=0.02)
+    np.testing.assert_allclose(lh.rate_constant(lh.M_half), lh.k_inf / 2, rtol=1e-12)
+    np.testing.assert_allclose(lh.inverse_rate_constant(M), 1 / lh.k_inf + 1 / (lh.k1 * M), rtol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.940 seconds)
+   **Total running time of the script:** (0 minutes 5.109 seconds)
 
 
 .. _sphx_glr_download_api_gallery_kinetics_rate_theory_plot_04_lindemann_hinshelwood_falloff.py:

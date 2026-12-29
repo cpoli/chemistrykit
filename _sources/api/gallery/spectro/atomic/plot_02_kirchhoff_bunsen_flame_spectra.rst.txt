@@ -103,7 +103,7 @@ source removes light at the same two wavelengths.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 50-67
+.. GENERATED FROM PYTHON SOURCE LINES 50-68
 
 .. code-block:: Python
 
@@ -127,6 +127,7 @@ source removes light at the same two wavelengths.
 
 
 
+
 .. image-sg:: /api/gallery/spectro/atomic/images/sphx_glr_plot_02_kirchhoff_bunsen_flame_spectra_001.png
    :alt: Flame emission lines: each element has its own fixed lines, Kirchhoff's law: emission and absorption at the same wavelengths (Na D lines)
    :srcset: /api/gallery/spectro/atomic/images/sphx_glr_plot_02_kirchhoff_bunsen_flame_spectra_001.png
@@ -136,10 +137,30 @@ source removes light at the same two wavelengths.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 69-72
+
+Check
+-----
+Kirchhoff: sodium emits and absorbs at the same two D-line wavelengths.
+
+.. GENERATED FROM PYTHON SOURCE LINES 72-75
+
+.. code-block:: Python
+
+    step = wavelength[1] - wavelength[0]
+    np.testing.assert_allclose(emission_peaks, na.positions, atol=step)
+    np.testing.assert_allclose(absorption_dips, na.positions, atol=step)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.278 seconds)
+   **Total running time of the script:** (0 minutes 0.253 seconds)
 
 
 .. _sphx_glr_download_api_gallery_spectro_atomic_plot_02_kirchhoff_bunsen_flame_spectra.py:

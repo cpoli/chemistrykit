@@ -56,3 +56,13 @@ for Ba in (0.0, 0.5, 1.0, 1.5, 2.0):
     print(f"Ba = {Ba:.1f}: gamma = {activity_coefficient_debye_huckel_extended(1, 0.1, Ba=Ba):.4f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Guntelberg's -A z^2 sqrt(I)/(1 + Ba sqrt(I)) reduces to the limiting law
+# for Ba = 0 and as I -> 0, and a larger ion raises gamma.
+np.testing.assert_allclose(activity_coefficient_debye_huckel_extended(2, 0.1, Ba=0.0), activity_coefficient_debye_huckel_limiting(2, 0.1), rtol=1e-12)
+np.testing.assert_allclose(g_gun[0] / g_lim[0], 1.0, rtol=0.01)
+gammas = [activity_coefficient_debye_huckel_extended(1, 0.1, Ba=Ba) for Ba in (0.0, 0.5, 1.0, 1.5, 2.0)]
+assert np.all(np.diff(gammas) > 0)

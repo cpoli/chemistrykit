@@ -30,28 +30,7 @@ energy than absorption ended at.
 wavenumbers. The bands below are model Gaussian spectra with maxima near
 those of quinine sulfate in dilute acid (about 350 nm and 450 nm).
 
-.. GENERATED FROM PYTHON SOURCE LINES 16-48
-
-
-
-.. image-sg:: /api/gallery/photochem/fluorescence/images/sphx_glr_plot_01_stokes_shift_001.png
-   :alt: Stokes shift of a quinine-like fluorophore
-   :srcset: /api/gallery/photochem/fluorescence/images/sphx_glr_plot_01_stokes_shift_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Stokes shift: 6349 cm^-1 (100 nm)
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 16-49
 
 .. code-block:: Python
 
@@ -89,9 +68,46 @@ those of quinine sulfate in dilute acid (about 350 nm and 450 nm).
     plt.show()
 
 
+
+
+.. image-sg:: /api/gallery/photochem/fluorescence/images/sphx_glr_plot_01_stokes_shift_001.png
+   :alt: Stokes shift of a quinine-like fluorophore
+   :srcset: /api/gallery/photochem/fluorescence/images/sphx_glr_plot_01_stokes_shift_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Stokes shift: 6349 cm^-1 (100 nm)
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 50-53
+
+Check
+-----
+The Stokes shift is 1e7/350 - 1e7/450 = 6349 cm^-1.
+
+.. GENERATED FROM PYTHON SOURCE LINES 53-55
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(shift, 1e7 / lam_abs - 1e7 / lam_em, rtol=1e-12)
+    assert abs(shift - 6349) < 1
+
+
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.090 seconds)
+   **Total running time of the script:** (0 minutes 0.125 seconds)
 
 
 .. _sphx_glr_download_api_gallery_photochem_fluorescence_plot_01_stokes_shift.py:

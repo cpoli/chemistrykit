@@ -62,3 +62,14 @@ axes[1].set_title("Sabatier's rule: bind neither too weakly nor too strongly")
 axes[1].legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Over Ni the hydrogenation reaches 50% conversion hundreds of kelvin lower;
+# a nickel-like binder (K P = 1) half-covers the surface, leaving room for
+# the partner, while weak and strong binders give too few reactants or
+# too few free sites.
+assert T_half_gas - T_half_ni > 200
+np.testing.assert_allclose(theta["nickel-like"], 0.5, rtol=1e-12)
+assert theta["weak binder"] < 0.05 and 1 - theta["strong binder"] < 0.05

@@ -92,7 +92,7 @@ breaking, since it keeps an ionic H+ H- component at every distance.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-61
+.. GENERATED FROM PYTHON SOURCE LINES 56-62
 
 .. code-block:: Python
 
@@ -101,6 +101,7 @@ breaking, since it keeps an ionic H+ H- component at every distance.
     print(f"at R = {R[-1]:.1f} bohr RHF lies {E_h2[-1] - 2 * E_H:.3f} hartree above two H atoms")
 
     plt.show()
+
 
 
 
@@ -115,10 +116,31 @@ breaking, since it keeps an ionic H+ H- component at every distance.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 63-67
+
+Check
+-----
+RHF/STO-3G: HeH+ at Szabo & Ostlund's -2.860662 hartree, H2 bound near
+1.4 bohr at -1.117 hartree, and far above two H atoms at dissociation.
+
+.. GENERATED FROM PYTHON SOURCE LINES 67-70
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(heh.total_energy / HARTREE_ENERGY, -2.860662, atol=1e-5)
+    assert abs(R[i] - 1.4) < 0.15 and abs(E_h2[i] - (-1.1167)) < 2e-3
+    assert E_h2[-1] - 2 * E_H > 0.2
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.874 seconds)
+   **Total running time of the script:** (0 minutes 1.259 seconds)
 
 
 .. _sphx_glr_download_api_gallery_quantum_hartree_fock_plot_07_roothaan_hall_scf.py:

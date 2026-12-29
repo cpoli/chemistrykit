@@ -101,7 +101,7 @@ the cage of neighbors surrounding it. The negative lobe lowers the
 integral, and the plateau agrees with the independent Einstein
 estimate to within the statistical noise of a short run:
 
-.. GENERATED FROM PYTHON SOURCE LINES 69-74
+.. GENERATED FROM PYTHON SOURCE LINES 69-75
 
 .. code-block:: Python
 
@@ -110,6 +110,7 @@ estimate to within the statistical noise of a short run:
     print(f"most negative C(t)/C(0) = {np.min(vacf / vacf[0]):.3f}")
 
     plt.show()
+
 
 
 
@@ -124,10 +125,30 @@ estimate to within the statistical noise of a short run:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 76-80
+
+Check
+-----
+The VACF has a negative cage-rebound lobe, and its Green-Kubo integral
+agrees with the Einstein MSD estimate of D.
+
+.. GENERATED FROM PYTHON SOURCE LINES 80-82
+
+.. code-block:: Python
+
+    assert np.min(vacf / vacf[0]) < 0
+    np.testing.assert_allclose(D_gk, D_einstein, rtol=0.15)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 19.732 seconds)
+   **Total running time of the script:** (0 minutes 25.206 seconds)
 
 
 .. _sphx_glr_download_api_gallery_md_lj_fluid_plot_08_green_kubo_velocity_autocorrelation.py:

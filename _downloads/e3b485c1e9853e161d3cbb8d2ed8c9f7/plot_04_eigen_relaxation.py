@@ -87,3 +87,12 @@ axes[2].legend()
 
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# A <-> B relaxes with tau = 1/(kf + kr), which with K = kf/kr returns both
+# rate constants; A + B <-> C relaxes with 1/tau = kf([A]eq + [B]eq) + kr.
+np.testing.assert_allclose(-1 / slope, tau, rtol=1e-4)
+np.testing.assert_allclose([K * kr_rec, kr_rec], [kf, kr], rtol=1e-4)
+np.testing.assert_allclose(inv_tau_meas, inv_tau_theory, rtol=0.01)

@@ -65,3 +65,13 @@ ax.axhline(np.pi / np.sqrt(18.0), color="k", ls="--", lw=1, label=r"Kepler bound
 ax.legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Packing fractions pi/6 (SC), pi sqrt 3/8 (BCC) and pi/sqrt 18 (FCC and
+# ideal HCP), with coordination 6, 8, 12 and 12; a stretched c/a packs less.
+np.testing.assert_allclose([lattices["SC"].packing_fraction(), lattices["BCC"].packing_fraction()], [np.pi / 6, np.pi * np.sqrt(3) / 8], rtol=1e-12)
+np.testing.assert_allclose(hcp_pf, fcc_pf, rtol=1e-12)
+assert [lat.coordination_number for lat in lattices.values()] == [6, 8, 12, 12]
+assert zinc_hcp.packing_fraction() < hcp_pf

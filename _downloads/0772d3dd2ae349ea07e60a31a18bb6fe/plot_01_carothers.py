@@ -47,3 +47,13 @@ ax.set_ylim(0, 250)
 ax.legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Carothers: Xn = 1/(1 - p), so Xn = 100 needs p = 0.99; an imbalance r
+# gives Xn = (1 + r)/(1 + r - 2rp), capped at (1 + r)/(1 - r) = 99.
+np.testing.assert_allclose(Xn_balanced, 1 / (1 - p_scan), rtol=1e-12)
+np.testing.assert_allclose(p_for_100, 0.99, rtol=1e-12)
+np.testing.assert_allclose(Xn_imbalanced_at_p999, 1.98 / (1.98 - 2 * 0.98 * 0.999), rtol=1e-12)
+np.testing.assert_allclose(degree_of_polymerization_stoichiometric_imbalance(1.0, r=0.98), 99.0, rtol=1e-10)

@@ -128,7 +128,7 @@ horizontal planes of the higher groups:
 
 Plot each molecule with the symbol :func:`determine_point_group` assigned:
 
-.. GENERATED FROM PYTHON SOURCE LINES 79-88
+.. GENERATED FROM PYTHON SOURCE LINES 79-89
 
 .. code-block:: Python
 
@@ -144,6 +144,7 @@ Plot each molecule with the symbol :func:`determine_point_group` assigned:
 
 
 
+
 .. image-sg:: /api/gallery/structure/point_group/images/sphx_glr_plot_01_point_groups_001.png
    :alt: Schoenflies symbols found from the geometry, water: C2v, ammonia: C3v, methane: Td, carbon dioxide: D_inf_h
    :srcset: /api/gallery/structure/point_group/images/sphx_glr_plot_01_point_groups_001.png
@@ -153,10 +154,32 @@ Plot each molecule with the symbol :func:`determine_point_group` assigned:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 90-95
+
+Check
+-----
+The elements behind each symbol: water has a C2 axis and two mirror
+planes, methane four C3 axes and no inversion centre, CO2 an inversion
+centre and a horizontal mirror.
+
+.. GENERATED FROM PYTHON SOURCE LINES 95-98
+
+.. code-block:: Python
+
+    assert results["water"].principal_axis_order == 2 and results["water"].n_mirror_planes == 2
+    assert results["methane"].n_c3_axes == 4 and not results["methane"].has_inversion_center
+    assert results["carbon dioxide"].has_inversion_center and results["carbon dioxide"].has_sigma_h
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.474 seconds)
+   **Total running time of the script:** (0 minutes 0.656 seconds)
 
 
 .. _sphx_glr_download_api_gallery_structure_point_group_plot_01_point_groups.py:

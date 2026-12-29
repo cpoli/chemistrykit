@@ -40,3 +40,13 @@ print(f"Deviation at A~3.5: {deviation[np.argmin(np.abs(true_absorbance - 3.5))]
 # %%
 ax = plot_beer_lambert_deviation(molar_absorptivity=epsilon, path_length=path_length, concentrations=concentrations, stray_light_fraction=0.002)
 plt.show()
+
+# %%
+# Check
+# -----
+# A = epsilon c l; stray light barely matters at low absorbance but caps the
+# measured value below log10(1/s) = 2.70 for s = 0.2%.
+np.testing.assert_allclose(true_absorbance, epsilon * concentrations * path_length, rtol=1e-12)
+assert deviation[np.argmin(np.abs(true_absorbance - 0.1))] < 1e-3
+assert deviation[np.argmin(np.abs(true_absorbance - 3.5))] > 0.8
+assert apparent.max() < np.log10(1 / 0.002)

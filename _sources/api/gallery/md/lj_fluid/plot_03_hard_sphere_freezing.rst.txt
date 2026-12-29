@@ -97,7 +97,7 @@ experiments -- reproducing it here only qualitatively, since a
 convincing first-order fluid-solid transition needs a much larger
 system and a much longer run than this short pedagogical example:
 
-.. GENERATED FROM PYTHON SOURCE LINES 65-70
+.. GENERATED FROM PYTHON SOURCE LINES 65-71
 
 .. code-block:: Python
 
@@ -106,6 +106,7 @@ system and a much longer run than this short pedagogical example:
         print(f"density = {density}: g(r) first-peak height = {height:.2f}")
 
     plt.show()
+
 
 
 
@@ -120,10 +121,29 @@ system and a much longer run than this short pedagogical example:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 72-76
+
+Check
+-----
+The purely repulsive particles have a weak first peak when dilute and a
+much taller one when densely packed: order from packing alone.
+
+.. GENERATED FROM PYTHON SOURCE LINES 76-77
+
+.. code-block:: Python
+
+    assert peak_heights[1.05] > 1.5 * peak_heights[0.30]
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 5.295 seconds)
+   **Total running time of the script:** (0 minutes 5.481 seconds)
 
 
 .. _sphx_glr_download_api_gallery_md_lj_fluid_plot_03_hard_sphere_freezing.py:

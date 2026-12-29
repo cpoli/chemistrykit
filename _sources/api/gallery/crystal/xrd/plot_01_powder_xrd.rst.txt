@@ -163,7 +163,7 @@ from each peak's d-spacing and angle, and the NaCl-style inverse problem
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 65-74
+.. GENERATED FROM PYTHON SOURCE LINES 65-75
 
 .. code-block:: Python
 
@@ -179,6 +179,7 @@ from each peak's d-spacing and angle, and the NaCl-style inverse problem
 
 
 
+
 .. image-sg:: /api/gallery/crystal/xrd/images/sphx_glr_plot_01_powder_xrd_001.png
    :alt: Fe (BCC), Cu (FCC), alpha-Po (SC)
    :srcset: /api/gallery/crystal/xrd/images/sphx_glr_plot_01_powder_xrd_001.png
@@ -188,10 +189,33 @@ from each peak's d-spacing and angle, and the NaCl-style inverse problem
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 76-81
+
+Check
+-----
+Systematic absences: BCC keeps only h + k + l even, so (110) comes first;
+FCC keeps only unmixed parity, so (111) comes first, at 43.3 deg for Cu;
+Bragg's law returns a = 361.5 pm.
+
+.. GENERATED FROM PYTHON SOURCE LINES 81-85
+
+.. code-block:: Python
+
+    assert all(sum(p.hkl) % 2 == 0 for p in iron_bcc) and iron_bcc[0].hkl == (1, 1, 0)
+    assert all(len({x % 2 for x in p.hkl}) == 1 for p in copper_fcc) and copper_fcc[0].hkl == (1, 1, 1)
+    assert abs(copper_fcc[0].two_theta - 43.3) < 0.1
+    np.testing.assert_allclose(a_recovered, 361.5, rtol=1e-10)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.203 seconds)
+   **Total running time of the script:** (0 minutes 0.401 seconds)
 
 
 .. _sphx_glr_download_api_gallery_crystal_xrd_plot_01_powder_xrd.py:

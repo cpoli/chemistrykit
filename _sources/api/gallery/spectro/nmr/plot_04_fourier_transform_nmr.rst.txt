@@ -115,7 +115,7 @@ signal-free region. Averaging 64 scans should improve it by about 8.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 63-78
+.. GENERATED FROM PYTHON SOURCE LINES 63-79
 
 .. code-block:: Python
 
@@ -137,6 +137,7 @@ signal-free region. Averaging 64 scans should improve it by about 8.
 
 
 
+
 .. image-sg:: /api/gallery/spectro/nmr/images/sphx_glr_plot_04_fourier_transform_nmr_001.png
    :alt: Free-induction decay (real part), Fourier transform of one scan, Fourier transform of 64 co-added scans
    :srcset: /api/gallery/spectro/nmr/images/sphx_glr_plot_04_fourier_transform_nmr_001.png
@@ -146,10 +147,33 @@ signal-free region. Averaging 64 scans should improve it by about 8.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 80-84
+
+Check
+-----
+The Fourier transform puts each line at its offset (to within one 0.24 Hz
+bin), and co-adding 64 scans raises the SNR by about sqrt(64) = 8.
+
+.. GENERATED FROM PYTHON SOURCE LINES 84-89
+
+.. code-block:: Python
+
+    bin_hz = 1.0 / (n_points * dwell)
+    for offset in offsets:
+        window = np.abs(freqs - offset) < 10.0
+        assert abs(freqs[window][np.argmax(spec_avg[window])] - offset) <= bin_hz
+    assert 5.0 < snr(spec_avg) / snr(spec_single) < 12.0
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.321 seconds)
+   **Total running time of the script:** (0 minutes 0.482 seconds)
 
 
 .. _sphx_glr_download_api_gallery_spectro_nmr_plot_04_fourier_transform_nmr.py:

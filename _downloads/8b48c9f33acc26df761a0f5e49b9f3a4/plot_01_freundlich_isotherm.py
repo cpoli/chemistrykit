@@ -42,3 +42,11 @@ y_lin = np.log(q_data)
 plot_linearization(x_lin, y_lin, fit=(1.0 / fit.n, np.log(fit.Kf)), ax=axes[1], xlabel="ln P", ylabel="ln q")
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# q = Kf P^(1/n): q(1) = Kf, and the log-log line recovers Kf and n.
+np.testing.assert_allclose(iso.loading(1.0), Kf_true, rtol=1e-12)
+np.testing.assert_allclose(iso.loading(P_data), Kf_true * P_data ** (1 / n_true), rtol=1e-12)
+assert abs(fit.Kf - Kf_true) / Kf_true < 0.03 and abs(fit.n - n_true) / n_true < 0.03

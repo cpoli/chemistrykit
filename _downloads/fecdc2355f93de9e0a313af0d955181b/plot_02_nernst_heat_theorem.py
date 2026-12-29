@@ -75,3 +75,14 @@ print(f"Delta_f S = {dfS:.1f} J/(mol K); Delta_f G = {dfG / 1000:.2f} kJ/mol (ta
 print(f"G of 1 mol N2O4 at 1 bar relative to its elements: {gibbs_energy_of_mixture([1.0], [dfG], 298.15) / 1000:.2f} kJ")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# With dCp = alpha T^3, dS = alpha T^3/3 -> 0 and dG, dH meet with zero
+# slope at T = 0; a Debye solid has S = Cp/3; third-law entropies give
+# Delta_f G(N2O4) within 0.2 kJ/mol of the table.
+np.testing.assert_allclose(dS[1:-1], -np.gradient(dG, T)[1:-1], atol=1e-3 * dS.max())
+assert dS[0] == 0.0 and dH[0] == dG[0]
+np.testing.assert_allclose(S_num[-1], Cp[-1] / 3, rtol=1e-4)
+assert abs(dfG / 1000 - 97.89) < 0.2

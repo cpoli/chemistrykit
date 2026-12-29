@@ -42,3 +42,14 @@ for d in (0.5 * R0, R0, 1.5 * R0):
     print(f"r = {d:4.2f} nm: E = {forster_efficiency(d, R0):.3f}, 1 - tau_DA/tau_D = {1 - tau_DA / tau_D:.3f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# R0 = 0.211 (kappa^2 n^-4 Phi_D J)^(1/6) angstrom; E = 1/2 at R0 and
+# 64/65 at R0/2, and 1 - tau_DA/tau_D = E at every distance.
+np.testing.assert_allclose(R0, 0.0211 * (2 / 3 * 1.4**-4 * 0.5 * 2.0e15) ** (1 / 6), rtol=1e-10)
+np.testing.assert_allclose(forster_efficiency(R0, R0), 0.5, rtol=1e-12)
+np.testing.assert_allclose(forster_efficiency(0.5 * R0, R0), 64 / 65, rtol=1e-12)
+tau_DA = 1.0 / (1.0 / tau_D + forster_rate(r, R0, tau_D))
+np.testing.assert_allclose(1 - tau_DA / tau_D, E, rtol=1e-10)

@@ -93,7 +93,7 @@ respectively. The curves are drawn for argon, with
 The well depth equals epsilon and sits at :math:`2^{1/6}\sigma`, where
 the force vanishes:
 
-.. GENERATED FROM PYTHON SOURCE LINES 61-66
+.. GENERATED FROM PYTHON SOURCE LINES 61-67
 
 .. code-block:: Python
 
@@ -102,6 +102,7 @@ the force vanishes:
     print(f"U(sigma) = {float(lj.energy(sigma_A)):.1e} K, force at r_min = {float(lj.force_scalar(lj.r_min)):.1e}")
 
     plt.show()
+
 
 
 
@@ -116,10 +117,32 @@ the force vanishes:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 68-72
+
+Check
+-----
+U = 0 at r = sigma; the minimum, U = -epsilon with zero force, is at
+r_min = 2^(1/6) sigma.
+
+.. GENERATED FROM PYTHON SOURCE LINES 72-76
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(lj.r_min, 2 ** (1 / 6) * sigma_A, rtol=1e-12)
+    np.testing.assert_allclose(lj.energy(lj.r_min), -epsilon_K, rtol=1e-12)
+    assert abs(lj.energy(sigma_A)) < 1e-10 and abs(lj.force_scalar(lj.r_min)) < 1e-10
+    np.testing.assert_allclose(lj.energy(r), repulsion + attraction, rtol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.343 seconds)
+   **Total running time of the script:** (0 minutes 0.410 seconds)
 
 
 .. _sphx_glr_download_api_gallery_md_pair_potentials_plot_04_lennard_jones_potential.py:

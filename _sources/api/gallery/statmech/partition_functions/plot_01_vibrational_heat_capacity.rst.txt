@@ -97,7 +97,7 @@ nothing to the heat capacity -- the classical equipartition
 expectation only becomes accurate at temperatures far higher than any
 real HCl gas would survive at:
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-64
+.. GENERATED FROM PYTHON SOURCE LINES 59-65
 
 .. code-block:: Python
 
@@ -106,6 +106,7 @@ real HCl gas would survive at:
     print(f"Cv_vib(298.15 K) / k_B = {Cv_room:.4f} (classical limit would be 1.0)")
 
     plt.show()
+
 
 
 
@@ -119,10 +120,34 @@ real HCl gas would survive at:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 66-71
+
+Check
+-----
+Theta_vib = hc nu/k_B = 4152 K for HCl; one mode gives Einstein's
+C_V/k_B = x^2 e^x/(e^x - 1)^2 with x = Theta/T, essentially zero at 298 K
+and close to the classical 1 at 6000 K.
+
+.. GENERATED FROM PYTHON SOURCE LINES 71-76
+
+.. code-block:: Python
+
+    theta = hcl_mode.vibrational_temperature
+    np.testing.assert_allclose(theta, sc.h * sc.c * 288600.0 / K_B, rtol=1e-10)
+    x = theta / T
+    np.testing.assert_allclose(hcl_mode.heat_capacity_v(T, N=1.0) / K_B, x**2 * np.exp(x) / np.expm1(x) ** 2, rtol=1e-8)
+    assert Cv_room < 1e-3 and hcl_mode.heat_capacity_v(6000.0, N=1.0) / K_B > 0.95
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.377 seconds)
+   **Total running time of the script:** (0 minutes 0.451 seconds)
 
 
 .. _sphx_glr_download_api_gallery_statmech_partition_functions_plot_01_vibrational_heat_capacity.py:

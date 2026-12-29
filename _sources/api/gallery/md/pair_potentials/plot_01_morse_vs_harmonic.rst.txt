@@ -70,7 +70,7 @@ velocity-Verlet integrator, for either potential.
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x7f2d8e6d8d10>
+    <matplotlib.legend.Legend object at 0x7f3adcb23e30>
 
 
 
@@ -82,7 +82,7 @@ with a fixed period; the (slightly softer, anharmonic) Morse bond
 oscillates at very nearly the same period for this small a displacement,
 since both potentials share the same curvature at re by construction.
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-69
+.. GENERATED FROM PYTHON SOURCE LINES 44-72
 
 .. code-block:: Python
 
@@ -92,12 +92,14 @@ since both potentials share the same curvature at re by construction.
     dt = 0.002
     n_steps = 2000
 
+    trajectories = {}
     for potential, label in [(harmonic, "harmonic"), (morse, "Morse")]:
         oscillator = DiatomicOscillator(potential, m1=m1, m2=m2, r0=r0_displaced)
         lengths = [oscillator.bond_length()]
         for _ in range(n_steps):
             oscillator.step(dt)
             lengths.append(oscillator.bond_length())
+        trajectories[label] = np.array(lengths)
         axes[1].plot(np.arange(n_steps + 1) * dt, lengths, label=label)
 
     period = DiatomicOscillator.harmonic_period(harmonic_k, m1, m2)
@@ -115,6 +117,7 @@ since both potentials share the same curvature at re by construction.
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -124,10 +127,34 @@ since both potentials share the same curvature at re by construction.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 73-77
+
+Check
+-----
+The two potentials share the curvature k = 2 De a^2 at re; the harmonic
+bond returns to its starting stretch after T = 2 pi sqrt(mu/k).
+
+.. GENERATED FROM PYTHON SOURCE LINES 77-83
+
+.. code-block:: Python
+
+    h = 1e-4
+    curvature = (morse.energy(re + h) - 2 * morse.energy(re) + morse.energy(re - h)) / h**2
+    np.testing.assert_allclose(curvature, harmonic_k, rtol=1e-5)
+    np.testing.assert_allclose(period, 2 * np.pi * np.sqrt(0.5 / harmonic_k), rtol=1e-12)
+    np.testing.assert_allclose(trajectories["harmonic"][round(period / dt)], r0_displaced, atol=5e-3)
+    np.testing.assert_allclose(trajectories["harmonic"].min(), 2 * re - r0_displaced, atol=5e-3)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.019 seconds)
+   **Total running time of the script:** (0 minutes 1.033 seconds)
 
 
 .. _sphx_glr_download_api_gallery_md_pair_potentials_plot_01_morse_vs_harmonic.py:

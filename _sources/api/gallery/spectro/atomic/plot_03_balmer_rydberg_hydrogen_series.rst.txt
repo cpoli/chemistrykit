@@ -122,7 +122,7 @@ visible, and infrared.
 Bohr's energy levels explain the series: every line is a jump between
 two levels :math:`E_n=-hcR_H/n^2`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 58-72
+.. GENERATED FROM PYTHON SOURCE LINES 58-73
 
 .. code-block:: Python
 
@@ -143,6 +143,7 @@ two levels :math:`E_n=-hcR_H/n^2`.
 
 
 
+
 .. image-sg:: /api/gallery/spectro/atomic/images/sphx_glr_plot_03_balmer_rydberg_hydrogen_series_002.png
    :alt: Bohr levels and the Balmer transitions
    :srcset: /api/gallery/spectro/atomic/images/sphx_glr_plot_03_balmer_rydberg_hydrogen_series_002.png
@@ -152,10 +153,35 @@ two levels :math:`E_n=-hcR_H/n^2`.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 74-79
+
+Check
+-----
+The Rydberg formula reproduces Balmer's lambda = B n^2/(n^2 - 4), with
+H-alpha at 656.5 nm (vacuum); each series limit is R_H/n1^2 (Lyman at
+91.2 nm).
+
+.. GENERATED FROM PYTHON SOURCE LINES 79-85
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(balmer_nm, B * n_upper**2 / (n_upper**2 - 4), rtol=1e-10)
+    assert abs(balmer_nm[0] - 656.47) < 0.05
+    R_H = sc.Rydberg / 100.0 / (1.0 + sc.m_e / sc.m_p)
+    for n1 in (1, 2, 3):
+        np.testing.assert_allclose(rydberg_wavenumber(n1, 10**9, nuclear_mass=sc.m_p), R_H / n1**2, rtol=1e-9)
+    assert abs(1e7 / R_H - 91.18) < 0.01
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.285 seconds)
+   **Total running time of the script:** (0 minutes 0.567 seconds)
 
 
 .. _sphx_glr_download_api_gallery_spectro_atomic_plot_03_balmer_rydberg_hydrogen_series.py:

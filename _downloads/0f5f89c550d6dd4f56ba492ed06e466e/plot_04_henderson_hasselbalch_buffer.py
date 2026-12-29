@@ -57,3 +57,14 @@ ax2.legend()
 fig2.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# pH = pKa + log([A-]/[HA]); the pH 5.00 buffer needs [A-]/[HA] = 10^0.24,
+# and the base fraction is 1/2 at pH = pKa.
+np.testing.assert_allclose(pH_hh, pKa + np.log10(ratios), rtol=1e-12)
+np.testing.assert_allclose(buf.base_conc / buf.acid_conc, 10 ** (5.0 - pKa), rtol=1e-10)
+np.testing.assert_allclose(buf.acid_conc + buf.base_conc, 0.20, rtol=1e-12)
+np.testing.assert_allclose(buf.pH(), 5.0, atol=1e-10)
+np.testing.assert_allclose(np.interp(pKa, pH_targets, base_fraction), 0.5, atol=1e-3)

@@ -96,7 +96,7 @@ Fit the loading form q = (RT/b_T) ln(A_T P) to noisy middle-coverage data.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-64
+.. GENERATED FROM PYTHON SOURCE LINES 46-65
 
 .. code-block:: Python
 
@@ -121,6 +121,7 @@ Fit the loading form q = (RT/b_T) ln(A_T P) to noisy middle-coverage data.
 
 
 
+
 .. image-sg:: /api/gallery/surface/temkin/images/sphx_glr_plot_01_temkin_isotherm_001.png
    :alt: Temkin: coverage grows as ln P, Straight line in ln P
    :srcset: /api/gallery/surface/temkin/images/sphx_glr_plot_01_temkin_isotherm_001.png
@@ -130,10 +131,32 @@ Fit the loading form q = (RT/b_T) ln(A_T P) to noisy middle-coverage data.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 66-71
+
+Check
+-----
+A uniform spread of adsorption energies gives theta = (1/f) ln(K_max P)
+over mid coverage, unlike a single-energy Langmuir isotherm; the
+loading fit recovers A_T and b_T.
+
+.. GENERATED FROM PYTHON SOURCE LINES 71-74
+
+.. code-block:: Python
+
+    assert np.max(np.abs(theta_temkin - theta_log)[mid]) < 0.01
+    assert np.max(np.abs(theta_temkin - theta_langmuir)[mid]) > 0.1
+    assert abs(fit.b_T - b_T) / b_T < 0.05 and abs(np.log(fit.A_T / A_T)) < 0.2
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.227 seconds)
+   **Total running time of the script:** (0 minutes 0.318 seconds)
 
 
 .. _sphx_glr_download_api_gallery_surface_temkin_plot_01_temkin_isotherm.py:

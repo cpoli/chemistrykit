@@ -67,3 +67,14 @@ ax2.set_title(r"Screened-charge helium-like ions: error vs. nuclear charge")
 fig2.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The screened-charge minimum is zeta = Z - 5/16 with E = -zeta^2 (-2.8477
+# hartree for He); it lies above every exact energy, more so for small Z,
+# and leaves H- above -0.5 hartree (unbound).
+np.testing.assert_allclose(result.effective_charge, 27 / 16, rtol=1e-6)
+np.testing.assert_allclose(result.energy / HARTREE_ENERGY, -((27 / 16) ** 2), rtol=1e-6)
+assert np.all(errors > 0) and np.all(np.diff(errors) < 0)
+assert variational[0] > -0.5

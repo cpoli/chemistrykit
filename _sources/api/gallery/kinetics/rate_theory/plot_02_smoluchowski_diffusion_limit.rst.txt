@@ -38,13 +38,14 @@ and :math:`k_D = 8RT/3\eta`
 the ceiling on any bimolecular rate constant in solution depends only on
 the solvent's viscosity.
 
-.. GENERATED FROM PYTHON SOURCE LINES 24-40
+.. GENERATED FROM PYTHON SOURCE LINES 24-41
 
 .. code-block:: Python
 
     import matplotlib.pyplot as plt
     import numpy as np
 
+    from chemistrykit.constants import NA, R
     from chemistrykit.kinetics.systems.rate_theory import (
         diffusion_limited_rate_constant,
         smoluchowski_rate_constant,
@@ -76,12 +77,12 @@ the solvent's viscosity.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-43
+.. GENERATED FROM PYTHON SOURCE LINES 42-44
 
 The transient: at first the reactants' neighbourhoods have not yet been
 depleted, so encounters are more frequent than at steady state.
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-53
+.. GENERATED FROM PYTHON SOURCE LINES 44-54
 
 .. code-block:: Python
 
@@ -104,16 +105,16 @@ depleted, so encounters are more frequent than at steady state.
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x7ff8533137d0>
+    <matplotlib.legend.Legend object at 0x7fb83ea062a0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-56
+.. GENERATED FROM PYTHON SOURCE LINES 55-57
 
 Viscosity sets the ceiling: 8RT/(3 eta) for several solvents at 298 K
 (approximate literature viscosities).
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-69
+.. GENERATED FROM PYTHON SOURCE LINES 57-71
 
 .. code-block:: Python
 
@@ -134,6 +135,7 @@ Viscosity sets the ceiling: 8RT/(3 eta) for several solvents at 298 K
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -148,10 +150,32 @@ Viscosity sets the ceiling: 8RT/(3 eta) for several solvents at 298 K
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 72-76
+
+Check
+-----
+k_D = 4 pi D R* N_A; the transient is exactly 2 k_D at t = R*^2/(pi D);
+Stokes-Einstein turns k_D into 8RT/(3 eta), ~7e9 L/(mol s) in water.
+
+.. GENERATED FROM PYTHON SOURCE LINES 76-80
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(kD, 4 * np.pi * D * R_contact * NA, rtol=1e-12)
+    np.testing.assert_allclose(smoluchowski_transient_rate_constant(D, R_contact, R_contact**2 / (np.pi * D)), 2 * kD, rtol=1e-12)
+    np.testing.assert_allclose(k_solvent, 8 * R * 298.15 / (3 * np.array(list(solvents.values()))) * 1000, rtol=1e-12)
+    assert 5e9 < k_solvent[names.index("water")] < 1e10
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.348 seconds)
+   **Total running time of the script:** (0 minutes 0.531 seconds)
 
 
 .. _sphx_glr_download_api_gallery_kinetics_rate_theory_plot_02_smoluchowski_diffusion_limit.py:

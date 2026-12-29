@@ -13,6 +13,7 @@ verifies the exact idealized bond angles each shape predicts.
 
 # %%
 import matplotlib.pyplot as plt
+import numpy as np
 
 from chemistrykit.structure.systems.vsepr import VSEPRGeometry, build_vsepr_molecule
 from chemistrykit.structure.visualizers.structure_plots import plot_molecule_3d
@@ -52,3 +53,12 @@ for i, (name, molecule) in enumerate(molecules.items(), start=1):
     ax.set_title(name, fontsize=10)
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The ideal VSEPR angles: 109.47 degrees for the tetrahedral parents (CH4
+# and the lone-pair-free model of H2O), 180 and 90 degrees in square-planar
+# XeF4.
+np.testing.assert_allclose([methane.bond_angle(1, 0, 2), water.bond_angle(1, 0, 2)], np.degrees(np.arccos(-1 / 3)), atol=1e-4)
+np.testing.assert_allclose([xef4.bond_angle(1, 0, 2), xef4.bond_angle(1, 0, 3)], [180.0, 90.0], atol=1e-4)

@@ -86,7 +86,7 @@ VSEPR places water's hydrogens at the ideal 109.47 degrees, which gives
 experimental value. Water's moment as a function of angle, from partial
 charges of -2q on O and +q on each H chosen to give 1.51 D per O-H bond:
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-73
+.. GENERATED FROM PYTHON SOURCE LINES 49-74
 
 .. code-block:: Python
 
@@ -117,6 +117,7 @@ charges of -2q on O and +q on each H chosen to give 1.51 D per O-H bond:
 
 
 
+
 .. image-sg:: /api/gallery/structure/dipole/images/sphx_glr_plot_01_debye_dipole_moments_001.png
    :alt: Bond dipoles cancel in symmetric shapes, Water's dipole depends on its shape
    :srcset: /api/gallery/structure/dipole/images/sphx_glr_plot_01_debye_dipole_moments_001.png
@@ -133,10 +134,31 @@ charges of -2q on O and +q on each H chosen to give 1.51 D per O-H bond:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 75-79
+
+Check
+-----
+Water's bond dipoles add to 1.85 D at 104.5 degrees (1.74 D at the ideal
+tetrahedral angle) and cancel for a linear molecule; NH3 stays polar.
+
+.. GENERATED FROM PYTHON SOURCE LINES 79-82
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(mu_at_1045, 1.85, atol=0.02)
+    np.testing.assert_allclose(moments["H2O (bent)"], 1.74, atol=0.02)
+    assert mu[-1] < 1e-9 and moments["NH3 (pyramidal)"] > 0.5
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.138 seconds)
+   **Total running time of the script:** (0 minutes 0.188 seconds)
 
 
 .. _sphx_glr_download_api_gallery_structure_dipole_plot_01_debye_dipole_moments.py:

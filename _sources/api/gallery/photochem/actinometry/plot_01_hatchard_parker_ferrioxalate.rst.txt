@@ -32,29 +32,7 @@ quantum yield and the irradiation time gives the lamp's photon flux
 synthetic readings from a series of irradiation times are converted back
 into the flux of a lamp of known output.
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-49
-
-
-
-.. image-sg:: /api/gallery/photochem/actinometry/images/sphx_glr_plot_01_hatchard_parker_ferrioxalate_001.png
-   :alt: Ferrioxalate actinometry at 365 nm
-   :srcset: /api/gallery/photochem/actinometry/images/sphx_glr_plot_01_hatchard_parker_ferrioxalate_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Flux from each exposure (einstein/s): [2.804e-09 2.310e-09 2.516e-09 2.486e-09 2.492e-09]
-    Flux from slope: 2.483e-09 einstein/s (true 2.500e-09)
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 18-50
 
 .. code-block:: Python
 
@@ -91,9 +69,48 @@ into the flux of a lamp of known output.
     plt.show()
 
 
+
+
+.. image-sg:: /api/gallery/photochem/actinometry/images/sphx_glr_plot_01_hatchard_parker_ferrioxalate_001.png
+   :alt: Ferrioxalate actinometry at 365 nm
+   :srcset: /api/gallery/photochem/actinometry/images/sphx_glr_plot_01_hatchard_parker_ferrioxalate_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Flux from each exposure (einstein/s): [2.804e-09 2.310e-09 2.516e-09 2.486e-09 2.492e-09]
+    Flux from slope: 2.483e-09 einstein/s (true 2.500e-09)
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 51-55
+
+Check
+-----
+Fe2+ grows linearly with exposure at Phi q_p, so the slope over Phi = 1.21
+returns the photon flux.
+
+.. GENERATED FROM PYTHON SOURCE LINES 55-57
+
+.. code-block:: Python
+
+    assert abs(q_fit - q_true) / q_true < 0.05
+    np.testing.assert_allclose(ferrioxalate_fe2_moles(n_fe2_true * 1.11e4 / V_developed, V_developed), n_fe2_true, rtol=1e-10)
+
+
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.090 seconds)
+   **Total running time of the script:** (0 minutes 0.126 seconds)
 
 
 .. _sphx_glr_download_api_gallery_photochem_actinometry_plot_01_hatchard_parker_ferrioxalate.py:

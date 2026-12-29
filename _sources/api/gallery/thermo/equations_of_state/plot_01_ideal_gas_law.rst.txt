@@ -78,7 +78,7 @@ The same law gives the textbook molar volume at 0 degC and 1 atm, and
 the product :math:`PV_m` along any isotherm is the constant
 :math:`RT`:
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-52
+.. GENERATED FROM PYTHON SOURCE LINES 46-53
 
 .. code-block:: Python
 
@@ -88,6 +88,7 @@ the product :math:`PV_m` along any isotherm is the constant
     print(f"PV_m along the 300 K isotherm: min {PV.min():.3f}, max {PV.max():.3f} J/mol (= RT = {gas.R * 300.0:.3f})")
 
     plt.show()
+
 
 
 
@@ -102,10 +103,32 @@ the product :math:`PV_m` along any isotherm is the constant
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 54-58
+
+Check
+-----
+PV = nRT: Boyle's PV_m = RT on an isotherm, Charles's V_m proportional to
+T, and 22.414 L/mol at 0 degC and 1 atm.
+
+.. GENERATED FROM PYTHON SOURCE LINES 58-62
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(PV, gas.R * 300.0, rtol=1e-12)
+    np.testing.assert_allclose(gas.molar_volume(101325.0, 273.15) * 1000.0, 22.414, rtol=1e-4)
+    T_pos = T[T > 1.0]
+    np.testing.assert_allclose(gas.molar_volume(101325.0, T_pos) / T_pos, gas.R / 101325.0, rtol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.276 seconds)
+   **Total running time of the script:** (0 minutes 0.394 seconds)
 
 
 .. _sphx_glr_download_api_gallery_thermo_equations_of_state_plot_01_ideal_gas_law.py:

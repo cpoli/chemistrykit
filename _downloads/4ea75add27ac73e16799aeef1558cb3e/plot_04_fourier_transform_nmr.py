@@ -75,3 +75,14 @@ for ax in axes[1:]:
     ax.set_xlabel("frequency offset (Hz)")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The Fourier transform puts each line at its offset (to within one 0.24 Hz
+# bin), and co-adding 64 scans raises the SNR by about sqrt(64) = 8.
+bin_hz = 1.0 / (n_points * dwell)
+for offset in offsets:
+    window = np.abs(freqs - offset) < 10.0
+    assert abs(freqs[window][np.argmax(spec_avg[window])] - offset) <= bin_hz
+assert 5.0 < snr(spec_avg) / snr(spec_single) < 12.0

@@ -102,7 +102,7 @@ split, located by equating each component's activity
 A single phase is stable only where :math:`\Delta G_{mix}` is convex;
 NRTL's curvature changes sign, Wilson's never does.
 
-.. GENERATED FROM PYTHON SOURCE LINES 70-75
+.. GENERATED FROM PYTHON SOURCE LINES 70-76
 
 .. code-block:: Python
 
@@ -111,6 +111,7 @@ NRTL's curvature changes sign, Wilson's never does.
     print("Wilson curvature changes sign:", bool((np.diff(g_mix(wilson, x), 2) < 0).any()))
 
     plt.show()
+
 
 
 
@@ -125,10 +126,34 @@ NRTL's curvature changes sign, Wilson's never does.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 77-81
+
+Check
+-----
+The two NRTL phases have equal activities of both components, so they lie
+on a common tangent of Delta G_mix; Wilson's Delta G_mix stays convex.
+
+.. GENERATED FROM PYTHON SOURCE LINES 81-87
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(equal_activities([xa, xb]), 0.0, atol=1e-9)
+    h = 1e-6
+    slope_a = (g_mix(nrtl, xa + h) - g_mix(nrtl, xa - h)) / (2 * h)
+    slope_b = (g_mix(nrtl, xb + h) - g_mix(nrtl, xb - h)) / (2 * h)
+    np.testing.assert_allclose([slope_a, slope_b], (gb - ga) / (xb - xa), atol=1e-4)
+    assert (np.diff(g_mix(nrtl, x), 2) < 0).any() and not (np.diff(g_mix(wilson, x), 2) < 0).any()
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.218 seconds)
+   **Total running time of the script:** (0 minutes 0.362 seconds)
 
 
 .. _sphx_glr_download_api_gallery_thermo_mixtures_plot_06_nrtl_liquid_liquid_split.py:

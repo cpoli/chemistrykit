@@ -100,7 +100,7 @@ The dark lines stand out sharply against the smooth continuum -- the
 pattern of fixed line positions Fraunhofer showed is reproducible, and
 which later became a fingerprint of the Sun's chemical composition.
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-71
+.. GENERATED FROM PYTHON SOURCE LINES 57-72
 
 .. code-block:: Python
 
@@ -121,6 +121,7 @@ which later became a fingerprint of the Sun's chemical composition.
 
 
 
+
 .. image-sg:: /api/gallery/spectro/atomic/images/sphx_glr_plot_01_fraunhofer_dark_lines_001.png
    :alt: Fraunhofer's dark lines in a sun-like spectrum
    :srcset: /api/gallery/spectro/atomic/images/sphx_glr_plot_01_fraunhofer_dark_lines_001.png
@@ -130,10 +131,35 @@ which later became a fingerprint of the Sun's chemical composition.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 73-78
+
+Check
+-----
+A 5800 K continuum peaks at Wien's b/T = 500 nm, and every lettered line
+removes light at its own wavelength while the continuum between lines is
+left intact.
+
+.. GENERATED FROM PYTHON SOURCE LINES 78-84
+
+.. code-block:: Python
+
+    assert abs(wavelength_nm[np.argmax(planck)] - sc.physical_constants["Wien wavelength displacement law constant"][0] / temperature * 1e9) < 0.1
+    for position in lines.positions:
+        i = np.argmin(np.abs(wavelength_nm - position))
+        assert observed[i] / continuum[i] < 0.85
+    i = np.argmin(np.abs(wavelength_nm - 620.0))
+    assert observed[i] / continuum[i] > 0.98
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.182 seconds)
+   **Total running time of the script:** (0 minutes 0.254 seconds)
 
 
 .. _sphx_glr_download_api_gallery_spectro_atomic_plot_01_fraunhofer_dark_lines.py:

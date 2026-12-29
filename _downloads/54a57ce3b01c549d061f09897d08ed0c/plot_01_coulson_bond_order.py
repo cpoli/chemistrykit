@@ -64,3 +64,13 @@ axes[0].set_ylabel(r"Coulson $\pi$ bond order $p_{ij}$")
 fig.suptitle("Coulson bond orders from Huckel orbitals (dashed: a full double bond)")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Ethene's pi bond order is 1, polyene bonds alternate long-short, and every
+# benzene bond has the same total order 1 + 2/3.
+np.testing.assert_allclose(orders["ethene"], [1.0], atol=1e-12)
+p = orders["hexatriene"]
+assert p[0] > p[1] < p[2] > p[3] < p[4]
+np.testing.assert_allclose(1 + np.array(orders["benzene"]), 5 / 3, atol=1e-12)

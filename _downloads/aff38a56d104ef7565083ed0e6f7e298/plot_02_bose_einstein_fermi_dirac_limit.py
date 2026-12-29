@@ -71,3 +71,14 @@ for x_check in (1.0, 3.0, 6.0):
     print(f"(eps-mu)/kT = {x_check}: BE differs from MB by {rel_be:+.2%}, FD by {rel_fd:+.2%}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# BE > MB > FD everywhere, merging (to 0.3%) once occupancy is small; helium
+# at 1 bar is classical at room temperature (n Lambda^3 ~ 1e-6) and becomes
+# degenerate near 1 K.
+assert np.all(n_be > np.exp(-x_be)) and np.all(n_fd < n_mb)
+assert abs(1.0 / np.expm1(6.0) - np.exp(-6.0)) / np.exp(-6.0) < 3e-3
+degeneracy_he = n * thermal_de_broglie_wavelength(4.0026 * sc.atomic_mass, T) ** 3
+assert degeneracy_he[np.argmin(np.abs(T - 300.0))] < 1e-5 and degeneracy_he[0] > 1.0

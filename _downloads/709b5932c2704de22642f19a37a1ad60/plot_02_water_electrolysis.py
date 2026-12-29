@@ -74,3 +74,13 @@ ax.set_title("Faraday's law: gas evolution during water electrolysis")
 ax.legend()
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Water splitting has E = -1.23 V: it is not spontaneous, needs at least
+# 1.23 V, and the same charge gives two moles of H2 for each mole of O2.
+np.testing.assert_allclose(E_water, -1.23, atol=0.005)
+assert not is_spontaneous(E_water)
+np.testing.assert_allclose(V_min, 1.23, atol=0.005)
+np.testing.assert_allclose(moles_H2 / moles_O2, 2.0, rtol=1e-12)

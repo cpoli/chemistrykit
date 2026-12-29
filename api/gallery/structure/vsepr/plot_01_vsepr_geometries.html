@@ -629,6 +629,7 @@ an octahedral parent) – via
 <code class="xref py py-func docutils literal notranslate"><span class="pre">build_vsepr_molecule()</span></code>, and
 verifies the exact idealized bond angles each shape predicts.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
 </span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">chemistrykit</span><span class="nn">.</span><span class="nn">structure</span><span class="nn">.</span><span class="nn">systems</span><span class="nn">.</span><span class="nn">vsepr</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-chemistrykit-structure sphx-glr-backref-type-py-class reference internal" href="../../../structure.html#chemistrykit.structure.VSEPRGeometry" title="chemistrykit.structure.VSEPRGeometry"><span class="n">VSEPRGeometry</span></a><span class="p">,</span> <span class="n">build_vsepr_molecule</span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">chemistrykit</span><span class="nn">.</span><span class="nn">structure</span><span class="nn">.</span><span class="nn">visualizers</span><span class="nn">.</span><span class="nn">structure_plots</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_molecule_3d</span><span class="w">
@@ -677,7 +678,15 @@ XeF4 F-Xe-F (cis) angle: 90.0000 degrees
 </span><span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../../../_images/sphx_glr_plot_01_vsepr_geometries_001.png" srcset="../../../../_images/sphx_glr_plot_01_vsepr_geometries_001.png" alt="methane (AX4E0), water (AX2E2), sulfur tetrafluoride (AX4E1), xenon tetrafluoride (AX4E2)" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.477 seconds)</p>
+<img src="../../../../_images/sphx_glr_plot_01_vsepr_geometries_001.png" srcset="../../../../_images/sphx_glr_plot_01_vsepr_geometries_001.png" alt="methane (AX4E0), water (AX2E2), sulfur tetrafluoride (AX4E1), xenon tetrafluoride (AX4E2)" class = "sphx-glr-single-img"/><section id="check">
+<h2>Check<a class="headerlink" href="#check" title="Link to this heading">#</a></h2>
+<p>The ideal VSEPR angles: 109.47 degrees for the tetrahedral parents (CH4
+and the lone-pair-free model of H2O), 180 and 90 degrees in square-planar
+XeF4.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-numpy-testing sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_allclose.html#numpy.testing.assert_allclose" title="numpy.testing.assert_allclose"><span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span></a><span class="p">(</span><span class="p">[</span><a class="sphx-glr-backref-module-chemistrykit-structure sphx-glr-backref-type-py-method reference internal" href="../../../structure.html#chemistrykit.structure.Molecule.bond_angle" title="chemistrykit.structure.Molecule.bond_angle"><span class="n">methane</span><span class="o">.</span><span class="n">bond_angle</span></a><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="p">,</span> <a class="sphx-glr-backref-module-chemistrykit-structure sphx-glr-backref-type-py-method reference internal" href="../../../structure.html#chemistrykit.structure.Molecule.bond_angle" title="chemistrykit.structure.Molecule.bond_angle"><span class="n">water</span><span class="o">.</span><span class="n">bond_angle</span></a><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="p">]</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">np</span><span class="o">.</span><span class="n">degrees</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">np</span><span class="o">.</span><span class="n">arccos</span></a><span class="p">(</span><span class="o">-</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy-testing sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_allclose.html#numpy.testing.assert_allclose" title="numpy.testing.assert_allclose"><span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span></a><span class="p">(</span><span class="p">[</span><a class="sphx-glr-backref-module-chemistrykit-structure sphx-glr-backref-type-py-method reference internal" href="../../../structure.html#chemistrykit.structure.Molecule.bond_angle" title="chemistrykit.structure.Molecule.bond_angle"><span class="n">xef4</span><span class="o">.</span><span class="n">bond_angle</span></a><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="p">,</span> <a class="sphx-glr-backref-module-chemistrykit-structure sphx-glr-backref-type-py-method reference internal" href="../../../structure.html#chemistrykit.structure.Molecule.bond_angle" title="chemistrykit.structure.Molecule.bond_angle"><span class="n">xef4</span><span class="o">.</span><span class="n">bond_angle</span></a><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mf">180.0</span><span class="p">,</span> <span class="mf">90.0</span><span class="p">]</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.560 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-api-gallery-structure-vsepr-plot-01-vsepr-geometries-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../../../_downloads/5127c11132d0089a26c0e134f6abbb07/plot_01_vsepr_geometries.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_01_vsepr_geometries.ipynb</span></code></a></p>
@@ -690,6 +699,7 @@ XeF4 F-Xe-F (cis) angle: 90.0000 degrees
 </div>
 </div>
 <p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
 </section>
 
 
@@ -730,6 +740,18 @@ XeF4 F-Xe-F (cis) angle: 90.0000 degrees
                 <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check">Check</a></li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
 

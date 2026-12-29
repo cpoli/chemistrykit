@@ -92,7 +92,7 @@ and shows the linear calibration of diffusion current against concentration.
 
 Calibration: the Ilkovič diffusion current is proportional to concentration.
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-50
+.. GENERATED FROM PYTHON SOURCE LINES 42-51
 
 .. code-block:: Python
 
@@ -112,9 +112,33 @@ Calibration: the Ilkovič diffusion current is proportional to concentration.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 52-56
+
+Check
+-----
+Each wave is half-height at its E1/2 and rises to its Ilkovic plateau;
+i_d is proportional to concentration.
+
+.. GENERATED FROM PYTHON SOURCE LINES 56-61
+
+.. code-block:: Python
+
+    i_cd = ilkovic_diffusion_current(2, species["Cd2+"][0], m, t_drop, species["Cd2+"][2], average=True)
+    i_zn = ilkovic_diffusion_current(2, species["Zn2+"][0], m, t_drop, species["Zn2+"][2], average=True)
+    np.testing.assert_allclose(polarographic_wave_current(-0.60, -0.60, i_cd, n=2), i_cd / 2, rtol=1e-12)
+    np.testing.assert_allclose(total[-1], i_cd + i_zn, rtol=1e-3)
+    np.testing.assert_allclose(np.array(i_cal) / C_cal, i_cal[0] / C_cal[0], rtol=1e-12)
+
+
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.180 seconds)
+   **Total running time of the script:** (0 minutes 0.189 seconds)
 
 
 .. _sphx_glr_download_api_gallery_electrochem_voltammetry_plot_02_heyrovsky_polarography.py:

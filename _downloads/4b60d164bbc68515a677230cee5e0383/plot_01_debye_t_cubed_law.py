@@ -64,3 +64,13 @@ for t in (2.0, 5.0, 20.0, 100.0):
     print(f"T = {t:5.1f} K: Cv = {copper.heat_capacity_v(t):.4e} J/(mol K), Cv / T^3-law = {ratio:.4f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# At low T the Debye C_V approaches (12 pi^4/5) R (T/Theta_D)^3; at high T
+# it approaches Dulong-Petit 3R, as does the matched Einstein solid.
+np.testing.assert_allclose(copper.low_temperature_heat_capacity(T_low), 12 * np.pi**4 / 5 * R * (T_low / theta_D) ** 3, rtol=1e-10)
+np.testing.assert_allclose(copper.heat_capacity_v(2.0), copper.low_temperature_heat_capacity(2.0), rtol=1e-3)
+assert Cv_debye[-1] / (3 * R) > 0.97 and abs(Cv_einstein[-1] - Cv_debye[-1]) / Cv_debye[-1] < 0.01
+assert copper.heat_capacity_v(5.0) > 3.0 * einstein_mode.heat_capacity_v(5.0)  # the T^3 tail beats Einstein's exponential

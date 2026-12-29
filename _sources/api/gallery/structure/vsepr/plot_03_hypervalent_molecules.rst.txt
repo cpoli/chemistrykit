@@ -37,11 +37,12 @@ counts the electrons around each central atom, and confirms each shape's
 symmetry with
 :func:`~chemistrykit.structure.systems.point_group.determine_point_group`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 23-51
+.. GENERATED FROM PYTHON SOURCE LINES 23-52
 
 .. code-block:: Python
 
     import matplotlib.pyplot as plt
+    import numpy as np
 
     from chemistrykit.structure.systems.point_group import determine_point_group
     from chemistrykit.structure.systems.vsepr import VSEPRGeometry, build_vsepr_molecule
@@ -87,11 +88,11 @@ symmetry with
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-53
+.. GENERATED FROM PYTHON SOURCE LINES 53-54
 
 The six shapes, all derived from the five- and six-domain polyhedra:
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-62
+.. GENERATED FROM PYTHON SOURCE LINES 54-64
 
 .. code-block:: Python
 
@@ -107,6 +108,7 @@ The six shapes, all derived from the five- and six-domain polyhedra:
 
 
 
+
 .. image-sg:: /api/gallery/structure/vsepr/images/sphx_glr_plot_03_hypervalent_molecules_001.png
    :alt: Hypervalent molecules: more than an octet, shapes still from VSEPR, PCl5 (10 e around P), SF4 (10 e around S), ClF3 (10 e around Cl), XeF2 (10 e around Xe), SF6 (12 e around S), XeF4 (12 e around Xe)
    :srcset: /api/gallery/structure/vsepr/images/sphx_glr_plot_03_hypervalent_molecules_001.png
@@ -116,10 +118,32 @@ The six shapes, all derived from the five- and six-domain polyhedra:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 65-69
+
+Check
+-----
+Ten electrons around P, S, Cl and Xe in the five-domain molecules, twelve
+in SF6 and XeF4; SF6's F-S-F angles are all 90 or 180 degrees.
+
+.. GENERATED FROM PYTHON SOURCE LINES 69-73
+
+.. code-block:: Python
+
+    assert [2 * hypervalent[m][0] for m in hypervalent] == [10, 10, 10, 10, 12, 12]
+    sf6 = molecules["SF6"]
+    angles = [sf6.bond_angle(i, 0, j) for i in range(1, 7) for j in range(i + 1, 7)]
+    assert np.all(np.isclose(angles, 90.0, atol=1e-6) | np.isclose(angles, 180.0, atol=1e-6))
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.612 seconds)
+   **Total running time of the script:** (0 minutes 0.980 seconds)
 
 
 .. _sphx_glr_download_api_gallery_structure_vsepr_plot_03_hypervalent_molecules.py:

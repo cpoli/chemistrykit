@@ -95,7 +95,7 @@ the least-squares slope -- Legendre's criterion made visible:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-66
+.. GENERATED FROM PYTHON SOURCE LINES 42-67
 
 .. code-block:: Python
 
@@ -126,6 +126,7 @@ the least-squares slope -- Legendre's criterion made visible:
 
 
 
+
 .. image-sg:: /api/gallery/analytical/calibration/images/sphx_glr_plot_01_least_squares_calibration_001.png
    :alt: Calibration standards and fit, Sum of squared residuals, Residuals about the line
    :srcset: /api/gallery/analytical/calibration/images/sphx_glr_plot_01_least_squares_calibration_001.png
@@ -135,10 +136,33 @@ the least-squares slope -- Legendre's criterion made visible:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 68-73
+
+Check
+-----
+Legendre's least squares: S(m) is smallest at the fitted slope, the
+residuals of a line with intercept sum to zero, and the fit lands close
+to the true slope.
+
+.. GENERATED FROM PYTHON SOURCE LINES 73-77
+
+.. code-block:: Python
+
+    np.testing.assert_allclose([cal.slope, cal.intercept], np.polyfit(concentration, signal, 1), rtol=1e-10)
+    assert abs(trial_slopes[np.argmin(S)] - cal.slope) <= trial_slopes[1] - trial_slopes[0]
+    assert abs(residuals.sum()) < 1e-10
+    assert abs(cal.slope - true_slope) / true_slope < 0.05
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.285 seconds)
+   **Total running time of the script:** (0 minutes 0.412 seconds)
 
 
 .. _sphx_glr_download_api_gallery_analytical_calibration_plot_01_least_squares_calibration.py:

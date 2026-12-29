@@ -78,7 +78,7 @@ point, :math:`\log_{10}(P_{sat}/P_c) = -1 - \omega` at
 
 The acentric factor implied by each equation at :math:`T/T_c = 0.7`:
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-53
+.. GENERATED FROM PYTHON SOURCE LINES 46-54
 
 .. code-block:: Python
 
@@ -89,6 +89,7 @@ The acentric factor implied by each equation at :math:`T/T_c = 0.7`:
     print(f"Peng-Robinson Zc = 0.3074 (critical isotherm check: P(Vc)/Pc = {models['Peng-Robinson'].pressure(0.30740 * 8.314462618 * Tc / Pc, Tc) / Pc:.4f})")
 
     plt.show()
+
 
 
 
@@ -105,10 +106,32 @@ The acentric factor implied by each equation at :math:`T/T_c = 0.7`:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 55-59
+
+Check
+-----
+Peng-Robinson is fitted to the acentric factor, so it reproduces
+omega = 0.224 at T/T_c = 0.7; van der Waals is far off. Its Z_c is 0.3074.
+
+.. GENERATED FROM PYTHON SOURCE LINES 59-63
+
+.. code-block:: Python
+
+    implied = {name: -1.0 - np.log10(saturation_pressure(eos, 0.7 * Tc) / Pc) for name, eos in models.items()}
+    assert abs(implied["Peng-Robinson"] - omega) < 0.02
+    assert abs(implied["van der Waals"] - omega) > 0.1
+    np.testing.assert_allclose(models["Peng-Robinson"].pressure(0.30740 * 8.314462618 * Tc / Pc, Tc), Pc, rtol=1e-3)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.281 seconds)
+   **Total running time of the script:** (0 minutes 0.486 seconds)
 
 
 .. _sphx_glr_download_api_gallery_thermo_equations_of_state_plot_04_peng_robinson.py:

@@ -129,7 +129,7 @@ to the ideal chain of the same length.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 55-59
+.. GENERATED FROM PYTHON SOURCE LINES 55-60
 
 .. code-block:: Python
 
@@ -137,6 +137,7 @@ to the ideal chain of the same length.
     ax = plot_chain_scaling(models, n_values, b)
     plt.tight_layout()
     plt.show()
+
 
 
 
@@ -149,10 +150,35 @@ to the ideal chain of the same length.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 61-65
+
+Check
+-----
+R ~ n^nu with nu = 1/2 (ideal, theta), 3/5 (good solvent) and 1/3 (poor);
+so the good solvent swells and the poor one collapses the chain.
+
+.. GENERATED FROM PYTHON SOURCE LINES 65-72
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(ratio, 4.0, rtol=1e-12)
+    assert match
+    np.testing.assert_allclose([flory_exponent("theta"), flory_exponent("good"), flory_exponent("poor")], [0.5, 0.6, 1 / 3], rtol=1e-12)
+    R = {name: m.end_to_end_distance(n_test, b) for name, m in (("ideal", ideal), ("good", good), ("poor", poor))}
+    assert R["poor"] < R["ideal"] < R["good"]
+    slope = np.polyfit(np.log(n_values), np.log(good.end_to_end_distance(n_values, b)), 1)[0]
+    np.testing.assert_allclose(slope, 0.6, rtol=1e-8)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.321 seconds)
+   **Total running time of the script:** (0 minutes 0.501 seconds)
 
 
 .. _sphx_glr_download_api_gallery_polymer_chain_statistics_plot_01_chain_scaling.py:

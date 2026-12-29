@@ -67,3 +67,10 @@ for density, height in peak_heights.items():
     print(f"density = {density}: g(r) first-peak height = {height:.2f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The purely repulsive particles have a weak first peak when dilute and a
+# much taller one when densely packed: order from packing alone.
+assert peak_heights[1.05] > 1.5 * peak_heights[0.30]

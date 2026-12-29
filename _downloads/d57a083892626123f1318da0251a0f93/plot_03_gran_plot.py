@@ -52,3 +52,11 @@ axes[1].set_title("Gran plot")
 axes[1].legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# For a weak acid V_b 10^-pH = Ka(V_e - V_b): the x-intercept is V_e and
+# the slope is -Ka.
+np.testing.assert_allclose(result.equivalence_volume, V_eq_true, rtol=0.01)
+np.testing.assert_allclose(result.Ka, 1.8e-5, rtol=0.05)

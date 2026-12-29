@@ -63,3 +63,12 @@ print(f"first peak at r = {r_A[i_peak]:.2f} angstrom, first minimum at {r_A[i_mi
 print(f"coordination number (first shell): {coordination:.1f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Rahman's argon: the first g(r) peak near 3.7 angstrom, a first shell of
+# about 12-14 neighbours, and g(r) -> 1 at long range.
+assert 3.5 < r_A[i_peak] < 3.9
+assert 11.5 < coordination < 14.5
+assert abs(g[(r_A > 9.0) & (r_A < r_A.max())].mean() - 1.0) < 0.05

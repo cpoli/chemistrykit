@@ -72,7 +72,7 @@ prediction at the same (measured) temperature to within a few percent
 -- the residual gap is ordinary finite-N sampling noise, not a
 systematic discrepancy:
 
-.. GENERATED FROM PYTHON SOURCE LINES 40-47
+.. GENERATED FROM PYTHON SOURCE LINES 40-48
 
 .. code-block:: Python
 
@@ -83,6 +83,7 @@ systematic discrepancy:
     print(f"relative difference:   {abs(speeds.mean() - distribution.mean_speed()) / distribution.mean_speed():.2%}")
 
     plt.show()
+
 
 
 
@@ -98,10 +99,29 @@ systematic discrepancy:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 49-53
+
+Check
+-----
+The MD speeds follow Maxwell-Boltzmann: the mean speed matches
+sqrt(8 k_B T/(pi m)) to within sampling noise for 343 atoms.
+
+.. GENERATED FROM PYTHON SOURCE LINES 53-54
+
+.. code-block:: Python
+
+    assert abs(speeds.mean() - distribution.mean_speed()) / distribution.mean_speed() < 0.05
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.745 seconds)
+   **Total running time of the script:** (0 minutes 2.622 seconds)
 
 
 .. _sphx_glr_download_api_gallery_md_lj_fluid_plot_02_maxwell_boltzmann_check.py:

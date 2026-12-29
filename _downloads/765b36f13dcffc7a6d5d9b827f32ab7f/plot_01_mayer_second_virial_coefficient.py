@@ -69,3 +69,13 @@ for t in (150.0, 300.0, 600.0):
     print(f"T = {t:.0f} K: B_2 = {B2 * 1e6:7.2f} cm^3/mol, Z(1 bar) = {1 + B2 * 1.0e5 / (8.314462618 * t):.5f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The Lennard-Jones Boyle temperature is 3.42 epsilon/k_B; B2 is negative
+# below it and positive above, staying under the hard-sphere value
+# 2 pi N_A sigma^3/3.
+np.testing.assert_allclose(T_boyle / (epsilon / K_B), 3.418, rtol=2e-3)
+assert np.all(B_lj[T < T_boyle] < 0) and np.all(B_lj[T > T_boyle] > 0)
+assert B_lj.max() < B_hs

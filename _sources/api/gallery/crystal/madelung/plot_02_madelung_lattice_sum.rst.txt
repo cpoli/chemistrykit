@@ -122,7 +122,7 @@ crystal:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 58-69
+.. GENERATED FROM PYTHON SOURCE LINES 58-70
 
 .. code-block:: Python
 
@@ -140,6 +140,7 @@ crystal:
 
 
 
+
 .. image-sg:: /api/gallery/crystal/madelung/images/sphx_glr_plot_02_madelung_lattice_sum_001.png
    :alt: Madelung's lattice sum for NaCl, shell by shell (blue: opposite charge)
    :srcset: /api/gallery/crystal/madelung/images/sphx_glr_plot_02_madelung_lattice_sum_001.png
@@ -149,10 +150,32 @@ crystal:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 71-76
+
+Check
+-----
+The first shells are 6 opposite ions at r0, 12 like ions at sqrt 2 r0 and
+8 opposite ions at sqrt 3 r0; the full sum gives -861 kJ/mol, 1.75 times
+an isolated ion pair.
+
+.. GENERATED FROM PYTHON SOURCE LINES 76-79
+
+.. code-block:: Python
+
+    assert shells[1] == [6, 1] and shells[2] == [12, -1] and shells[3] == [8, 1]
+    np.testing.assert_allclose(U_pair * NA / 1000.0, -861.0, rtol=2e-3)
+    np.testing.assert_allclose(U_pair / (-(ELEMENTARY_CHARGE**2) / (4.0 * np.pi * VACUUM_PERMITTIVITY * r0)), M, rtol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.089 seconds)
+   **Total running time of the script:** (0 minutes 0.136 seconds)
 
 
 .. _sphx_glr_download_api_gallery_crystal_madelung_plot_02_madelung_lattice_sum.py:

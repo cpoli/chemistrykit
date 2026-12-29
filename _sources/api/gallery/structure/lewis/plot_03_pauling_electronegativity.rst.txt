@@ -91,7 +91,7 @@ difference of large numbers. Pauling later refined the scale with more
 data (and the geometric mean), but its ordering already appears here:
 F > Cl > Br > I.
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-79
+.. GENERATED FROM PYTHON SOURCE LINES 53-80
 
 .. code-block:: Python
 
@@ -124,6 +124,7 @@ F > Cl > Br > I.
 
 
 
+
 .. image-sg:: /api/gallery/structure/lewis/images/sphx_glr_plot_03_pauling_electronegativity_001.png
    :alt: Electronegativity difference from extra ionic energy, The Pauling scale rises across each period
    :srcset: /api/gallery/structure/lewis/images/sphx_glr_plot_03_pauling_electronegativity_001.png
@@ -140,10 +141,34 @@ F > Cl > Br > I.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 81-86
+
+Check
+-----
+The extra ionic bond energy reproduces Pauling's ``|dchi|`` for the strongly
+polar H-F and H-Cl bonds, and the scale orders F > Cl > Br > I with
+fluorine at the top (3.98).
+
+.. GENERATED FROM PYTHON SOURCE LINES 86-91
+
+.. code-block:: Python
+
+    for label, from_energy, tabulated in rows:
+        if label in ("H-F", "H-Cl"):
+            assert abs(from_energy - tabulated) < 0.15
+    chi = [electronegativity(s) for s in ("F", "Cl", "Br", "I")]
+    assert chi == sorted(chi, reverse=True) and electronegativity("F") == 3.98
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.251 seconds)
+   **Total running time of the script:** (0 minutes 0.433 seconds)
 
 
 .. _sphx_glr_download_api_gallery_structure_lewis_plot_03_pauling_electronegativity.py:

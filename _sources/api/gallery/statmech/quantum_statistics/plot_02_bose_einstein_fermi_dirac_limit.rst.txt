@@ -83,7 +83,7 @@ classical limit throughout.)
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x7ff8533519d0>
+    <matplotlib.legend.Legend object at 0x7f3adc4be750>
 
 
 
@@ -93,7 +93,7 @@ Degeneracy parameter n Lambda^3 for real gases at 1 bar: whenever it is
 tiny, every state has occupancy ~ n Lambda^3 << 1 and the classical limit
 (right half of the left panel) applies.
 
-.. GENERATED FROM PYTHON SOURCE LINES 55-74
+.. GENERATED FROM PYTHON SOURCE LINES 55-75
 
 .. code-block:: Python
 
@@ -120,6 +120,7 @@ tiny, every state has occupancy ~ n Lambda^3 << 1 and the classical limit
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -131,10 +132,33 @@ tiny, every state has occupancy ~ n Lambda^3 << 1 and the classical limit
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 76-81
+
+Check
+-----
+BE > MB > FD everywhere, merging (to 0.3%) once occupancy is small; helium
+at 1 bar is classical at room temperature (n Lambda^3 ~ 1e-6) and becomes
+degenerate near 1 K.
+
+.. GENERATED FROM PYTHON SOURCE LINES 81-85
+
+.. code-block:: Python
+
+    assert np.all(n_be > np.exp(-x_be)) and np.all(n_fd < n_mb)
+    assert abs(1.0 / np.expm1(6.0) - np.exp(-6.0)) / np.exp(-6.0) < 3e-3
+    degeneracy_he = n * thermal_de_broglie_wavelength(4.0026 * sc.atomic_mass, T) ** 3
+    assert degeneracy_he[np.argmin(np.abs(T - 300.0))] < 1e-5 and degeneracy_he[0] > 1.0
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.275 seconds)
+   **Total running time of the script:** (0 minutes 0.374 seconds)
 
 
 .. _sphx_glr_download_api_gallery_statmech_quantum_statistics_plot_02_bose_einstein_fermi_dirac_limit.py:

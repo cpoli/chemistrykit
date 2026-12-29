@@ -103,7 +103,7 @@ Band positions after various elution times:
 
 The detector trace at the column outlet:
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-66
+.. GENERATED FROM PYTHON SOURCE LINES 52-67
 
 .. code-block:: Python
 
@@ -121,6 +121,7 @@ The detector trace at the column outlet:
     axes[-1].set_title("Outlet chromatogram")
     plt.tight_layout()
     plt.show()
+
 
 
 
@@ -142,10 +143,32 @@ The detector trace at the column outlet:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 68-72
+
+Check
+-----
+Each band moves at u/(1 + k), so it leaves at t_R = t0(1 + k) and the
+retention factor read back from the chromatogram is the band's own k.
+
+.. GENERATED FROM PYTHON SOURCE LINES 72-76
+
+.. code-block:: Python
+
+    for (k, _), tr in zip(pigments.values(), tR, strict=True):
+        np.testing.assert_allclose(retention_factor(tr, t0), k, rtol=1e-12)
+    peaks = [t[np.argmax(np.where(np.abs(t - tr) < 1.0, trace, 0.0))] for tr in tR]
+    np.testing.assert_allclose(peaks, tR, atol=2 * (t[1] - t[0]))
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.152 seconds)
+   **Total running time of the script:** (0 minutes 0.207 seconds)
 
 
 .. _sphx_glr_download_api_gallery_analytical_chromatography_plot_01_tsvet_column_chromatography.py:

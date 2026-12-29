@@ -105,7 +105,7 @@ and collapsing at each alkali metal.
 With the full table, molar masses of heavy-element compounds come
 straight from their formulas:
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-62
+.. GENERATED FROM PYTHON SOURCE LINES 57-63
 
 .. code-block:: Python
 
@@ -114,6 +114,7 @@ straight from their formulas:
         print(f"{f:10s} {molar_mass(f):8.2f} g/mol")
 
     plt.show()
+
 
 
 
@@ -131,10 +132,31 @@ straight from their formulas:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 64-68
+
+Check
+-----
+Ordering by atomic number, not weight, puts Ar before K, Co before Ni and
+Te before I -- Mendeleev's famous inversions; UF6 weighs 352.02 g/mol.
+
+.. GENERATED FROM PYTHON SOURCE LINES 68-71
+
+.. code-block:: Python
+
+    pairs = {(PERIODIC_TABLE_BY_NUMBER[z].symbol, PERIODIC_TABLE_BY_NUMBER[z + 1].symbol) for z in inversions}
+    assert {("Ar", "K"), ("Co", "Ni"), ("Te", "I")} <= pairs
+    np.testing.assert_allclose(molar_mass("UF6"), 352.02, atol=0.01)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.150 seconds)
+   **Total running time of the script:** (0 minutes 0.215 seconds)
 
 
 .. _sphx_glr_download_api_gallery_structure_periodic_table_plot_01_mendeleev_periodic_table.py:

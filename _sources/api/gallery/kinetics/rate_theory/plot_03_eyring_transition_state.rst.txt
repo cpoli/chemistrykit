@@ -88,7 +88,7 @@ comparison, :func:`~chemistrykit.kinetics.systems.arrhenius.fit_arrhenius`.
     Arrhenius Ea = 87.7 kJ/mol  vs  dH + R*T = 87.7 kJ/mol
     Arrhenius A  = 8.96e+11 /s vs e*kB*T/h*exp(dS/R) = 8.96e+11 /s
 
-    <matplotlib.legend.Legend object at 0x7f2d8e921fd0>
+    <matplotlib.legend.Legend object at 0x7f3adc830bc0>
 
 
 
@@ -97,7 +97,7 @@ comparison, :func:`~chemistrykit.kinetics.systems.arrhenius.fit_arrhenius`.
 The universal frequency k_B T/h (~6e12 /s) is the rate a reaction with
 no free-energy barrier would have; the barrier Delta G divides it down.
 
-.. GENERATED FROM PYTHON SOURCE LINES 55-66
+.. GENERATED FROM PYTHON SOURCE LINES 55-67
 
 .. code-block:: Python
 
@@ -120,9 +120,31 @@ no free-energy barrier would have; the barrier Delta G divides it down.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 68-72
+
+Check
+-----
+The Eyring plot returns the true activation enthalpy and entropy, and the
+Arrhenius parameters are Ea = dH + RT and A = e kB T/h exp(dS/R).
+
+.. GENERATED FROM PYTHON SOURCE LINES 72-75
+
+.. code-block:: Python
+
+    assert abs(eyring.dH - dH_true) / dH_true < 0.05 and abs(eyring.dS - dS_true) < 10.0
+    np.testing.assert_allclose(arrhenius.Ea, eyring.dH + R * T_mid, rtol=2e-3)
+    np.testing.assert_allclose(arrhenius.A, np.e * K_B * T_mid / H * np.exp(eyring.dS / R), rtol=0.05)
+
+
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.273 seconds)
+   **Total running time of the script:** (0 minutes 0.413 seconds)
 
 
 .. _sphx_glr_download_api_gallery_kinetics_rate_theory_plot_03_eyring_transition_state.py:

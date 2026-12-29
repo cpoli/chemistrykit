@@ -62,3 +62,14 @@ axes[1].set_title("Bernoullian triad statistics")
 axes[1].legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Bernoullian triads: [mm] = Pm^2, [mr] = 2Pm(1 - Pm), [rr] = (1 - Pm)^2,
+# matching the sampled chains; isotactic runs average 1/(1 - Pm) dyads.
+np.testing.assert_allclose([mm, mr, rr], [Pm_grid**2, 2 * Pm_grid * (1 - Pm_grid), (1 - Pm_grid) ** 2], atol=1e-12)
+for Pm in catalysts.values():
+    s = sample_dyad_sequence(100000, Pm, rng=1)
+    assert abs(np.mean(s[:-1] & s[1:]) - Pm**2) < 0.01
+    np.testing.assert_allclose(mean_isotactic_run_length(Pm), 1 / (1 - Pm), rtol=1e-12)

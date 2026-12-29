@@ -80,7 +80,7 @@ exact degree of dissociation stays equal to :math:`K_a` across four
 decades of dilution -- the experimental test Ostwald made with
 conductivity data for dozens of weak acids:
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-53
+.. GENERATED FROM PYTHON SOURCE LINES 48-54
 
 .. code-block:: Python
 
@@ -89,6 +89,7 @@ conductivity data for dozens of weak acids:
         print(f"Ca = {Ca:.1e} M: alpha = {alpha:.4f}, alpha^2 Ca/(1-alpha) = {alpha**2 * Ca / (1 - alpha):.3e}")
 
     plt.show()
+
 
 
 
@@ -105,10 +106,32 @@ conductivity data for dozens of weak acids:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 55-59
+
+Check
+-----
+Down to 1e-4 M the exact degree of dissociation keeps Ostwald's
+alpha^2 Ca/(1 - alpha) equal to Ka; on dilution alpha tends to 1.
+
+.. GENERATED FROM PYTHON SOURCE LINES 59-63
+
+.. code-block:: Python
+
+    dilute_enough = Ca_values >= 1e-4
+    np.testing.assert_allclose((alpha_exact**2 * Ca_values / (1 - alpha_exact))[dilute_enough], Ka, rtol=0.01)
+    np.testing.assert_allclose(alpha_exact[dilute_enough], alpha_ostwald[dilute_enough], rtol=0.01)
+    assert np.all(np.diff(alpha_exact) < 0) and alpha_exact[0] > 0.9
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.321 seconds)
+   **Total running time of the script:** (0 minutes 0.475 seconds)
 
 
 .. _sphx_glr_download_api_gallery_solutions_acid_base_plot_01_ostwald_dilution_law.py:

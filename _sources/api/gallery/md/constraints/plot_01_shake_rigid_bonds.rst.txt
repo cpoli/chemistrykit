@@ -118,7 +118,7 @@ few steps. With SHAKE the bond lengths stay fixed to the solver
 tolerance, only the slow bend is left to integrate, and the energy only
 fluctuates within a few percent, with no drift:
 
-.. GENERATED FROM PYTHON SOURCE LINES 86-96
+.. GENERATED FROM PYTHON SOURCE LINES 86-97
 
 .. code-block:: Python
 
@@ -136,6 +136,7 @@ fluctuates within a few percent, with no drift:
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -148,10 +149,32 @@ fluctuates within a few percent, with no drift:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 98-102
+
+Check
+-----
+The stiff springs break Verlet's stability limit omega dt < 2 and blow up;
+SHAKE holds the bonds at r0 and keeps the energy within a few percent.
+
+.. GENERATED FROM PYTHON SOURCE LINES 102-106
+
+.. code-block:: Python
+
+    assert 2 * np.pi / bond_period * dt > 2
+    assert np.any(np.isnan(traces["flexible (stiff springs)"]["bond"]))
+    assert np.max(np.abs(rigid_bonds - r0)) < 1e-6
+    assert not np.any(np.isnan(energy)) and np.max(np.abs(energy - energy[0])) < 0.05 * abs(energy[0])
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.781 seconds)
+   **Total running time of the script:** (0 minutes 1.225 seconds)
 
 
 .. _sphx_glr_download_api_gallery_md_constraints_plot_01_shake_rigid_bonds.py:

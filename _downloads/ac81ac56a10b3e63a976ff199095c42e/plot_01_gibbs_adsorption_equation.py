@@ -51,3 +51,11 @@ axes[1].set_title("Surface excess from the Gibbs equation")
 axes[1].legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Applying Gibbs's -(1/RT) d gamma/d ln c to the Szyszkowski equation gives
+# back a Langmuir excess, plateauing at Gamma_max: 33 A^2 per molecule.
+assert np.max(np.abs(Gamma[1:-1] / expected[1:-1] - 1)) < 1e-3
+np.testing.assert_allclose(area, 1e20 / (Gamma_max * NA), rtol=0.01)

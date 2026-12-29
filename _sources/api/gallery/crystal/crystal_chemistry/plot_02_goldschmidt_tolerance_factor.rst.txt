@@ -71,7 +71,7 @@ to cubic to ferroelectrically distorted.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-51
+.. GENERATED FROM PYTHON SOURCE LINES 37-52
 
 .. code-block:: Python
 
@@ -92,6 +92,7 @@ to cubic to ferroelectrically distorted.
 
 
 
+
 .. image-sg:: /api/gallery/crystal/crystal_chemistry/images/sphx_glr_plot_02_goldschmidt_tolerance_factor_001.png
    :alt: Goldschmidt tolerance factor of perovskites
    :srcset: /api/gallery/crystal/crystal_chemistry/images/sphx_glr_plot_02_goldschmidt_tolerance_factor_001.png
@@ -101,10 +102,32 @@ to cubic to ferroelectrically distorted.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 53-57
+
+Check
+-----
+t = (r_A + r_O)/(sqrt(2)(r_B + r_O)) is close to 1 for every perovskite
+here; larger A cations raise t past the cubic SrTiO3.
+
+.. GENERATED FROM PYTHON SOURCE LINES 57-61
+
+.. code-block:: Python
+
+    for name, (r_a_i, r_b_i, _) in perovskites.items():
+        np.testing.assert_allclose(ts[name], (r_a_i + r_O) / (np.sqrt(2) * (r_b_i + r_O)), rtol=1e-12)
+        assert 0.9 < ts[name] < 1.1
+    assert np.all(np.diff(goldschmidt_tolerance_factor(r_a, 60.5, r_O)) > 0)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.107 seconds)
+   **Total running time of the script:** (0 minutes 0.150 seconds)
 
 
 .. _sphx_glr_download_api_gallery_crystal_crystal_chemistry_plot_02_goldschmidt_tolerance_factor.py:

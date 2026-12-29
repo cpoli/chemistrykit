@@ -57,3 +57,11 @@ ax.set_title("Kapustinskii's structure-free estimate")
 ax.legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Kapustinskii's Madelung-free formula lands within a few percent of
+# experiment for MgO (-3800) and CaF2 (-2630 kJ/mol).
+assert abs(U_mgo - -3800.0) / 3800.0 < 0.05
+assert abs(U_caf2 - -2630.0) / 2630.0 < 0.05

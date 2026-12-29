@@ -41,3 +41,13 @@ ax.set_title("The Horwitz trumpet")
 ax.legend(fontsize=8)
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# RSD_R = 2^(1 - 0.5 log10 C): 2% for a pure substance, 16% at 1 ppm, 45%
+# at 1 ppb; HorRat is observed over predicted RSD.
+np.testing.assert_allclose(horwitz_rsd(C), 2 ** (1 - 0.5 * np.log10(C)), rtol=1e-12)
+np.testing.assert_allclose([horwitz_rsd(1.0), horwitz_rsd(1e-6), horwitz_rsd(1e-9)], [2.0, 16.0, 45.25], rtol=1e-3)
+for Cs, rsd in studies.values():
+    np.testing.assert_allclose(horrat(rsd, Cs), rsd / horwitz_rsd(Cs), rtol=1e-12)

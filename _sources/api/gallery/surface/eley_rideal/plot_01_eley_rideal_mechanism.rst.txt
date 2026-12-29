@@ -81,7 +81,7 @@ apart.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-54
+.. GENERATED FROM PYTHON SOURCE LINES 39-55
 
 .. code-block:: Python
 
@@ -103,6 +103,7 @@ apart.
 
 
 
+
 .. image-sg:: /api/gallery/surface/eley_rideal/images/sphx_glr_plot_01_eley_rideal_mechanism_001.png
    :alt: Rate vs. pressure of adsorbed reactant A, Rate vs. pressure of gas-phase reactant B
    :srcset: /api/gallery/surface/eley_rideal/images/sphx_glr_plot_01_eley_rideal_mechanism_001.png
@@ -112,10 +113,33 @@ apart.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 56-61
+
+Check
+-----
+Eley-Rideal: rate = k P_B K_A P_A/(1 + K_A P_A), monotonic in P_A up to
+k P_B and first order in P_B. Langmuir-Hinshelwood peaks at
+P_A = (1 + K_B P_B)/K_A = 1.
+
+.. GENERATED FROM PYTHON SOURCE LINES 61-65
+
+.. code-block:: Python
+
+    assert np.all(np.diff(rate_er) > 0) and rate_er[-1] < k * P_B
+    np.testing.assert_allclose(rate_er, k * P_B * K_A * P_A / (1 + K_A * P_A), rtol=1e-12)
+    np.testing.assert_allclose(er_vs_B[1:] / P_B_scan[1:], er_vs_B[1] / P_B_scan[1], rtol=1e-12)
+    assert abs(P_A[np.argmax(rate_lh)] - (1 + K_B * P_B) / K_A) < 2 * (P_A[1] - P_A[0])
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.161 seconds)
+   **Total running time of the script:** (0 minutes 0.225 seconds)
 
 
 .. _sphx_glr_download_api_gallery_surface_eley_rideal_plot_01_eley_rideal_mechanism.py:

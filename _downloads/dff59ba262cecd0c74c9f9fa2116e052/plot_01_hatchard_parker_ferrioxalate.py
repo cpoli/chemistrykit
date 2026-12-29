@@ -46,3 +46,11 @@ ax.legend()
 fig.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Fe2+ grows linearly with exposure at Phi q_p, so the slope over Phi = 1.21
+# returns the photon flux.
+assert abs(q_fit - q_true) / q_true < 0.05
+np.testing.assert_allclose(ferrioxalate_fe2_moles(n_fe2_true * 1.11e4 / V_developed, V_developed), n_fe2_true, rtol=1e-10)

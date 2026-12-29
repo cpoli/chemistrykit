@@ -49,3 +49,11 @@ V_general = unit_cell_volume(a, a, c, 90.0, 90.0, 120.0)
 V_shortcut = (np.sqrt(3.0) / 2.0) * a**2 * c
 print(f"Quartz:  general formula = {V_general:.4f}, hexagonal shortcut = {V_shortcut:.4f}")
 assert np.isclose(V_general, V_shortcut)
+
+# %%
+# Check
+# -----
+# The cell constants sort the six minerals into six crystal systems.
+expected = ["cubic", "tetragonal", "hexagonal", "trigonal", "monoclinic", "triclinic"]
+assert [classify_crystal_system(*cell) for cell in cells.values()] == expected
+np.testing.assert_allclose(unit_cell_volume(*cells["NaCl (rock salt)"]), 5.640**3, rtol=1e-12)

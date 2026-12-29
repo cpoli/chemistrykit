@@ -73,7 +73,7 @@ molecular volume.
 
 Perrin plot from synthetic measurements at several temperatures.
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-61
+.. GENERATED FROM PYTHON SOURCE LINES 41-62
 
 .. code-block:: Python
 
@@ -100,6 +100,7 @@ Perrin plot from synthetic measurements at several temperatures.
 
 
 
+
 .. image-sg:: /api/gallery/photochem/fluorescence/images/sphx_glr_plot_02_perrin_anisotropy_002.png
    :alt: Perrin plot
    :srcset: /api/gallery/photochem/fluorescence/images/sphx_glr_plot_02_perrin_anisotropy_002.png
@@ -115,10 +116,31 @@ Perrin plot from synthetic measurements at several temperatures.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 63-67
+
+Check
+-----
+r = r0/(1 + tau/theta) with theta = eta V/kT: r -> r0 when rotation stops,
+and the Perrin plot recovers r0 and the molecular volume.
+
+.. GENERATED FROM PYTHON SOURCE LINES 67-70
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(r, r0 / (1 + tau / rotational_correlation_time(eta, V, T)), rtol=1e-12)
+    assert np.all(np.diff(r) > 0) and r[-1] > 0.99 * r0
+    assert abs(1 / intercept - r0) / r0 < 0.03 and abs(V_fit - V) / V < 0.1
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.223 seconds)
+   **Total running time of the script:** (0 minutes 0.322 seconds)
 
 
 .. _sphx_glr_download_api_gallery_photochem_fluorescence_plot_02_perrin_anisotropy.py:

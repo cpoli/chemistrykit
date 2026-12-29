@@ -43,3 +43,11 @@ for A in (0.0, 0.05, 1.0):
     print(f"A = {A:4.2f}: absorbed fraction = {1 - 10**-A:.3f}, product formed = {n_product:.2e} mol")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Only absorbed light acts: I_abs = I0(1 - 10^-A), zero for A = 0.
+np.testing.assert_allclose(I_abs, I0 * (1 - 10**-absorbance), rtol=1e-12)
+assert photons_absorbed(I0, 0.0) == 0.0
+np.testing.assert_allclose(photons_absorbed(I0, 1.0) / photons_absorbed(I0, 0.05), 0.9 / (1 - 10**-0.05), rtol=1e-12)

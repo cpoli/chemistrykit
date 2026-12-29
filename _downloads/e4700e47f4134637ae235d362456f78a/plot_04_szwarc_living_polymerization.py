@@ -61,3 +61,12 @@ axes[1].set_title("Polydispersity")
 axes[1].legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Living chains grow by Poisson statistics: Xn = 1 + nu and
+# PDI = 1 + nu/(1 + nu)^2 -> 1, against 1 + p ~ 2 for step growth.
+np.testing.assert_allclose(x_sim.mean(), 1 + nu, rtol=0.01)
+np.testing.assert_allclose(pdi_sim, 1 + nu / (1 + nu) ** 2, atol=0.005)
+assert pdi_sim < 1.05 and flory_schulz_pdi(p) > 1.95

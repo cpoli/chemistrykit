@@ -81,3 +81,14 @@ ax2.set_title("Quartic perturbation correction grows with n")
 fig2.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The cubic term has no first-order shift (parity); the quartic shift
+# scales as 2n^2 + 2n + 1 and matches exact diagonalization for weak
+# coupling, degrading as b grows.
+assert all(cubic_perturbation_first_order_correction(n) == 0 for n in range(4))
+np.testing.assert_allclose(np.array(corrections) / corrections[0], 2 * n_values**2 + 2 * n_values + 1, rtol=1e-10)
+assert abs(E0_exact - E0_perturbative) / abs(E0_perturbative) < 1e-3
+assert relative_errors[-1] > 100 * relative_errors[0]

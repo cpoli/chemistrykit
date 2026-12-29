@@ -62,7 +62,7 @@ ethylene-like double bonds, :math:`2(\alpha+\beta)` per bond.
     ethylene        pi energy = -2.0000 |beta|, resonance energy =  0.0000
     butadiene       pi energy = -4.4721 |beta|, resonance energy = -0.4721
     hexatriene      pi energy = -6.9879 |beta|, resonance energy = -0.9879
-    cyclobutadiene  pi energy = -4.0000 |beta|, resonance energy = -0.0000
+    cyclobutadiene  pi energy = -4.0000 |beta|, resonance energy =  0.0000
     benzene         pi energy = -8.0000 |beta|, resonance energy = -2.0000
 
 
@@ -107,7 +107,7 @@ hydrogenation) corresponds to :math:`|\beta|` near 18 kcal/mol on this scale.
 Resonance energy per pi electron in linear polyenes creeps up with chain
 length but stays well below benzene's :math:`|\beta|/3` per electron.
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-65
+.. GENERATED FROM PYTHON SOURCE LINES 52-66
 
 .. code-block:: Python
 
@@ -127,6 +127,7 @@ length but stays well below benzene's :math:`|\beta|/3` per electron.
 
 
 
+
 .. image-sg:: /api/gallery/quantum/huckel/images/sphx_glr_plot_02_pauling_resonance_energy_002.png
    :alt: Resonance energy per pi electron
    :srcset: /api/gallery/quantum/huckel/images/sphx_glr_plot_02_pauling_resonance_energy_002.png
@@ -136,10 +137,31 @@ length but stays well below benzene's :math:`|\beta|/3` per electron.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 67-71
+
+Check
+-----
+Benzene's resonance energy is exactly ``2|beta|``, cyclobutadiene's is zero,
+and no linear polyene reaches benzene's ``|beta|/3`` per pi electron.
+
+.. GENERATED FROM PYTHON SOURCE LINES 71-74
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(resonance["benzene"], -2.0, atol=1e-12)
+    np.testing.assert_allclose(resonance["cyclobutadiene"], 0.0, atol=1e-12)
+    assert max(per_electron) < -resonance["benzene"] / 6
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.318 seconds)
+   **Total running time of the script:** (0 minutes 0.357 seconds)
 
 
 .. _sphx_glr_download_api_gallery_quantum_huckel_plot_02_pauling_resonance_energy.py:

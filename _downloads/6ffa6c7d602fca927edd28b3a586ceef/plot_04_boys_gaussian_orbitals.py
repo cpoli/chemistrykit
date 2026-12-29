@@ -91,3 +91,16 @@ ax2.legend()
 fig2.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The product of two Gaussians is one Gaussian at P = (aA + bB)/p; the closed
+# overlap matches a grid sum and F0 matches direct quadrature.
+assert np.max(np.abs(product - single)) < 1e-12
+np.testing.assert_allclose(numeric, overlap_integral(ga, gb), rtol=1e-4)
+for x in (0.0, 0.5, 2.0, 10.0):
+    np.testing.assert_allclose(boys_f0(x), quad(lambda t, x=x: np.exp(-x * t**2), 0.0, 1.0)[0], rtol=1e-8)
+# Near the nucleus STO-3G follows the Slater orbital more than twice as
+# closely as a single Gaussian.
+assert np.max(np.abs(sto3g - slater)) < 0.5 * np.max(np.abs(sto1g - slater))

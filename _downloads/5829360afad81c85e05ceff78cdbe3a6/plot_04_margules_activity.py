@@ -57,3 +57,18 @@ for A in (-1.5, 1.5):
     print(f"A = {A:+.1f}: azeotrope near x1 = {x1[1:-1][i]:.3f}, P = {float(sol.total_pressure(x1[1:-1][i])):.2f} kPa; K_H(1) = {sol.henry_constant_1:.1f} kPa")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# ln gamma_1 = A x_2^2, K_H(1) = P_1* e^A, and the azeotrope (x = y) is a
+# pressure maximum for A > 0 and a minimum for A < 0.
+for A in (-1.5, 1.5):
+    sol = MargulesSolution(A=A, P1_star=P1_star, P2_star=P2_star)
+    g1, _ = sol.activity_coefficients(x1)
+    np.testing.assert_allclose(np.log(g1), A * (1 - x1) ** 2, atol=1e-12)
+    np.testing.assert_allclose(sol.henry_constant_1, P1_star * np.exp(A), rtol=1e-12)
+    P = sol.total_pressure(x1)
+    i_ext = int(np.argmax(P) if A > 0 else np.argmin(P))
+    assert 0 < i_ext < len(x1) - 1
+    assert abs(float(sol.vapor_composition(x1[i_ext])) - x1[i_ext]) < 0.01

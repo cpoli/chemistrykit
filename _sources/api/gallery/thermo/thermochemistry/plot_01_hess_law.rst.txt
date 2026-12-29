@@ -30,9 +30,11 @@ The same principle lets
 compute any reaction enthalpy from tabulated enthalpies of formation,
 shown here for the combustion of methane.
 
-.. GENERATED FROM PYTHON SOURCE LINES 16-41
+.. GENERATED FROM PYTHON SOURCE LINES 16-43
 
 .. code-block:: Python
+
+    import math
 
     import matplotlib.pyplot as plt
 
@@ -71,12 +73,12 @@ shown here for the combustion of methane.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-44
+.. GENERATED FROM PYTHON SOURCE LINES 44-46
 
 Methane combustion, :math:`CH_4 + 2O_2 \to CO_2 + 2H_2O(l)`, from
 standard enthalpies of formation (kJ/mol):
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-51
+.. GENERATED FROM PYTHON SOURCE LINES 46-54
 
 .. code-block:: Python
 
@@ -91,6 +93,7 @@ standard enthalpies of formation (kJ/mol):
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -101,10 +104,30 @@ standard enthalpies of formation (kJ/mol):
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 55-59
+
+Check
+-----
+Enthalpy is a state function: the two steps sum to -393.5 kJ/mol, and
+methane's combustion enthalpy from formation enthalpies is -890.3 kJ/mol.
+
+.. GENERATED FROM PYTHON SOURCE LINES 59-61
+
+.. code-block:: Python
+
+    assert math.isclose(dH_direct, -393.5, rel_tol=1e-12)
+    assert math.isclose(dH_comb, -393.5 + 2 * -285.8 + 74.8, rel_tol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.083 seconds)
+   **Total running time of the script:** (0 minutes 0.115 seconds)
 
 
 .. _sphx_glr_download_api_gallery_thermo_thermochemistry_plot_01_hess_law.py:

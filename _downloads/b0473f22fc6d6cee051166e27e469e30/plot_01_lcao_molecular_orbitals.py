@@ -7,9 +7,9 @@ spread over the whole molecule as a linear combination of atomic
 orbitals, :math:`\psi_\pm=c_A\chi_A\pm c_B\chi_B`.
 :class:`~chemistrykit.quantum.systems.hartree_fock.H2PlusVariational`
 does this for H2+ with one Gaussian orbital per proton: diagonalizing the
-2x2 problem gives the in-phase bonding orbital (equal coefficients, energy
-below the isolated-atom level) and the out-of-phase antibonding orbital
-(opposite coefficients, energy above it). Following both orbital energies
+2x2 problem gives the in-phase bonding orbital (equal coefficients, the
+lower energy) and the out-of-phase antibonding orbital (opposite
+coefficients, the higher energy). Following both orbital energies
 from short bond lengths out to separated atoms gives Mulliken's
 correlation diagram for the simplest molecule.
 """
@@ -31,9 +31,10 @@ for i, name in enumerate(("bonding", "antibonding")):
 
 # %%
 # Orbital energies as a function of bond length, at a fixed exponent so the
-# separated-atom limit is a single atomic level. The bonding MO drops below
-# that level as the atoms approach; the antibonding MO rises above it, and
-# rises further than the bonding MO falls because of the overlap S_AB.
+# separated-atom limit is a single atomic level. Both MOs also feel the
+# second proton's attraction, so both lie below that level here; the
+# bonding MO is the lower one, and the gap between them opens as the atoms
+# approach.
 
 R_pm = np.linspace(40.0, 500.0, 80)
 bonding, antibonding, overlap = [], [], []
@@ -69,3 +70,18 @@ ax2.set_title("Bonding/antibonding splitting follows the overlap")
 fig2.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The bonding MO is the in-phase combination c_A = c_B and the antibonding
+# one the out-of-phase c_A = -c_B. E = (H_AA +/- H_AB)/(1 +/- S_AB), so
+# relative to the atomic-orbital energy H_AA the antibonding MO rises more
+# than the bonding MO falls, and the splitting vanishes with the overlap.
+c_a, c_b = result.orbital_coefficients(0)
+np.testing.assert_allclose(c_a, c_b, rtol=1e-10)
+c_a, c_b = result.orbital_coefficients(1)
+np.testing.assert_allclose(c_a, -c_b, rtol=1e-10)
+H_AA = h2plus.hamiltonian(alpha)[0, 0]
+assert result.energies[1] - H_AA > H_AA - result.energies[0] > 0
+assert antibonding[-1] - bonding[-1] < 0.02 * (antibonding[i] - bonding[i]) and overlap[-1] < 0.02

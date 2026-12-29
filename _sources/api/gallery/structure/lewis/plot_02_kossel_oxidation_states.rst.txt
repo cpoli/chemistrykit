@@ -120,7 +120,7 @@ The formal charge on oxygen is zero in all four, because formal charge
 is Lewis's even-sharing limit; the oxidation state is Kossel's ionic
 limit, and only it follows the partner's electronegativity.
 
-.. GENERATED FROM PYTHON SOURCE LINES 61-70
+.. GENERATED FROM PYTHON SOURCE LINES 61-71
 
 .. code-block:: Python
 
@@ -136,6 +136,7 @@ limit, and only it follows the partner's electronegativity.
 
 
 
+
 .. image-sg:: /api/gallery/structure/lewis/images/sphx_glr_plot_02_kossel_oxidation_states_001.png
    :alt: Kossel's ionic limit: oxygen from -2 to +2
    :srcset: /api/gallery/structure/lewis/images/sphx_glr_plot_02_kossel_oxidation_states_001.png
@@ -145,10 +146,30 @@ limit, and only it follows the partner's electronegativity.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 72-76
+
+Check
+-----
+Oxygen's formal charge is 0 in all four molecules, while its oxidation
+state runs -2, -1, 0, +2 with its partner's electronegativity.
+
+.. GENERATED FROM PYTHON SOURCE LINES 76-78
+
+.. code-block:: Python
+
+    assert all(s.formal_charges()[i] == 0 for s, i in oxygen_compounds.values())
+    assert sum(ionic["CaO"].oxidation_states().values()) == 0
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.070 seconds)
+   **Total running time of the script:** (0 minutes 0.097 seconds)
 
 
 .. _sphx_glr_download_api_gallery_structure_lewis_plot_02_kossel_oxidation_states.py:

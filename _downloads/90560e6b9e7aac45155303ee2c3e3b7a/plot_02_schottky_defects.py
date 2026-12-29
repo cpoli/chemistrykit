@@ -14,7 +14,7 @@ In NaCl, the classic Schottky-dominated solid, :math:`\Delta H_S\approx2.3` eV.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from chemistrykit.constants import ELEMENTARY_CHARGE
+from chemistrykit.constants import ELEMENTARY_CHARGE, K_B
 from chemistrykit.crystal.systems.defects import schottky_defect_concentration
 from chemistrykit.crystal.visualizers.crystal_plots import plot_defect_concentration_vs_temperature
 
@@ -43,3 +43,12 @@ for dh_eV in (2.0, 2.3, 2.6):
 ax.set_title("Schottky vacancy pairs in NaCl")
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# n_S = N exp(-dH_S/(2 k_B T)): an Arrhenius growth of many orders of
+# magnitude from 300 K to the melting point.
+np.testing.assert_allclose(n_300, N * np.exp(-dh / (2.0 * K_B * 300.0)), rtol=1e-10)
+np.testing.assert_allclose(n_1070 / n_300, np.exp(dh / (2.0 * K_B) * (1 / 300.0 - 1 / 1070.0)), rtol=1e-10)
+assert n_1070 / n_300 > 1e10

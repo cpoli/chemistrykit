@@ -68,3 +68,16 @@ ax.set_title("Fraunhofer's dark lines in a sun-like spectrum")
 ax.legend(loc="lower right")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# A 5800 K continuum peaks at Wien's b/T = 500 nm, and every lettered line
+# removes light at its own wavelength while the continuum between lines is
+# left intact.
+assert abs(wavelength_nm[np.argmax(planck)] - sc.physical_constants["Wien wavelength displacement law constant"][0] / temperature * 1e9) < 0.1
+for position in lines.positions:
+    i = np.argmin(np.abs(wavelength_nm - position))
+    assert observed[i] / continuum[i] < 0.85
+i = np.argmin(np.abs(wavelength_nm - 620.0))
+assert observed[i] / continuum[i] > 0.98

@@ -31,13 +31,14 @@ factor and :math:`K = k_f/k_r` does not change. Below, the reversible
 reaction :math:`A \rightleftharpoons B` reaches equilibrium far sooner
 with the catalyst, and it reaches exactly the same equilibrium.
 
-.. GENERATED FROM PYTHON SOURCE LINES 17-25
+.. GENERATED FROM PYTHON SOURCE LINES 17-26
 
 .. code-block:: Python
 
     import matplotlib.pyplot as plt
     import numpy as np
 
+    from chemistrykit.constants import R
     from chemistrykit.surface.systems.catalysis import compare_catalyzed_rate
 
     T = 298.15
@@ -50,11 +51,11 @@ with the catalyst, and it reaches exactly the same equilibrium.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 26-27
+.. GENERATED FROM PYTHON SOURCE LINES 27-28
 
 Rate enhancement grows exponentially with the activation-energy drop.
 
-.. GENERATED FROM PYTHON SOURCE LINES 27-31
+.. GENERATED FROM PYTHON SOURCE LINES 28-32
 
 .. code-block:: Python
 
@@ -75,11 +76,11 @@ Rate enhancement grows exponentially with the activation-energy drop.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 32-33
+.. GENERATED FROM PYTHON SOURCE LINES 33-34
 
 Ostwald: the same barrier drop for forward and reverse steps.
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-50
+.. GENERATED FROM PYTHON SOURCE LINES 34-51
 
 .. code-block:: Python
 
@@ -114,7 +115,7 @@ Ostwald: the same barrier drop for forward and reverse steps.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-73
+.. GENERATED FROM PYTHON SOURCE LINES 52-75
 
 .. code-block:: Python
 
@@ -143,6 +144,7 @@ Ostwald: the same barrier drop for forward and reverse steps.
 
 
 
+
 .. image-sg:: /api/gallery/surface/catalysis/images/sphx_glr_plot_02_arrhenius_ostwald_rate_enhancement_001.png
    :alt: Arrhenius: exponential rate enhancement, Same time axis: only the catalyzed run moves, Ostwald: identical equilibrium
    :srcset: /api/gallery/surface/catalysis/images/sphx_glr_plot_02_arrhenius_ostwald_rate_enhancement_001.png
@@ -152,10 +154,31 @@ Ostwald: the same barrier drop for forward and reverse steps.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 76-80
+
+Check
+-----
+Lowering Ea by 30 kJ/mol speeds the reaction by e^(30 kJ/RT) = 1.8e5; the
+reverse step speeds up by exactly as much, so K = e^(-dH/RT) is unchanged.
+
+.. GENERATED FROM PYTHON SOURCE LINES 80-83
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(enhancements, np.exp(delta_Ea_values / (R * T)), rtol=1e-10)
+    np.testing.assert_allclose(fwd.rate_enhancement, rev.rate_enhancement, rtol=1e-10)
+    np.testing.assert_allclose([K_uncat, K_cat], np.exp(-delta_H / (R * T)), rtol=1e-10)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.337 seconds)
+   **Total running time of the script:** (0 minutes 0.541 seconds)
 
 
 .. _sphx_glr_download_api_gallery_surface_catalysis_plot_02_arrhenius_ostwald_rate_enhancement.py:

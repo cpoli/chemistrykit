@@ -47,3 +47,14 @@ ax2.set_ylabel(r"$i_d$ ($\mu$A)")
 ax2.set_title("Ilkovič calibration line")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Each wave is half-height at its E1/2 and rises to its Ilkovic plateau;
+# i_d is proportional to concentration.
+i_cd = ilkovic_diffusion_current(2, species["Cd2+"][0], m, t_drop, species["Cd2+"][2], average=True)
+i_zn = ilkovic_diffusion_current(2, species["Zn2+"][0], m, t_drop, species["Zn2+"][2], average=True)
+np.testing.assert_allclose(polarographic_wave_current(-0.60, -0.60, i_cd, n=2), i_cd / 2, rtol=1e-12)
+np.testing.assert_allclose(total[-1], i_cd + i_zn, rtol=1e-3)
+np.testing.assert_allclose(np.array(i_cal) / C_cal, i_cal[0] / C_cal[0], rtol=1e-12)

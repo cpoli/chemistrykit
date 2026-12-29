@@ -94,7 +94,7 @@ Below, isotherms measured at three temperatures look different against
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-74
+.. GENERATED FROM PYTHON SOURCE LINES 53-75
 
 .. code-block:: Python
 
@@ -122,6 +122,7 @@ Below, isotherms measured at three temperatures look different against
 
 
 
+
 .. image-sg:: /api/gallery/surface/dubinin/images/sphx_glr_plot_01_polanyi_dubinin_characteristic_curve_001.png
    :alt: Isotherms at three temperatures, Polanyi: one characteristic curve, Dubinin-Radushkevich linearization
    :srcset: /api/gallery/surface/dubinin/images/sphx_glr_plot_01_polanyi_dubinin_characteristic_curve_001.png
@@ -131,10 +132,31 @@ Below, isotherms measured at three temperatures look different against
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 76-80
+
+Check
+-----
+Polanyi: the loading depends only on A = RT ln(P0/P), so every isotherm
+falls on W = W0 exp(-(A/E)^2); the DR fit recovers W0 and E.
+
+.. GENERATED FROM PYTHON SOURCE LINES 80-83
+
+.. code-block:: Python
+
+    for _, W, A in data.values():
+        np.testing.assert_allclose(W, W0 * np.exp(-((A / E) ** 2)), rtol=0.02)
+    assert abs(fit.W0 - W0) / W0 < 0.02 and abs(fit.E - E) / E < 0.03
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.319 seconds)
+   **Total running time of the script:** (0 minutes 0.464 seconds)
 
 
 .. _sphx_glr_download_api_gallery_surface_dubinin_plot_01_polanyi_dubinin_characteristic_curve.py:

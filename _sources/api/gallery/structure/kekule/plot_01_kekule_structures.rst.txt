@@ -157,7 +157,7 @@ Kekulé structure counts of larger benzenoid hydrocarbons:
 
 Draw benzene's two and naphthalene's three Kekulé structures:
 
-.. GENERATED FROM PYTHON SOURCE LINES 80-100
+.. GENERATED FROM PYTHON SOURCE LINES 80-101
 
 .. code-block:: Python
 
@@ -184,6 +184,7 @@ Draw benzene's two and naphthalene's three Kekulé structures:
 
 
 
+
 .. image-sg:: /api/gallery/structure/kekule/images/sphx_glr_plot_01_kekule_structures_001.png
    :alt: Kekulé structures (double bonds drawn thick red), benzene, structure 1, benzene, structure 2, naphthalene, structure 1, naphthalene, structure 2, naphthalene, structure 3
    :srcset: /api/gallery/structure/kekule/images/sphx_glr_plot_01_kekule_structures_001.png
@@ -193,10 +194,30 @@ Draw benzene's two and naphthalene's three Kekulé structures:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 102-106
+
+Check
+-----
+Each benzene bond is double in exactly half the Kekulé structures, and a
+linear acene with n rings has n + 1 of them.
+
+.. GENERATED FROM PYTHON SOURCE LINES 106-108
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(double_fraction, 0.5)
+    assert [counts[k] for k in ("benzene", "naphthalene", "anthracene", "tetracene", "pentacene")] == [2, 3, 4, 5, 6]
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.125 seconds)
+   **Total running time of the script:** (0 minutes 0.180 seconds)
 
 
 .. _sphx_glr_download_api_gallery_structure_kekule_plot_01_kekule_structures.py:

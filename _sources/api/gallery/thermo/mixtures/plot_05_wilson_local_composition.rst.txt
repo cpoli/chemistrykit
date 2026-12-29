@@ -80,7 +80,7 @@ distillation cannot purify ethanol past about 95 wt%.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-56
+.. GENERATED FROM PYTHON SOURCE LINES 51-57
 
 .. code-block:: Python
 
@@ -89,6 +89,7 @@ distillation cannot purify ethanol past about 95 wt%.
     print(f"relative volatility at x = 0.95: {float(mix.relative_volatility(0.95)):.2f}  (< 1: water is now the more volatile)")
 
     plt.show()
+
 
 
 
@@ -104,10 +105,32 @@ distillation cannot purify ethanol past about 95 wt%.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 58-62
+
+Check
+-----
+At the azeotrope y = x, the relative volatility is 1 and the total
+pressure is at its maximum (near 90 mol% ethanol for ethanol-water).
+
+.. GENERATED FROM PYTHON SOURCE LINES 62-66
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(float(mix.vapor_composition(x_az)), x_az, atol=1e-6)
+    np.testing.assert_allclose(float(mix.relative_volatility(x_az)), 1.0, atol=1e-5)
+    assert P_az >= mix.total_pressure(x).max() - 1e-6
+    assert 0.85 < x_az < 0.95
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.238 seconds)
+   **Total running time of the script:** (0 minutes 0.303 seconds)
 
 
 .. _sphx_glr_download_api_gallery_thermo_mixtures_plot_05_wilson_local_composition.py:

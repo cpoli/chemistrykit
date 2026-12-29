@@ -85,7 +85,7 @@ Rate constants are in arbitrary consistent units.
 Chain length grows as the light gets weaker: fewer atoms means slower
 radical-radical termination, so each chain runs longer.
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-56
+.. GENERATED FROM PYTHON SOURCE LINES 47-57
 
 .. code-block:: Python
 
@@ -101,6 +101,7 @@ radical-radical termination, so each chain runs longer.
 
 
 
+
 .. image-sg:: /api/gallery/photochem/chain_reaction/images/sphx_glr_plot_01_bodenstein_nernst_hcl_chain_002.png
    :alt: Chain quantum yield scales as $I_{abs}^{-1/2}$
    :srcset: /api/gallery/photochem/chain_reaction/images/sphx_glr_plot_01_bodenstein_nernst_hcl_chain_002.png
@@ -110,10 +111,31 @@ radical-radical termination, so each chain runs longer.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 58-62
+
+Check
+-----
+After the induction period the chain gives hundreds of HCl per photon,
+Phi = 2 k2 [H2]/sqrt(kt I_abs), scaling as I_abs^(-1/2).
+
+.. GENERATED FROM PYTHON SOURCE LINES 62-65
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(phi_numeric[-1], phi_steady[-1], rtol=0.05)
+    assert phi_numeric[-1] > 100
+    np.testing.assert_allclose(np.polyfit(np.log(I), np.log(chain_quantum_yield(k2, kt, 1.0, I)), 1)[0], -0.5, rtol=1e-10)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.255 seconds)
+   **Total running time of the script:** (0 minutes 1.639 seconds)
 
 
 .. _sphx_glr_download_api_gallery_photochem_chain_reaction_plot_01_bodenstein_nernst_hcl_chain.py:

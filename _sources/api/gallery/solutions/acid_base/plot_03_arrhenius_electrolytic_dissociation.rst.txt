@@ -79,7 +79,7 @@ for 0.10 M solutions of acids spanning twelve orders of magnitude in
 
 Printed values for a few familiar acids at 0.10 M:
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-53
+.. GENERATED FROM PYTHON SOURCE LINES 47-54
 
 .. code-block:: Python
 
@@ -89,6 +89,7 @@ Printed values for a few familiar acids at 0.10 M:
         print(f"{name:18s}: {acid.percent_dissociation():6.3f}% dissociated, i = {1 + acid.percent_dissociation() / 100:.4f}")
 
     plt.show()
+
 
 
 
@@ -104,10 +105,31 @@ Printed values for a few familiar acids at 0.10 M:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 55-59
+
+Check
+-----
+alpha rises with Ka from about sqrt(Ka/Ca) for a weak acid (HCN: 8e-5) to
+complete dissociation (i -> 2) for a strong one.
+
+.. GENERATED FROM PYTHON SOURCE LINES 59-62
+
+.. code-block:: Python
+
+    assert np.all(np.diff(alpha) > 0)
+    np.testing.assert_allclose(WeakAcid(Ca=Ca, Ka=6.2e-10).percent_dissociation() / 100, np.sqrt(6.2e-10 / Ca), rtol=0.01)
+    assert alpha[-1] > 0.999
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.331 seconds)
+   **Total running time of the script:** (0 minutes 0.477 seconds)
 
 
 .. _sphx_glr_download_api_gallery_solutions_acid_base_plot_03_arrhenius_electrolytic_dissociation.py:

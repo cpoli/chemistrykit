@@ -108,7 +108,7 @@ every C-C-C angle is tetrahedral.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-70
+.. GENERATED FROM PYTHON SOURCE LINES 53-71
 
 .. code-block:: Python
 
@@ -132,6 +132,7 @@ every C-C-C angle is tetrahedral.
 
 
 
+
 .. image-sg:: /api/gallery/structure/ring_strain/images/sphx_glr_plot_01_baeyer_angle_strain_001.png
    :alt: Baeyer's planar-ring prediction vs experiment, Chair cyclohexane: puckered, no angle strain
    :srcset: /api/gallery/structure/ring_strain/images/sphx_glr_plot_01_baeyer_angle_strain_001.png
@@ -141,10 +142,33 @@ every C-C-C angle is tetrahedral.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 72-77
+
+Check
+-----
+Baeyer's strain is half the gap to the tetrahedral angle: 24.7 degrees
+per bond for cyclopropane and nearly none for planar cyclopentane, which
+is indeed only mildly strained.
+
+.. GENERATED FROM PYTHON SOURCE LINES 77-81
+
+.. code-block:: Python
+
+    for n in sizes:
+        np.testing.assert_allclose(baeyer_angle_strain(int(n)), (TETRAHEDRAL_ANGLE - planar_ring_angle(int(n))) / 2, rtol=1e-12)
+    np.testing.assert_allclose(baeyer_angle_strain(3), 24.736, atol=1e-3)
+    assert abs(baeyer_angle_strain(5)) < 1.0 and measured_strain[5] < measured_strain[3] / 4
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.208 seconds)
+   **Total running time of the script:** (0 minutes 0.291 seconds)
 
 
 .. _sphx_glr_download_api_gallery_structure_ring_strain_plot_01_baeyer_angle_strain.py:

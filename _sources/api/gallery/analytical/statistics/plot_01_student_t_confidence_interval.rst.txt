@@ -89,7 +89,7 @@ the naive :math:`\pm1.96\,s/\sqrt n` interval falls well short.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-62
+.. GENERATED FROM PYTHON SOURCE LINES 41-63
 
 .. code-block:: Python
 
@@ -117,6 +117,7 @@ the naive :math:`\pm1.96\,s/\sqrt n` interval falls well short.
 
 
 
+
 .. image-sg:: /api/gallery/analytical/statistics/images/sphx_glr_plot_01_student_t_confidence_interval_001.png
    :alt: 95% t intervals (red: miss the true value), t approaches 1.96 only for large n
    :srcset: /api/gallery/analytical/statistics/images/sphx_glr_plot_01_student_t_confidence_interval_001.png
@@ -126,10 +127,33 @@ the naive :math:`\pm1.96\,s/\sqrt n` interval falls well short.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 64-69
+
+Check
+-----
+t(2 dof, 95%) = 4.303 makes the triplicate interval cover the true value
+95% of the time; the naive z = 1.96 interval covers far less; t -> 1.96
+as n grows.
+
+.. GENERATED FROM PYTHON SOURCE LINES 69-73
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(t_confidence_interval([50.21, 49.83, 50.36]).t_critical, 4.303, atol=1e-3)
+    assert abs(t_hits / trials - 0.95) < 0.015
+    assert z_hits / trials < 0.85
+    assert t_vals[-1] < 2.05 and np.all(np.diff(t_vals) < 0)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.515 seconds)
+   **Total running time of the script:** (0 minutes 0.927 seconds)
 
 
 .. _sphx_glr_download_api_gallery_analytical_statistics_plot_01_student_t_confidence_interval.py:

@@ -67,7 +67,7 @@ both parameters back out via the classic Arrhenius-plot linearization
 
 The Arrhenius plot: a straight line of slope :math:`-E_a/R`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-38
+.. GENERATED FROM PYTHON SOURCE LINES 33-39
 
 .. code-block:: Python
 
@@ -76,6 +76,7 @@ The Arrhenius plot: a straight line of slope :math:`-E_a/R`.
     ax.set_title(f"Arrhenius plot (fitted Ea = {fit.Ea / 1000:.1f} kJ/mol)")
     plt.tight_layout()
     plt.show()
+
 
 
 
@@ -88,10 +89,32 @@ The Arrhenius plot: a straight line of slope :math:`-E_a/R`.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 40-44
+
+Check
+-----
+Noise-free data lie exactly on ln k = ln A - Ea/RT, so the fit returns the
+true Ea and A; 2% noise moves Ea by only a few percent.
+
+.. GENERATED FROM PYTHON SOURCE LINES 44-48
+
+.. code-block:: Python
+
+    exact = fit_arrhenius(T, k_exact)
+    np.testing.assert_allclose([exact.Ea, exact.A], [Ea_true, A_true], rtol=1e-8)
+    assert abs(fit.Ea - Ea_true) / Ea_true < 0.05
+    assert fit.r_squared > 0.99
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.087 seconds)
+   **Total running time of the script:** (0 minutes 0.123 seconds)
 
 
 .. _sphx_glr_download_api_gallery_kinetics_arrhenius_plot_01_arrhenius_fit.py:

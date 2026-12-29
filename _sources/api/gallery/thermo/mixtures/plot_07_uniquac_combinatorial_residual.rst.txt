@@ -79,7 +79,7 @@ while the energetic part drives the large positive deviations.
 With all :math:`\tau=1` only the combinatorial part is left, and it
 vanishes too when the molecules are the same size:
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-54
+.. GENERATED FROM PYTHON SOURCE LINES 47-55
 
 .. code-block:: Python
 
@@ -94,6 +94,7 @@ vanishes too when the molecules are the same size:
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -104,10 +105,32 @@ vanishes too when the molecules are the same size:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 56-61
+
+Check
+-----
+Same-size molecules with no energy differences mix ideally (gamma = 1);
+both parts vanish at infinite dilution of the other species (ln gamma_i
+-> 0 as x_i -> 1); at the azeotrope y = x.
+
+.. GENERATED FROM PYTHON SOURCE LINES 61-64
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(same.activity_coefficients(0.3), 1.0, atol=1e-12)
+    assert abs(np.log(g1[-1])) < 1e-3 and abs(np.log(g2[0])) < 1e-3
+    np.testing.assert_allclose(float(full.vapor_composition(x_az)), x_az, atol=1e-6)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.184 seconds)
+   **Total running time of the script:** (0 minutes 0.409 seconds)
 
 
 .. _sphx_glr_download_api_gallery_thermo_mixtures_plot_07_uniquac_combinatorial_residual.py:

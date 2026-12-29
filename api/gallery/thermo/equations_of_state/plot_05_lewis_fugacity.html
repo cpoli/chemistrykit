@@ -652,7 +652,7 @@ the saturation pressure.</p>
 </span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axes</span></a><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">CO2 at </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">T</span></a><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> K (supercritical)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axes</span></a><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../../../_images/sphx_glr_plot_05_lewis_fugacity_001.png" srcset="../../../../_images/sphx_glr_plot_05_lewis_fugacity_001.png" alt="CO2 at 350 K (supercritical)" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend object at 0x7f76e705c440&gt;
+<img src="../../../../_images/sphx_glr_plot_05_lewis_fugacity_001.png" srcset="../../../../_images/sphx_glr_plot_05_lewis_fugacity_001.png" alt="CO2 at 350 K (supercritical)" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend object at 0x7f3add4d2ab0&gt;
 </pre></div>
 </div>
 <p>Below the critical temperature, the vapor and liquid roots coexist over
@@ -681,7 +681,15 @@ a range of pressures; Lewis’s criterion picks the one where
 phi at saturation: 0.736
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.166 seconds)</p>
+<section id="check">
+<h2>Check<a class="headerlink" href="#check" title="Link to this heading">#</a></h2>
+<p>Lewis: at saturation the liquid and vapor roots have equal fugacity, at
+4.16 MPa for CO2 at 280 K; at low pressure phi -&gt; 1.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-numpy-testing sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_allclose.html#numpy.testing.assert_allclose" title="numpy.testing.assert_allclose"><span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span></a><span class="p">(</span><span class="n">fugacity</span><span class="p">(</span><a class="sphx-glr-backref-module-chemistrykit-thermo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../thermo.html#chemistrykit.thermo.PengRobinson" title="chemistrykit.thermo.PengRobinson"><span class="n">pr</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">P_sat</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">T_sub</span></a><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">liquid</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="n">fugacity</span><span class="p">(</span><a class="sphx-glr-backref-module-chemistrykit-thermo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../thermo.html#chemistrykit.thermo.PengRobinson" title="chemistrykit.thermo.PengRobinson"><span class="n">pr</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">P_sat</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">T_sub</span></a><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">vapor</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy-testing sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_allclose.html#numpy.testing.assert_allclose" title="numpy.testing.assert_allclose"><span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">P_sat</span></a><span class="p">,</span> <span class="mf">4.16e6</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.03</span><span class="p">)</span><span class="w">
+</span><span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">fugacity_coefficient</span><span class="p">(</span><a class="sphx-glr-backref-module-chemistrykit-thermo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../thermo.html#chemistrykit.thermo.VanDerWaals" title="chemistrykit.thermo.VanDerWaals"><span class="n">eos</span></a><span class="p">,</span> <span class="mf">1e4</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">T</span></a><span class="p">)</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-3</span> <span class="k">for</span> <a class="sphx-glr-backref-module-chemistrykit-thermo sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../thermo.html#chemistrykit.thermo.VanDerWaals" title="chemistrykit.thermo.VanDerWaals"><span class="n">eos</span></a> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">models</span></a><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.239 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-api-gallery-thermo-equations-of-state-plot-05-lewis-fugacity-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../../../_downloads/9ff3b7cc1529f941f240c8ea2b0c2145/plot_05_lewis_fugacity.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_05_lewis_fugacity.ipynb</span></code></a></p>
@@ -694,6 +702,7 @@ phi at saturation: 0.736
 </div>
 </div>
 <p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
 </section>
 
 
@@ -734,6 +743,18 @@ phi at saturation: 0.736
                 <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check">Check</a></li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
 

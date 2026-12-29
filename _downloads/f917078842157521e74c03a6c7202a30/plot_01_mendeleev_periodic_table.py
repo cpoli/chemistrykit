@@ -59,3 +59,12 @@ for f in ("UF6", "K2[PtCl6]", "HgCl2", "Gd2O3", "Pb(NO3)2"):
     print(f"{f:10s} {molar_mass(f):8.2f} g/mol")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Ordering by atomic number, not weight, puts Ar before K, Co before Ni and
+# Te before I -- Mendeleev's famous inversions; UF6 weighs 352.02 g/mol.
+pairs = {(PERIODIC_TABLE_BY_NUMBER[z].symbol, PERIODIC_TABLE_BY_NUMBER[z + 1].symbol) for z in inversions}
+assert {("Ar", "K"), ("Co", "Ni"), ("Te", "I")} <= pairs
+np.testing.assert_allclose(molar_mass("UF6"), 352.02, atol=0.01)

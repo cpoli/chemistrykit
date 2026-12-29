@@ -52,3 +52,14 @@ axes[1].legend()
 fig.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Heating raises K for the endothermic reaction and lowers it for the
+# exothermic one; compression lowers the dissociation along
+# alpha = sqrt(K/(K + 4P/P0)).
+K_endo = van_t_hoff_equilibrium_constant(T, 298.15, 1.0, 57_200.0)
+assert np.all(np.diff(K_endo) > 0) and np.all(np.diff(van_t_hoff_equilibrium_constant(T, 298.15, 1.0, -57_200.0)) < 0)
+np.testing.assert_allclose(alpha, np.sqrt(K / (K + 4 * P_bar)), rtol=1e-4)
+assert np.all(np.diff(alpha) < 0)

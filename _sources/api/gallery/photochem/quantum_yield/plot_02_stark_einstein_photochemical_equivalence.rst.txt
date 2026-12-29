@@ -71,7 +71,7 @@ the excited molecule has other ways to lose its energy.
 
 The quantum yield is the slope of that line.
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-43
+.. GENERATED FROM PYTHON SOURCE LINES 39-44
 
 .. code-block:: Python
 
@@ -79,6 +79,7 @@ The quantum yield is the slope of that line.
     print("Quantum yield at every exposure:", np.round(Phi, 6))
 
     plt.show()
+
 
 
 
@@ -92,10 +93,29 @@ The quantum yield is the slope of that line.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 45-49
+
+Check
+-----
+Product per absorbed photon is constant: Phi = 0.4 at every exposure,
+never above the Stark-Einstein limit of 1.
+
+.. GENERATED FROM PYTHON SOURCE LINES 49-50
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(Phi, 0.4, rtol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.146 seconds)
+   **Total running time of the script:** (0 minutes 0.122 seconds)
 
 
 .. _sphx_glr_download_api_gallery_photochem_quantum_yield_plot_02_stark_einstein_photochemical_equivalence.py:

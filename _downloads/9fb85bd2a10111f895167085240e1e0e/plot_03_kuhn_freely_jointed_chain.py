@@ -64,3 +64,11 @@ axes[2].set_title("End-to-end component, n=100")
 axes[2].legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# A freely jointed chain has <R^2> = n b^2 at every length, and each
+# end-to-end component is Gaussian with variance n b^2/3.
+np.testing.assert_allclose(R2_sampled, n_values * b**2, rtol=0.06)
+np.testing.assert_allclose(Rx.var(), n * b**2 / 3, rtol=0.03)

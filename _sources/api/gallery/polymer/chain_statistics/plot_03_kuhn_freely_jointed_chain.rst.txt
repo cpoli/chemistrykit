@@ -97,7 +97,7 @@ variance n b^2 / 3.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-67
+.. GENERATED FROM PYTHON SOURCE LINES 42-68
 
 .. code-block:: Python
 
@@ -129,6 +129,7 @@ variance n b^2 / 3.
 
 
 
+
 .. image-sg:: /api/gallery/polymer/chain_statistics/images/sphx_glr_plot_03_kuhn_freely_jointed_chain_001.png
    :alt: One freely jointed chain (xy projection), Random-walk scaling, End-to-end component, n=100
    :srcset: /api/gallery/polymer/chain_statistics/images/sphx_glr_plot_03_kuhn_freely_jointed_chain_001.png
@@ -138,10 +139,30 @@ variance n b^2 / 3.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 69-73
+
+Check
+-----
+A freely jointed chain has <R^2> = n b^2 at every length, and each
+end-to-end component is Gaussian with variance n b^2/3.
+
+.. GENERATED FROM PYTHON SOURCE LINES 73-75
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(R2_sampled, n_values * b**2, rtol=0.06)
+    np.testing.assert_allclose(Rx.var(), n * b**2 / 3, rtol=0.03)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.015 seconds)
+   **Total running time of the script:** (0 minutes 1.273 seconds)
 
 
 .. _sphx_glr_download_api_gallery_polymer_chain_statistics_plot_03_kuhn_freely_jointed_chain.py:

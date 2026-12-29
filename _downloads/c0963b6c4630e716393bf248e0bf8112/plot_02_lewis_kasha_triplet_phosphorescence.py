@@ -49,3 +49,16 @@ print(f"Singlet lifetime: {1 / (kf + kic + kisc) * 1e9:.2f} ns, triplet lifetime
 print(f"Phi_isc = {phi_isc:.3f}, triplet emission probability = {kp / (kp + kic_T):.3f}, Phi_p = {phi_p:.3f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Phi_p = Phi_isc kp/(kp + kic_T) = (5/7)(1/5); the time-integrated emission
+# gives back Phi_f and Phi_p, and after a microsecond only the triplet
+# still emits.
+np.testing.assert_allclose(phi_isc, kisc / (kf + kic + kisc), rtol=1e-12)
+np.testing.assert_allclose(phi_p, phi_isc * kp / (kp + kic_T), rtol=1e-12)
+np.testing.assert_allclose(np.trapezoid(fluorescence, t), kf / (kf + kic + kisc), rtol=0.01)
+np.testing.assert_allclose(np.trapezoid(phosphorescence, t), phi_p, rtol=0.01)
+i = np.argmin(np.abs(t - 1e-6))
+assert phosphorescence[i] > 1e6 * fluorescence[i]

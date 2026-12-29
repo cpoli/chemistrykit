@@ -28,11 +28,12 @@ crystals are reproduced by simple sums :math:`r_++r_-`.
 are checked against measured rock-salt nearest-neighbor distances, and
 their periodic trends are plotted.
 
-.. GENERATED FROM PYTHON SOURCE LINES 14-37
+.. GENERATED FROM PYTHON SOURCE LINES 14-38
 
 .. code-block:: Python
 
     import matplotlib.pyplot as plt
+    import numpy as np
 
     from chemistrykit.crystal.utils.reference_data import SHANNON_IONIC_RADII_PM as R
 
@@ -75,7 +76,7 @@ their periodic trends are plotted.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-56
+.. GENERATED FROM PYTHON SOURCE LINES 39-58
 
 .. code-block:: Python
 
@@ -100,6 +101,7 @@ their periodic trends are plotted.
 
 
 
+
 .. image-sg:: /api/gallery/crystal/lattice_energy/images/sphx_glr_plot_03_shannon_ionic_radii_001.png
    :alt: Radii grow down a group, Additivity of Shannon radii
    :srcset: /api/gallery/crystal/lattice_energy/images/sphx_glr_plot_03_shannon_ionic_radii_001.png
@@ -109,10 +111,30 @@ their periodic trends are plotted.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 59-63
+
+Check
+-----
+Ionic radii grow down each group, and r+ + r- reproduces measured
+nearest-neighbour distances to within 5%.
+
+.. GENERATED FROM PYTHON SOURCE LINES 63-65
+
+.. code-block:: Python
+
+    assert np.all(np.diff([R[i] for i in alkali]) > 0) and np.all(np.diff([R[i] for i in halide]) > 0)
+    np.testing.assert_allclose(sums, measured, rtol=0.05)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.223 seconds)
+   **Total running time of the script:** (0 minutes 0.334 seconds)
 
 
 .. _sphx_glr_download_api_gallery_crystal_lattice_energy_plot_03_shannon_ionic_radii.py:

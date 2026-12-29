@@ -92,7 +92,7 @@ Partial currents for alpha = 0.5 and the net current.
 
     net current at eta = 0: 0.0e+00 (partial currents +/- 1e-06)
 
-    <matplotlib.legend.Legend object at 0x7f2d925b3500>
+    <matplotlib.legend.Legend object at 0x7f3ae09d8bc0>
 
 
 
@@ -124,7 +124,7 @@ The transfer coefficient skews the curve toward one branch.
 High-overpotential limit: the Tafel form recovers eta from the full
 Butler-Volmer current with rapidly shrinking error.
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-67
+.. GENERATED FROM PYTHON SOURCE LINES 59-68
 
 .. code-block:: Python
 
@@ -136,6 +136,7 @@ Butler-Volmer current with rapidly shrinking error.
     ax = plot_tafel(i0=i0, eta_range=(-0.4, 0.4), alpha=alpha, n=n)
     plt.tight_layout()
     plt.show()
+
 
 
 
@@ -157,10 +158,36 @@ Butler-Volmer current with rapidly shrinking error.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 69-74
+
+Check
+-----
+The net current vanishes at eta = 0, is i0 f eta for small eta, is
+antisymmetric only for alpha = 1/2, and approaches the Tafel limit at
+large eta.
+
+.. GENERATED FROM PYTHON SOURCE LINES 74-81
+
+.. code-block:: Python
+
+    assert butler_volmer_current_density(i0, 0.0, alpha=alpha, n=n) == 0.0
+    np.testing.assert_allclose(butler_volmer_current_density(i0, 1e-4, alpha=alpha, n=n), i0 * f * 1e-4, rtol=1e-3)
+    np.testing.assert_allclose(i_net, -i_net[::-1], atol=1e-18)
+    i_03 = butler_volmer_current_density(i0, eta, alpha=0.3, n=n)
+    assert not np.allclose(i_03, -i_03[::-1])
+    i_full = butler_volmer_current_density(i0, 0.3, alpha=alpha, n=n)
+    assert abs(tafel_overpotential(i_full, i0, alpha=alpha, n=n) - 0.3) / 0.3 < 1e-3
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.202 seconds)
+   **Total running time of the script:** (0 minutes 0.278 seconds)
 
 
 .. _sphx_glr_download_api_gallery_electrochem_butler_volmer_plot_02_butler_volmer_equation.py:

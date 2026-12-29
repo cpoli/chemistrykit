@@ -49,3 +49,11 @@ ax2.set_ylabel(r"i ($\mu$A)")
 ax2.set_title("Cottrell plot")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# i = nFAC sqrt(D/(pi t)): i sqrt(t) is constant, and the Cottrell-plot slope
+# returns D.
+np.testing.assert_allclose(i_true * np.sqrt(t), n * FARADAY * A * C * np.sqrt(D_true / np.pi), rtol=1e-12)
+assert abs(D_fit - D_true) / D_true < 0.03

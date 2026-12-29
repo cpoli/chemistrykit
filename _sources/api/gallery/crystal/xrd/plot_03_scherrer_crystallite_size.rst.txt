@@ -29,31 +29,7 @@ inverts this: here, copper powder patterns are broadened for three
 crystallite sizes, and each size is recovered from the measured width of
 the (111) line.
 
-.. GENERATED FROM PYTHON SOURCE LINES 15-60
-
-
-
-.. image-sg:: /api/gallery/crystal/xrd/images/sphx_glr_plot_03_scherrer_crystallite_size_001.png
-   :alt: Cu powder pattern: smaller crystallites, broader lines
-   :srcset: /api/gallery/crystal/xrd/images/sphx_glr_plot_03_scherrer_crystallite_size_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    (111) line at 2theta = 43.35 deg
-    true size    5.0 nm: FWHM = 1.705 deg -> Scherrer size =    5.0 nm
-    true size   20.0 nm: FWHM = 0.425 deg -> Scherrer size =   20.1 nm
-    true size  100.0 nm: FWHM = 0.085 deg -> Scherrer size =  100.7 nm
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 15-61
 
 .. code-block:: Python
 
@@ -104,9 +80,51 @@ the (111) line.
     plt.show()
 
 
+
+
+.. image-sg:: /api/gallery/crystal/xrd/images/sphx_glr_plot_03_scherrer_crystallite_size_001.png
+   :alt: Cu powder pattern: smaller crystallites, broader lines
+   :srcset: /api/gallery/crystal/xrd/images/sphx_glr_plot_03_scherrer_crystallite_size_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    (111) line at 2theta = 43.35 deg
+    true size    5.0 nm: FWHM = 1.705 deg -> Scherrer size =    5.0 nm
+    true size   20.0 nm: FWHM = 0.425 deg -> Scherrer size =   20.1 nm
+    true size  100.0 nm: FWHM = 0.085 deg -> Scherrer size =  100.7 nm
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 62-66
+
+Check
+-----
+Scherrer: the line width is K lambda/(tau cos theta), so a width computed
+for a given size inverts back to that size exactly.
+
+.. GENERATED FROM PYTHON SOURCE LINES 66-69
+
+.. code-block:: Python
+
+    for size in (5.0, 20.0, 100.0):
+        width = np.degrees(K * wavelength_nm / (size * np.cos(np.radians(first.two_theta / 2.0))))
+        np.testing.assert_allclose(scherrer_crystallite_size(width, first.two_theta, wavelength_nm, shape_factor=K), size, rtol=1e-10)
+
+
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.162 seconds)
+   **Total running time of the script:** (0 minutes 0.227 seconds)
 
 
 .. _sphx_glr_download_api_gallery_crystal_xrd_plot_03_scherrer_crystallite_size.py:

@@ -86,7 +86,7 @@ the overpotential read to +/- 3 mV.
 The Tafel plot: a straight line whose extrapolation to eta = 0 gives
 log10(i0).
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-51
+.. GENERATED FROM PYTHON SOURCE LINES 39-52
 
 .. code-block:: Python
 
@@ -105,6 +105,7 @@ log10(i0).
 
 
 
+
 .. image-sg:: /api/gallery/electrochem/butler_volmer/images/sphx_glr_plot_01_tafel_001.png
    :alt: Tafel plot
    :srcset: /api/gallery/electrochem/butler_volmer/images/sphx_glr_plot_01_tafel_001.png
@@ -114,10 +115,31 @@ log10(i0).
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 53-57
+
+Check
+-----
+The Tafel slope is 2.303 RT/(alpha n F) = 118 mV/decade for alpha = 0.5;
+the fit recovers it, and extrapolating to eta = 0 recovers i0.
+
+.. GENERATED FROM PYTHON SOURCE LINES 57-60
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(b_true, 0.1183, rtol=2e-3)
+    assert abs(fit.tafel_slope - b_true) / b_true < 0.05
+    assert 0.5 < fit.exchange_current_density / i0_true < 2.0
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.093 seconds)
+   **Total running time of the script:** (0 minutes 0.131 seconds)
 
 
 .. _sphx_glr_download_api_gallery_electrochem_butler_volmer_plot_01_tafel.py:

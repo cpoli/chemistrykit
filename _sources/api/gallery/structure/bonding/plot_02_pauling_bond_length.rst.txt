@@ -99,7 +99,7 @@ only good to about 0.1 in bond order.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-57
+.. GENERATED FROM PYTHON SOURCE LINES 47-58
 
 .. code-block:: Python
 
@@ -116,6 +116,7 @@ only good to about 0.1 in bond order.
 
 
 
+
 .. image-sg:: /api/gallery/structure/bonding/images/sphx_glr_plot_02_pauling_bond_length_001.png
    :alt: Pauling bond-order/bond-length correlation
    :srcset: /api/gallery/structure/bonding/images/sphx_glr_plot_02_pauling_bond_length_001.png
@@ -125,10 +126,32 @@ only good to about 0.1 in bond order.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 59-63
+
+Check
+-----
+D(n) = D(1) - 0.71 log10 n inverts exactly; benzene's measured length
+reads as an order between 1.5 and 1.7, graphite's lower.
+
+.. GENERATED FROM PYTHON SOURCE LINES 63-67
+
+.. code-block:: Python
+
+    for n in (1.0, 1.5, 2.0, 3.0):
+        np.testing.assert_allclose(bond_order_from_length(D1, bond_length_from_order(D1, n)), n, rtol=1e-10)
+    np.testing.assert_allclose(bond_length_from_order(D1, 2.0), D1 - PAULING_C_C_CONSTANT * np.log10(2.0), rtol=1e-12)
+    assert 1.5 < estimated["benzene"] < 1.7 and estimated["graphite"] < estimated["benzene"]
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.083 seconds)
+   **Total running time of the script:** (0 minutes 0.116 seconds)
 
 
 .. _sphx_glr_download_api_gallery_structure_bonding_plot_02_pauling_bond_length.py:

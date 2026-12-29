@@ -65,7 +65,7 @@ plot of :math:`i` against :math:`t^{-1/2}`.
 Cottrell plot: i vs t^-1/2 is a line through the origin with slope
 nFAC sqrt(D/pi).
 
-.. GENERATED FROM PYTHON SOURCE LINES 32-52
+.. GENERATED FROM PYTHON SOURCE LINES 32-53
 
 .. code-block:: Python
 
@@ -92,6 +92,7 @@ nFAC sqrt(D/pi).
 
 
 
+
 .. image-sg:: /api/gallery/electrochem/voltammetry/images/sphx_glr_plot_01_cottrell_equation_001.png
    :alt: $t^{-1/2}$ decay after a potential step, Cottrell plot
    :srcset: /api/gallery/electrochem/voltammetry/images/sphx_glr_plot_01_cottrell_equation_001.png
@@ -107,10 +108,30 @@ nFAC sqrt(D/pi).
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 54-58
+
+Check
+-----
+i = nFAC sqrt(D/(pi t)): i sqrt(t) is constant, and the Cottrell-plot slope
+returns D.
+
+.. GENERATED FROM PYTHON SOURCE LINES 58-60
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(i_true * np.sqrt(t), n * FARADAY * A * C * np.sqrt(D_true / np.pi), rtol=1e-12)
+    assert abs(D_fit - D_true) / D_true < 0.03
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.211 seconds)
+   **Total running time of the script:** (0 minutes 0.257 seconds)
 
 
 .. _sphx_glr_download_api_gallery_electrochem_voltammetry_plot_01_cottrell_equation.py:

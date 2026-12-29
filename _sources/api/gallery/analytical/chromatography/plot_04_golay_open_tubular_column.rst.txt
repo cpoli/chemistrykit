@@ -70,7 +70,7 @@ height, and hence the many more plates a long capillary delivers.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-41
+.. GENERATED FROM PYTHON SOURCE LINES 34-42
 
 .. code-block:: Python
 
@@ -84,6 +84,7 @@ height, and hence the many more plates a long capillary delivers.
 
 
 
+
 .. image-sg:: /api/gallery/analytical/chromatography/images/sphx_glr_plot_04_golay_open_tubular_column_002.png
    :alt: plot 04 golay open tubular column
    :srcset: /api/gallery/analytical/chromatography/images/sphx_glr_plot_04_golay_open_tubular_column_002.png
@@ -93,10 +94,33 @@ height, and hence the many more plates a long capillary delivers.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 43-47
+
+Check
+-----
+Without the A term the capillary's H_min is 2 sqrt(BC), under a third of
+the packed column's, and its 30 m length gives many times more plates.
+
+.. GENERATED FROM PYTHON SOURCE LINES 47-52
+
+.. code-block:: Python
+
+    H_packed = minimum_plate_height(packed["A"], packed["B"], packed["C"])
+    H_cap = minimum_plate_height(capillary["A"], capillary["B"], capillary["C"])
+    np.testing.assert_allclose(H_cap, 2 * np.sqrt(capillary["B"] * capillary["C"]), rtol=1e-12)
+    assert H_cap < H_packed / 3
+    assert capillary["length_cm"] / H_cap > 10 * packed["length_cm"] / H_packed
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.069 seconds)
+   **Total running time of the script:** (0 minutes 0.095 seconds)
 
 
 .. _sphx_glr_download_api_gallery_analytical_chromatography_plot_04_golay_open_tubular_column.py:

@@ -44,3 +44,18 @@ axes[1].set_title("Reaction Gibbs energy vanishes at the minimum")
 fig.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The solver's equilibrium is the minimum of G(xi), where dG/dxi = 0, and
+# the endothermic dissociation advances further at higher T.
+extents = []
+for T in (280.0, 320.0, 360.0):
+    gf = [0.0, (dH - T * dS) / 2.0]
+    G = np.array([gibbs_energy_of_mixture([1 - x, 2 * x], gf, T) for x in xi])
+    res = solve_equilibrium_composition(("N2O4", "NO2"), [[-1.0], [2.0]], [1.0, 0.0], gf, T)
+    assert gibbs_energy_of_mixture(res.n, gf, T) <= G.min() + 1e-6
+    assert abs(xi[np.argmin(G)] - res.extents[0]) <= xi[1] - xi[0]
+    extents.append(res.extents[0])
+assert np.all(np.diff(extents) > 0)

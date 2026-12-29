@@ -70,7 +70,7 @@ overestimates the gel point; experiments fall between the two.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-59
+.. GENERATED FROM PYTHON SOURCE LINES 37-60
 
 .. code-block:: Python
 
@@ -99,6 +99,7 @@ overestimates the gel point; experiments fall between the two.
 
 
 
+
 .. image-sg:: /api/gallery/polymer/step_growth/images/sphx_glr_plot_02_flory_stockmayer_gelation_001.png
    :alt: A$_3$ self-condensation, Gel point vs. functionality
    :srcset: /api/gallery/polymer/step_growth/images/sphx_glr_plot_02_flory_stockmayer_gelation_001.png
@@ -108,10 +109,32 @@ overestimates the gel point; experiments fall between the two.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 61-65
+
+Check
+-----
+The gel point is p_c = 1/(f - 1) (Carothers' 2/f overestimates it); Xw
+diverges there while Xn stays finite, 4 for f = 3.
+
+.. GENERATED FROM PYTHON SOURCE LINES 65-69
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(flory_stockmayer_gel_point(fs), 1 / (fs - 1), rtol=1e-12)
+    assert np.all(carothers_gel_point(fs) > flory_stockmayer_gel_point(fs))
+    assert branching_weight_average_DP(pc - 1e-3, 3) > 100
+    np.testing.assert_allclose(branching_number_average_DP(pc, 3), 4.0, rtol=1e-6)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.232 seconds)
+   **Total running time of the script:** (0 minutes 0.323 seconds)
 
 
 .. _sphx_glr_download_api_gallery_polymer_step_growth_plot_02_flory_stockmayer_gelation.py:

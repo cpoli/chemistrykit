@@ -49,3 +49,13 @@ print(f"\nTotal S1 decay rate: {k_S1_total:.3f}")
 print(f"Fraction of excited S1 crossing to T1: {isc_fraction:.3f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The integrated populations match the closed forms and conserve the total;
+# a fraction kisc/(kf + kic + kisc) = 1/7 of S1 crosses to T1.
+assert max_error < 1e-8
+total = result.concentration("S1") + result.concentration("T1") + result.concentration("S0")
+np.testing.assert_allclose(total, S1_0, rtol=1e-10)
+np.testing.assert_allclose(isc_fraction, 1 / 7, rtol=1e-12)

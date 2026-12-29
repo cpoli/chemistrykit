@@ -88,7 +88,7 @@ macromolecule.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-58
+.. GENERATED FROM PYTHON SOURCE LINES 42-59
 
 .. code-block:: Python
 
@@ -111,6 +111,7 @@ macromolecule.
 
 
 
+
 .. image-sg:: /api/gallery/polymer/solution_properties/images/sphx_glr_plot_01_staudinger_viscosity_law_001.png
    :alt: Staudinger's rule: $\eta_{sp}/c = K_m M$, Dilution test: real molecules keep their size
    :srcset: /api/gallery/polymer/solution_properties/images/sphx_glr_plot_01_staudinger_viscosity_law_001.png
@@ -120,10 +121,31 @@ macromolecule.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 60-64
+
+Check
+-----
+A covalent macromolecule has eta_sp/c = Km M at every dilution; a
+dissociating aggregate's eta_sp/c falls as the solution is diluted.
+
+.. GENERATED FROM PYTHON SOURCE LINES 64-67
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(eta_macro, Km * 1e5, rtol=1e-12)
+    assert np.all(np.diff(eta_colloid) > 0)
+    np.testing.assert_allclose(staudinger_specific_viscosity(1.0, M, Km), Km * M, rtol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.309 seconds)
+   **Total running time of the script:** (0 minutes 0.341 seconds)
 
 
 .. _sphx_glr_download_api_gallery_polymer_solution_properties_plot_01_staudinger_viscosity_law.py:

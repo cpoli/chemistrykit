@@ -86,7 +86,7 @@ distant CH (X). Its AB part is no longer two simple doublets of doublets.
 
 The exact diagonalization reproduces the closed-form AB quartet:
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-62
+.. GENERATED FROM PYTHON SOURCE LINES 54-63
 
 .. code-block:: Python
 
@@ -102,6 +102,7 @@ The exact diagonalization reproduces the closed-form AB quartet:
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -113,10 +114,31 @@ The exact diagonalization reproduces the closed-form AB quartet:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 64-68
+
+Check
+-----
+Diagonalizing the spin Hamiltonian reproduces the closed-form AB quartet;
+the ABX transitions keep the total intensity n 2^(n-1) = 12 of three spins.
+
+.. GENERATED FROM PYTHON SOURCE LINES 68-71
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(np.sort(s.positions), np.sort(q.positions), atol=1e-10)
+    np.testing.assert_allclose(s.intensities[np.argsort(s.positions)], q.intensities[np.argsort(q.positions)], rtol=1e-8)
+    np.testing.assert_allclose(abx.intensities.sum(), 12.0, rtol=1e-8)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.122 seconds)
+   **Total running time of the script:** (0 minutes 0.166 seconds)
 
 
 .. _sphx_glr_download_api_gallery_spectro_nmr_plot_05_abx_second_order_spectra.py:

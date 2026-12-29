@@ -85,7 +85,7 @@ the dissimilarity of the metals is what matters.
 
 Stacking N identical pairs in series multiplies the voltage by N.
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-47
+.. GENERATED FROM PYTHON SOURCE LINES 37-48
 
 .. code-block:: Python
 
@@ -102,6 +102,7 @@ Stacking N identical pairs in series multiplies the voltage by N.
 
 
 
+
 .. image-sg:: /api/gallery/electrochem/battery/images/sphx_glr_plot_02_voltaic_pile_001.png
    :alt: Volta's pile: series stacking of two-metal cells
    :srcset: /api/gallery/electrochem/battery/images/sphx_glr_plot_02_voltaic_pile_001.png
@@ -111,10 +112,31 @@ Stacking N identical pairs in series multiplies the voltage by N.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 49-53
+
+Check
+-----
+E = E(cathode) - E(anode): 0.80 + 0.76 = 1.56 V for Zn | Ag, 1.10 V for
+Zn | Cu, and zero for two identical metals; N pairs give N times that.
+
+.. GENERATED FROM PYTHON SOURCE LINES 53-56
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(pairs["Zn | Ag (Volta)"], 1.56, atol=0.005)
+    np.testing.assert_allclose(pairs["Zn | Cu"], 1.10, atol=0.005)
+    assert pairs["Zn | Zn"] == 0.0
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.081 seconds)
+   **Total running time of the script:** (0 minutes 0.124 seconds)
 
 
 .. _sphx_glr_download_api_gallery_electrochem_battery_plot_02_voltaic_pile.py:

@@ -67,3 +67,11 @@ ax.set_ylabel("oxidation state of O")
 ax.set_title("Kossel's ionic limit: oxygen from -2 to +2")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Oxygen's formal charge is 0 in all four molecules, while its oxidation
+# state runs -2, -1, 0, +2 with its partner's electronegativity.
+assert all(s.formal_charges()[i] == 0 for s, i in oxygen_compounds.values())
+assert sum(ionic["CaO"].oxidation_states().values()) == 0

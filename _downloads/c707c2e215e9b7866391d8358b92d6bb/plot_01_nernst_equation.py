@@ -39,3 +39,12 @@ ax2.set_ylabel("E (mV)")
 ax2.set_title("Concentration cell: about 59 mV per decade (n = 1)")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# E = E0 at Q = 1, and every decade of Q moves E by 2.303 RT/(nF):
+# 29.6 mV for n = 2, 59.2 mV for the n = 1 concentration cell.
+np.testing.assert_allclose(nernst_potential(E_standard, n, Q=1.0), E_standard, rtol=1e-12)
+np.testing.assert_allclose(nernst_potential(E_standard, n, 1.0) - nernst_potential(E_standard, n, 10.0), 0.02958, rtol=2e-3)
+np.testing.assert_allclose(E_conc, 0.05916 * np.log10(ratios), rtol=2e-3)

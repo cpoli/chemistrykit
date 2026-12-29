@@ -86,7 +86,7 @@ Ideal (k=1) vs. real (k=1.2) Peukert-law effective capacity vs. rate.
 Discharge curves at a few different constant currents, all from the
 same Peukert capacity constant.
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-49
+.. GENERATED FROM PYTHON SOURCE LINES 41-50
 
 .. code-block:: Python
 
@@ -101,6 +101,7 @@ same Peukert capacity constant.
 
 
 
+
 .. image-sg:: /api/gallery/electrochem/battery/images/sphx_glr_plot_01_discharge_curves_002.png
    :alt: Constant-current discharge curve
    :srcset: /api/gallery/electrochem/battery/images/sphx_glr_plot_01_discharge_curves_002.png
@@ -110,10 +111,31 @@ same Peukert capacity constant.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 51-55
+
+Check
+-----
+Peukert's law: delivered capacity is independent of current for k = 1 and
+falls as I^(1-k) otherwise, a log-log slope of -0.2 for k = 1.2.
+
+.. GENERATED FROM PYTHON SOURCE LINES 55-58
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(C_eff_ideal, C_p, rtol=1e-12)
+    assert np.all(np.diff(C_eff_real) < 0)
+    np.testing.assert_allclose(np.polyfit(np.log(currents), np.log(C_eff_real), 1)[0], 1.0 - 1.2, rtol=1e-8)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.179 seconds)
+   **Total running time of the script:** (0 minutes 0.251 seconds)
 
 
 .. _sphx_glr_download_api_gallery_electrochem_battery_plot_01_discharge_curves.py:

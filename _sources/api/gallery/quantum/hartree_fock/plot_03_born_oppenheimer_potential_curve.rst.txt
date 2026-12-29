@@ -81,7 +81,7 @@ D2+ share the same curve but have different zero-point energies.
 Fit a parabola to U(R) near its minimum for the force constant, then
 solve the nuclear problem (harmonic approximation) for two isotopologues.
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-79
+.. GENERATED FROM PYTHON SOURCE LINES 49-80
 
 .. code-block:: Python
 
@@ -118,6 +118,7 @@ solve the nuclear problem (harmonic approximation) for two isotopologues.
 
 
 
+
 .. image-sg:: /api/gallery/quantum/hartree_fock/images/sphx_glr_plot_03_born_oppenheimer_potential_curve_002.png
    :alt: One electronic curve, isotope-dependent nuclear levels
    :srcset: /api/gallery/quantum/hartree_fock/images/sphx_glr_plot_03_born_oppenheimer_potential_curve_002.png
@@ -135,10 +136,32 @@ solve the nuclear problem (harmonic approximation) for two isotopologues.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 81-85
+
+Check
+-----
+U(R) has a bound minimum, and the two isotopologues share it: their
+zero-point energies differ only by sqrt(mu_D2+/mu_H2+).
+
+.. GENERATED FROM PYTHON SOURCE LINES 85-89
+
+.. code-block:: Python
+
+    assert 0 < i_min < len(R) - 1 and total[i_min] < total[-1]
+    zpe_ratio = np.sqrt((deuteron_mass / 2.0) / (PROTON_MASS / 2.0))
+    np.testing.assert_allclose(zpe_ratio, 1.4134, rtol=1e-3)
+    assert 80e-12 < R_e < 160e-12 and k > 0
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.482 seconds)
+   **Total running time of the script:** (0 minutes 0.726 seconds)
 
 
 .. _sphx_glr_download_api_gallery_quantum_hartree_fock_plot_03_born_oppenheimer_potential_curve.py:

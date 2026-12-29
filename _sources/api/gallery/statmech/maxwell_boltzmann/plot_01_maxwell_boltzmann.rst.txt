@@ -26,13 +26,14 @@ temperatures, with the most-probable, mean, and rms speeds marked --
 their ratios are a fixed, temperature-independent property of the
 distribution's shape.
 
-.. GENERATED FROM PYTHON SOURCE LINES 12-32
+.. GENERATED FROM PYTHON SOURCE LINES 12-33
 
 .. code-block:: Python
 
     import matplotlib.pyplot as plt
     import numpy as np
 
+    from chemistrykit.constants import K_B
     from chemistrykit.statmech import MaxwellBoltzmannSpeedDistribution
 
     mass = 6.63e-26  # argon-like, kg
@@ -62,13 +63,13 @@ distribution's shape.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-36
+.. GENERATED FROM PYTHON SOURCE LINES 34-37
 
 The three characteristic speeds stand in a fixed ratio, independent of
 temperature or mass -- a purely geometric property of the
 distribution's shape:
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-43
+.. GENERATED FROM PYTHON SOURCE LINES 37-45
 
 .. code-block:: Python
 
@@ -83,6 +84,7 @@ distribution's shape:
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -93,10 +95,32 @@ distribution's shape:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 46-50
+
+Check
+-----
+v_p : v_bar : v_rms = sqrt(2) : sqrt(8/pi) : sqrt(3) in units of
+sqrt(kT/m), and the speed pdf is normalized.
+
+.. GENERATED FROM PYTHON SOURCE LINES 50-54
+
+.. code-block:: Python
+
+    unit = np.sqrt(K_B * 298.15 / mass)
+    np.testing.assert_allclose([vp, vbar, vrms], np.array([np.sqrt(2.0), np.sqrt(8.0 / np.pi), np.sqrt(3.0)]) * unit, rtol=1e-10)
+    v_wide = np.linspace(0.0, 10.0 * vp, 20001)
+    np.testing.assert_allclose(np.trapezoid(dist.pdf(v_wide), v_wide), 1.0, rtol=1e-6)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.096 seconds)
+   **Total running time of the script:** (0 minutes 0.124 seconds)
 
 
 .. _sphx_glr_download_api_gallery_statmech_maxwell_boltzmann_plot_01_maxwell_boltzmann.py:

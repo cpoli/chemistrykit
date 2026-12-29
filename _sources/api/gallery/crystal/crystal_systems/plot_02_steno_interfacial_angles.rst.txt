@@ -102,7 +102,7 @@ interfacial angle unchanged:
 A regular and a distorted cuboctahedron-like cross section (the {100}
 and {110} faces cut in the (001) plane): same angles, different shapes.
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-62
+.. GENERATED FROM PYTHON SOURCE LINES 44-63
 
 .. code-block:: Python
 
@@ -127,6 +127,7 @@ and {110} faces cut in the (001) plane): same angles, different shapes.
 
 
 
+
 .. image-sg:: /api/gallery/crystal/crystal_systems/images/sphx_glr_plot_02_steno_interfacial_angles_001.png
    :alt: regular crystal: every interior angle = 135 deg, distorted crystal: every interior angle = 135 deg
    :srcset: /api/gallery/crystal/crystal_systems/images/sphx_glr_plot_02_steno_interfacial_angles_001.png
@@ -136,10 +137,30 @@ and {110} faces cut in the (001) plane): same angles, different shapes.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 64-68
+
+Check
+-----
+The cubic interfacial angles are fixed: 90, 54.74, 70.53, 45 and 35.26
+degrees, whatever the face sizes.
+
+.. GENERATED FROM PYTHON SOURCE LINES 68-70
+
+.. code-block:: Python
+
+    angles = [interplanar_angle_cubic(h1, h2) for h1, h2, _ in pairs]
+    np.testing.assert_allclose(angles, [90.0, 54.7356, 70.5288, 45.0, 35.2644], atol=1e-4)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.116 seconds)
+   **Total running time of the script:** (0 minutes 0.164 seconds)
 
 
 .. _sphx_glr_download_api_gallery_crystal_crystal_systems_plot_02_steno_interfacial_angles.py:

@@ -33,11 +33,12 @@ degenerate pair. :func:`~chemistrykit.quantum.systems.huckel.is_aromatic_by_huck
 checks the rule against the *computed* degeneracies, not only by counting
 electrons.
 
-.. GENERATED FROM PYTHON SOURCE LINES 19-37
+.. GENERATED FROM PYTHON SOURCE LINES 19-38
 
 .. code-block:: Python
 
     import matplotlib.pyplot as plt
+    import numpy as np
 
     from chemistrykit.quantum.systems.huckel import HuckelSystem, is_aromatic_by_huckel_rule
     from chemistrykit.quantum.visualizers.quantum_plots import plot_huckel_levels
@@ -67,14 +68,14 @@ electrons.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-42
+.. GENERATED FROM PYTHON SOURCE LINES 39-43
 
 The same test applied to a family of rings and ring ions. The cyclopropenyl
 cation (2 electrons), cyclopentadienyl anion (6) and tropylium cation (6)
 are all 4n+2 and closed shell; cyclobutadiene and cyclooctatetraene (4n)
 are not.
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-69
+.. GENERATED FROM PYTHON SOURCE LINES 43-71
 
 .. code-block:: Python
 
@@ -108,6 +109,7 @@ are not.
 
 
 
+
 .. image-sg:: /api/gallery/quantum/huckel/images/sphx_glr_plot_01_huckel_aromaticity_rule_002.png
    :alt: Huckel 4n+2 rule: green = aromatic (closed-shell 4n+2 ring)
    :srcset: /api/gallery/quantum/huckel/images/sphx_glr_plot_01_huckel_aromaticity_rule_002.png
@@ -129,10 +131,30 @@ are not.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 72-76
+
+Check
+-----
+Only the closed-shell 4n+2 rings are aromatic; benzene's levels are
+alpha + 2beta, alpha + beta (x2), alpha - beta (x2), alpha - 2beta.
+
+.. GENERATED FROM PYTHON SOURCE LINES 76-78
+
+.. code-block:: Python
+
+    assert verdicts == [True, False, True, True, True, False, True]
+    np.testing.assert_allclose(np.sort(benzene.solve().energies), [-2, -1, -1, 1, 1, 2], atol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.253 seconds)
+   **Total running time of the script:** (0 minutes 0.424 seconds)
 
 
 .. _sphx_glr_download_api_gallery_quantum_huckel_plot_01_huckel_aromaticity_rule.py:

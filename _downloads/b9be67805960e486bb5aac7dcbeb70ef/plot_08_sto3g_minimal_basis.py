@@ -60,3 +60,13 @@ for name, rhf, reference in (("H2", RestrictedHartreeFock.h2(), -1.1167), ("HeH+
     print(f"{name:5s} STO-3G RHF energy: {rhf.scf().total_energy / HARTREE_ENERGY:.4f} hartree (Szabo & Ostlund: {reference})")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The STO-3G contraction carries the same norm as the Slater orbital on this
+# grid, and reproduces Szabo & Ostlund's RHF energies: H2 -1.1167 and HeH+
+# -2.8607 hartree.
+np.testing.assert_allclose(np.trapezoid(r**2 * sto3g**2, r), np.trapezoid(r**2 * slater**2, r), rtol=1e-3)
+np.testing.assert_allclose(RestrictedHartreeFock.h2().scf().total_energy / HARTREE_ENERGY, -1.1167, atol=1e-4)
+np.testing.assert_allclose(RestrictedHartreeFock.heh_plus().scf().total_energy / HARTREE_ENERGY, -2.8607, atol=1e-4)

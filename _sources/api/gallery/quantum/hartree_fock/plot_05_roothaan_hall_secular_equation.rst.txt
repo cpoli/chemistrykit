@@ -153,7 +153,7 @@ cannot polarize along the bond, so it stops a little short.
 The matrices themselves for the smallest basis: the off-diagonal overlap
 is what turns the ordinary eigenproblem into a generalized one.
 
-.. GENERATED FROM PYTHON SOURCE LINES 85-98
+.. GENERATED FROM PYTHON SOURCE LINES 85-99
 
 .. code-block:: Python
 
@@ -173,6 +173,7 @@ is what turns the ordinary eigenproblem into a generalized one.
 
 
 
+
 .. image-sg:: /api/gallery/quantum/hartree_fock/images/sphx_glr_plot_05_roothaan_hall_secular_equation_002.png
    :alt: H (hartree), S
    :srcset: /api/gallery/quantum/hartree_fock/images/sphx_glr_plot_05_roothaan_hall_secular_equation_002.png
@@ -182,10 +183,33 @@ is what turns the ordinary eigenproblem into a generalized one.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 100-105
+
+Check
+-----
+HC = SCE gives the same levels as the Lowdin-orthogonalized problem, with
+C^T S C = I; enlarging a nested basis lowers the energy, never below the
+exact -0.6026 hartree.
+
+.. GENERATED FROM PYTHON SOURCE LINES 105-109
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(E_with_S, E_lowdin, rtol=1e-10)
+    np.testing.assert_allclose(C.T @ S @ C, np.eye(2), atol=1e-10)
+    assert np.all(np.diff(energies) <= 1e-10)
+    assert -0.6026 < energies[-1] < -0.59
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.318 seconds)
+   **Total running time of the script:** (0 minutes 0.597 seconds)
 
 
 .. _sphx_glr_download_api_gallery_quantum_hartree_fock_plot_05_roothaan_hall_secular_equation.py:

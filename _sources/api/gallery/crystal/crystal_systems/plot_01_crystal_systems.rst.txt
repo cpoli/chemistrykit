@@ -115,7 +115,7 @@ a*b*c -- the general formula's simplest special case:
 The hexagonal shortcut (sqrt(3)/2 * a^2 * c) matches the general
 formula too, for quartz's hexagonal cell:
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-52
+.. GENERATED FROM PYTHON SOURCE LINES 47-53
 
 .. code-block:: Python
 
@@ -124,6 +124,7 @@ formula too, for quartz's hexagonal cell:
     V_shortcut = (np.sqrt(3.0) / 2.0) * a**2 * c
     print(f"Quartz:  general formula = {V_general:.4f}, hexagonal shortcut = {V_shortcut:.4f}")
     assert np.isclose(V_general, V_shortcut)
+
 
 
 
@@ -137,10 +138,30 @@ formula too, for quartz's hexagonal cell:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 54-57
+
+Check
+-----
+The cell constants sort the six minerals into six crystal systems.
+
+.. GENERATED FROM PYTHON SOURCE LINES 57-60
+
+.. code-block:: Python
+
+    expected = ["cubic", "tetragonal", "hexagonal", "trigonal", "monoclinic", "triclinic"]
+    assert [classify_crystal_system(*cell) for cell in cells.values()] == expected
+    np.testing.assert_allclose(unit_cell_volume(*cells["NaCl (rock salt)"]), 5.640**3, rtol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.002 seconds)
+   **Total running time of the script:** (0 minutes 0.003 seconds)
 
 
 .. _sphx_glr_download_api_gallery_crystal_crystal_systems_plot_01_crystal_systems.py:

@@ -68,3 +68,11 @@ print(f"  forward Euler: {e_euler[-1] - e_euler[0]:+.4f}")
 print(f"  Verlet:        {e_verlet[-1] - e_verlet[0]:+.4f} (max excursion {np.max(np.abs(e_verlet - e_verlet[0])):.4f})")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Forward Euler drifts steadily upward in energy; time-reversible Verlet
+# only jitters about the starting value.
+assert e_euler[-1] - e_euler[0] > 10 * np.max(np.abs(e_verlet - e_verlet[0]))
+assert np.max(np.abs(e_verlet - e_verlet[0])) < 0.01

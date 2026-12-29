@@ -72,7 +72,7 @@ Same lamp, same exposure, same quantum yield: a weakly absorbing sample
 the absorbed photons; a sample that absorbs nothing (A = 0) forms
 nothing, however bright the lamp.
 
-.. GENERATED FROM PYTHON SOURCE LINES 40-46
+.. GENERATED FROM PYTHON SOURCE LINES 40-47
 
 .. code-block:: Python
 
@@ -82,6 +82,7 @@ nothing, however bright the lamp.
         print(f"A = {A:4.2f}: absorbed fraction = {1 - 10**-A:.3f}, product formed = {n_product:.2e} mol")
 
     plt.show()
+
 
 
 
@@ -97,10 +98,30 @@ nothing, however bright the lamp.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 48-51
+
+Check
+-----
+Only absorbed light acts: I_abs = I0(1 - 10^-A), zero for A = 0.
+
+.. GENERATED FROM PYTHON SOURCE LINES 51-54
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(I_abs, I0 * (1 - 10**-absorbance), rtol=1e-12)
+    assert photons_absorbed(I0, 0.0) == 0.0
+    np.testing.assert_allclose(photons_absorbed(I0, 1.0) / photons_absorbed(I0, 0.05), 0.9 / (1 - 10**-0.05), rtol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.152 seconds)
+   **Total running time of the script:** (0 minutes 0.218 seconds)
 
 
 .. _sphx_glr_download_api_gallery_photochem_quantum_yield_plot_01_grotthuss_draper_absorbed_light.py:

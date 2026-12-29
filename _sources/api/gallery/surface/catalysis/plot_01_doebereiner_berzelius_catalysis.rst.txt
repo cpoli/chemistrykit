@@ -33,13 +33,14 @@ the :func:`~chemistrykit.surface.systems.catalysis.turnover_number` keeps
 growing while the amount of platinum stays exactly the same. The
 catalyst is used again and again, never used up.
 
-.. GENERATED FROM PYTHON SOURCE LINES 19-30
+.. GENERATED FROM PYTHON SOURCE LINES 19-31
 
 .. code-block:: Python
 
     import matplotlib.pyplot as plt
     import numpy as np
 
+    from chemistrykit.constants import R
     from chemistrykit.surface.systems.catalysis import compare_catalyzed_rate, turnover_number
 
     T = 293.15  # room temperature, K
@@ -63,14 +64,14 @@ catalyst is used again and again, never used up.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 31-35
+.. GENERATED FROM PYTHON SOURCE LINES 32-36
 
 A batch of hydrogen (first order in H2 for simplicity) over a fixed
 amount of platinum. The platinum is *not* a reactant: its amount stays
 constant, while the number of H2 molecules each Pt site has converted
 (the turnover number) keeps rising.
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-44
+.. GENERATED FROM PYTHON SOURCE LINES 36-45
 
 .. code-block:: Python
 
@@ -98,7 +99,7 @@ constant, while the number of H2 molecules each Pt site has converted
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-64
+.. GENERATED FROM PYTHON SOURCE LINES 46-66
 
 .. code-block:: Python
 
@@ -124,6 +125,7 @@ constant, while the number of H2 molecules each Pt site has converted
 
 
 
+
 .. image-sg:: /api/gallery/surface/catalysis/images/sphx_glr_plot_01_doebereiner_berzelius_catalysis_001.png
    :alt: Doebereiner: H$_2$ + O$_2$ at room temperature, Berzelius: the catalyst is not consumed
    :srcset: /api/gallery/surface/catalysis/images/sphx_glr_plot_01_doebereiner_berzelius_catalysis_001.png
@@ -133,10 +135,31 @@ constant, while the number of H2 molecules each Pt site has converted
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 67-71
+
+Check
+-----
+The catalyst multiplies k by (A_c/A_u) e^((Ea_u - Ea_c)/RT), and the same
+1 umol of Pt turns over ~10^4 times while the H2 is used up.
+
+.. GENERATED FROM PYTHON SOURCE LINES 71-74
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(comparison.rate_enhancement, 1e9 / 1e11 * np.exp((170e3 - 60e3) / (R * T)), rtol=1e-10)
+    np.testing.assert_allclose(ton[-1], n_H2_0 / n_Pt * (1 - np.exp(-5.0)), rtol=1e-10)
+    assert n_H2_uncat[-1] / n_H2_0 > 0.999
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.315 seconds)
+   **Total running time of the script:** (0 minutes 0.462 seconds)
 
 
 .. _sphx_glr_download_api_gallery_surface_catalysis_plot_01_doebereiner_berzelius_catalysis.py:

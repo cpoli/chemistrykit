@@ -35,7 +35,7 @@ In NaCl, the classic Schottky-dominated solid, :math:`\Delta H_S\approx2.3` eV.
     import matplotlib.pyplot as plt
     import numpy as np
 
-    from chemistrykit.constants import ELEMENTARY_CHARGE
+    from chemistrykit.constants import ELEMENTARY_CHARGE, K_B
     from chemistrykit.crystal.systems.defects import schottky_defect_concentration
     from chemistrykit.crystal.visualizers.crystal_plots import plot_defect_concentration_vs_temperature
 
@@ -91,7 +91,7 @@ magnitude from room temperature to the melting point:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-46
+.. GENERATED FROM PYTHON SOURCE LINES 39-47
 
 .. code-block:: Python
 
@@ -105,6 +105,7 @@ magnitude from room temperature to the melting point:
 
 
 
+
 .. image-sg:: /api/gallery/crystal/defects/images/sphx_glr_plot_02_schottky_defects_001.png
    :alt: Schottky vacancy pairs in NaCl
    :srcset: /api/gallery/crystal/defects/images/sphx_glr_plot_02_schottky_defects_001.png
@@ -114,10 +115,31 @@ magnitude from room temperature to the melting point:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 48-52
+
+Check
+-----
+n_S = N exp(-dH_S/(2 k_B T)): an Arrhenius growth of many orders of
+magnitude from 300 K to the melting point.
+
+.. GENERATED FROM PYTHON SOURCE LINES 52-55
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(n_300, N * np.exp(-dh / (2.0 * K_B * 300.0)), rtol=1e-10)
+    np.testing.assert_allclose(n_1070 / n_300, np.exp(dh / (2.0 * K_B) * (1 / 300.0 - 1 / 1070.0)), rtol=1e-10)
+    assert n_1070 / n_300 > 1e10
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.142 seconds)
+   **Total running time of the script:** (0 minutes 0.205 seconds)
 
 
 .. _sphx_glr_download_api_gallery_crystal_defects_plot_02_schottky_defects.py:

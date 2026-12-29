@@ -92,7 +92,7 @@ The pi bond order adds to the one sigma bond, so benzene's total C-C
 bond order is :math:`1 + 2/3 = 5/3` for every ring bond. Bars show the
 pi order bond by bond:
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-67
+.. GENERATED FROM PYTHON SOURCE LINES 56-68
 
 .. code-block:: Python
 
@@ -110,6 +110,7 @@ pi order bond by bond:
 
 
 
+
 .. image-sg:: /api/gallery/structure/bonding/images/sphx_glr_plot_01_coulson_bond_order_001.png
    :alt: Coulson bond orders from Huckel orbitals (dashed: a full double bond), ethene, butadiene, hexatriene, benzene
    :srcset: /api/gallery/structure/bonding/images/sphx_glr_plot_01_coulson_bond_order_001.png
@@ -119,10 +120,32 @@ pi order bond by bond:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 69-73
+
+Check
+-----
+Ethene's pi bond order is 1, polyene bonds alternate long-short, and every
+benzene bond has the same total order 1 + 2/3.
+
+.. GENERATED FROM PYTHON SOURCE LINES 73-77
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(orders["ethene"], [1.0], atol=1e-12)
+    p = orders["hexatriene"]
+    assert p[0] > p[1] < p[2] > p[3] < p[4]
+    np.testing.assert_allclose(1 + np.array(orders["benzene"]), 5 / 3, atol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.164 seconds)
+   **Total running time of the script:** (0 minutes 0.233 seconds)
 
 
 .. _sphx_glr_download_api_gallery_structure_bonding_plot_01_coulson_bond_order.py:

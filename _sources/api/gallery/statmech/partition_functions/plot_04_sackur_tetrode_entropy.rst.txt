@@ -75,7 +75,7 @@ Table 13.1 lists argon at about 154.8 J/(mol K)), and its
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-64
+.. GENERATED FROM PYTHON SOURCE LINES 41-65
 
 .. code-block:: Python
 
@@ -105,6 +105,7 @@ Table 13.1 lists argon at about 154.8 J/(mol K)), and its
 
 
 
+
 .. image-sg:: /api/gallery/statmech/partition_functions/images/sphx_glr_plot_04_sackur_tetrode_entropy_001.png
    :alt: Noble-gas entropies: slope $\frac{3}{2}R$ per $\ln m$, Temperature dependence
    :srcset: /api/gallery/statmech/partition_functions/images/sphx_glr_plot_04_sackur_tetrode_entropy_001.png
@@ -114,10 +115,32 @@ Table 13.1 lists argon at about 154.8 J/(mol K)), and its
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 66-71
+
+Check
+-----
+Sackur-Tetrode matches the tabulated noble-gas entropies to 0.1 J/(mol K)
+(they have no rotation or vibration); S grows by 3/2 R ln m with mass and
+by 5/2 R ln T at constant P.
+
+.. GENERATED FROM PYTHON SOURCE LINES 71-74
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(S_st, S_exp, atol=0.1)
+    np.testing.assert_allclose(S_st - S_st[0], 1.5 * R * np.log(masses / masses[0]), rtol=1e-10)
+    np.testing.assert_allclose(S_T, S_T[0] + 2.5 * R * np.log(T / T[0]), rtol=1e-10)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.350 seconds)
+   **Total running time of the script:** (0 minutes 0.450 seconds)
 
 
 .. _sphx_glr_download_api_gallery_statmech_partition_functions_plot_04_sackur_tetrode_entropy.py:

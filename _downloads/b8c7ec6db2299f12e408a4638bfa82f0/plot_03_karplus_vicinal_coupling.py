@@ -56,3 +56,11 @@ ax2.set_title("Doublet splitting reports the dihedral angle")
 ax2.legend()
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# 3J is largest for anti protons, small for gauche, and has its minimum
+# near 90 degrees.
+assert j_ax_ax > 2 * j_ax_eq > 0
+assert 80.0 <= phi[np.argmin(j_1959)] <= 100.0

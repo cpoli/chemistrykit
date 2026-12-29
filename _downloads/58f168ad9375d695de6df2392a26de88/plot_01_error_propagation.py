@@ -12,6 +12,8 @@ simple closed form is at hand.
 """
 
 # %%
+import math
+
 from chemistrykit.analytical.systems.uncertainty import (
     propagate_power,
     propagate_product,
@@ -59,3 +61,15 @@ def molarity_func(m, mw, v):
 sigma_molarity_numeric = propagate_uncertainty(molarity_func, [mass, molar_mass, volume], [sigma_mass, sigma_molar_mass, sigma_volume_L])
 print(f"\nMolarity uncertainty (closed form):  {sigma_molarity:.6f}")
 print(f"Molarity uncertainty (general/numeric): {sigma_molarity_numeric:.6f}")
+
+# %%
+# Check
+# -----
+# Sums add absolute uncertainties in quadrature, products add relative
+# ones, a cube triples the relative uncertainty, and the numerical
+# propagation agrees with the closed form.
+assert math.isclose(sigma_volume, math.sqrt(2) * sigma_reading, rel_tol=1e-12)
+rel = math.sqrt((sigma_mass / mass) ** 2 + (sigma_molar_mass / molar_mass) ** 2 + (sigma_volume_L / volume) ** 2)
+assert math.isclose(sigma_molarity, molarity * rel, rel_tol=1e-10)
+assert math.isclose(sigma_V / V, 3 * sigma_L / L, rel_tol=1e-12)
+assert math.isclose(sigma_molarity_numeric, sigma_molarity, rel_tol=1e-4)

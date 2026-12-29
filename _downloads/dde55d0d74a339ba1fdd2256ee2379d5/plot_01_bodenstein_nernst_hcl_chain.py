@@ -53,3 +53,12 @@ ax2.set_title(r"Chain quantum yield scales as $I_{abs}^{-1/2}$")
 fig2.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# After the induction period the chain gives hundreds of HCl per photon,
+# Phi = 2 k2 [H2]/sqrt(kt I_abs), scaling as I_abs^(-1/2).
+np.testing.assert_allclose(phi_numeric[-1], phi_steady[-1], rtol=0.05)
+assert phi_numeric[-1] > 100
+np.testing.assert_allclose(np.polyfit(np.log(I), np.log(chain_quantum_yield(k2, kt, 1.0, I)), 1)[0], -0.5, rtol=1e-10)

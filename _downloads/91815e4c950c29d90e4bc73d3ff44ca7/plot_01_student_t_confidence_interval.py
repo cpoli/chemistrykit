@@ -59,3 +59,14 @@ axes[1].set_title("t approaches 1.96 only for large n")
 axes[1].legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# t(2 dof, 95%) = 4.303 makes the triplicate interval cover the true value
+# 95% of the time; the naive z = 1.96 interval covers far less; t -> 1.96
+# as n grows.
+np.testing.assert_allclose(t_confidence_interval([50.21, 49.83, 50.36]).t_critical, 4.303, atol=1e-3)
+assert abs(t_hits / trials - 0.95) < 0.015
+assert z_hits / trials < 0.85
+assert t_vals[-1] < 2.05 and np.all(np.diff(t_vals) < 0)

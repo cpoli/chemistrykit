@@ -75,7 +75,7 @@ mixture.
 Designing a 0.20 M acetate buffer at pH 5.00, and plotting the required
 composition for every target pH:
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-60
+.. GENERATED FROM PYTHON SOURCE LINES 43-61
 
 .. code-block:: Python
 
@@ -99,6 +99,7 @@ composition for every target pH:
 
 
 
+
 .. image-sg:: /api/gallery/solutions/acid_base/images/sphx_glr_plot_04_henderson_hasselbalch_buffer_002.png
    :alt: Buffer composition from Henderson-Hasselbalch
    :srcset: /api/gallery/solutions/acid_base/images/sphx_glr_plot_04_henderson_hasselbalch_buffer_002.png
@@ -114,10 +115,33 @@ composition for every target pH:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 62-66
+
+Check
+-----
+pH = pKa + log([A-]/[HA]); the pH 5.00 buffer needs [A-]/[HA] = 10^0.24,
+and the base fraction is 1/2 at pH = pKa.
+
+.. GENERATED FROM PYTHON SOURCE LINES 66-71
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(pH_hh, pKa + np.log10(ratios), rtol=1e-12)
+    np.testing.assert_allclose(buf.base_conc / buf.acid_conc, 10 ** (5.0 - pKa), rtol=1e-10)
+    np.testing.assert_allclose(buf.acid_conc + buf.base_conc, 0.20, rtol=1e-12)
+    np.testing.assert_allclose(buf.pH(), 5.0, atol=1e-10)
+    np.testing.assert_allclose(np.interp(pKa, pH_targets, base_fraction), 0.5, atol=1e-3)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.442 seconds)
+   **Total running time of the script:** (0 minutes 0.634 seconds)
 
 
 .. _sphx_glr_download_api_gallery_solutions_acid_base_plot_04_henderson_hasselbalch_buffer.py:

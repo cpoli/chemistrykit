@@ -49,3 +49,13 @@ mechanism_static = classify_quenching_mechanism(intensity_ratio_slope=fit.Ksv, l
 print(f"Mechanism (zero lifetime slope): {mechanism_static}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Ksv = kq tau0 = 100 1/M, recovered by the fit; equal intensity and
+# lifetime slopes mean dynamic quenching, an unchanged lifetime static.
+np.testing.assert_allclose(Ksv, 100.0, rtol=1e-12)
+np.testing.assert_allclose(fit.Ksv, Ksv, rtol=1e-8)
+np.testing.assert_allclose(intensity_ratio, 1 + Ksv * Q, rtol=1e-12)
+assert mechanism_dynamic == "dynamic" and mechanism_static == "static"

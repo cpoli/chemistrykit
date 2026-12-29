@@ -81,7 +81,7 @@ plateau, the area each adsorbed molecule occupies.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 40-54
+.. GENERATED FROM PYTHON SOURCE LINES 40-55
 
 .. code-block:: Python
 
@@ -102,6 +102,7 @@ plateau, the area each adsorbed molecule occupies.
 
 
 
+
 .. image-sg:: /api/gallery/surface/gibbs_adsorption/images/sphx_glr_plot_01_gibbs_adsorption_equation_001.png
    :alt: Surface tension falls as solute is added, Surface excess from the Gibbs equation
    :srcset: /api/gallery/surface/gibbs_adsorption/images/sphx_glr_plot_01_gibbs_adsorption_equation_001.png
@@ -111,10 +112,30 @@ plateau, the area each adsorbed molecule occupies.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 56-60
+
+Check
+-----
+Applying Gibbs's -(1/RT) d gamma/d ln c to the Szyszkowski equation gives
+back a Langmuir excess, plateauing at Gamma_max: 33 A^2 per molecule.
+
+.. GENERATED FROM PYTHON SOURCE LINES 60-62
+
+.. code-block:: Python
+
+    assert np.max(np.abs(Gamma[1:-1] / expected[1:-1] - 1)) < 1e-3
+    np.testing.assert_allclose(area, 1e20 / (Gamma_max * NA), rtol=0.01)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.315 seconds)
+   **Total running time of the script:** (0 minutes 0.426 seconds)
 
 
 .. _sphx_glr_download_api_gallery_surface_gibbs_adsorption_plot_01_gibbs_adsorption_equation.py:

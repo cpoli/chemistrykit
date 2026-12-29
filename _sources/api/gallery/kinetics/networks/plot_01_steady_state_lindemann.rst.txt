@@ -101,7 +101,7 @@ intermediate concentration is tracked ever more closely by
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x7f22a9793b00>
+    <matplotlib.legend.Legend object at 0x7febe2d700e0>
 
 
 
@@ -112,7 +112,7 @@ excess), so ``k1*[M]`` and ``k_-1*[M]`` act as pseudo-first-order rate
 constants. Species order (A, A*, P); reactions (activation,
 deactivation, decomposition).
 
-.. GENERATED FROM PYTHON SOURCE LINES 61-93
+.. GENERATED FROM PYTHON SOURCE LINES 61-94
 
 .. code-block:: Python
 
@@ -152,6 +152,7 @@ deactivation, decomposition).
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -163,10 +164,32 @@ deactivation, decomposition).
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 95-100
+
+Check
+-----
+The integrated first-order rate constant follows
+``k1 k2 [M]/(k_-1 [M] + k2)``
+to within the steady-state error, ``k1/k_-1`` = 1%.
+
+.. GENERATED FROM PYTHON SOURCE LINES 100-103
+
+.. code-block:: Python
+
+    k_ssa = k1 * k2 * M_values / (k_m1 * M_values + k2)
+    np.testing.assert_allclose(k_measured, k_ssa, rtol=0.02)
+    assert abs(B_ssa - B_exact)[t > 2.0].max() < 0.01  # k2/k1 = 25: SSA tracks [B]
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 22.500 seconds)
+   **Total running time of the script:** (0 minutes 30.021 seconds)
 
 
 .. _sphx_glr_download_api_gallery_kinetics_networks_plot_01_steady_state_lindemann.py:

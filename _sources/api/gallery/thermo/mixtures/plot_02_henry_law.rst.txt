@@ -84,7 +84,7 @@ Read the other way, Henry's law gives the solubility of a gas: the
 dissolved mole fraction is :math:`x_B = P_B/K_H`, doubling when the gas
 pressure above the liquid doubles.
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-57
+.. GENERATED FROM PYTHON SOURCE LINES 52-58
 
 .. code-block:: Python
 
@@ -93,6 +93,7 @@ pressure above the liquid doubles.
         print(f"P_B = {P:4.1f} kPa -> dissolved x_B = {P / K_H:.4f}")
 
     plt.show()
+
 
 
 
@@ -108,10 +109,31 @@ pressure above the liquid doubles.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 59-63
+
+Check
+-----
+The solute follows Henry's law x K_H in the dilute limit (error -> 0 as
+x -> 0) and Raoult's law near pure B.
+
+.. GENERATED FROM PYTHON SOURCE LINES 63-66
+
+.. code-block:: Python
+
+    assert np.all(np.diff(np.abs(error)) > 0) and abs(error[0]) < 1e-3
+    np.testing.assert_allclose(P_B_real[-1], P_B_star, rtol=1e-12)
+    np.testing.assert_allclose((P_B_real[1] - P_B_real[0]) / (x_B[1] - x_B[0]), K_H, rtol=0.01)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.287 seconds)
+   **Total running time of the script:** (0 minutes 0.388 seconds)
 
 
 .. _sphx_glr_download_api_gallery_thermo_mixtures_plot_02_henry_law.py:

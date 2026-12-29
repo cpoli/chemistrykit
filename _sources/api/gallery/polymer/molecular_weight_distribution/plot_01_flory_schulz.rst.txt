@@ -129,7 +129,7 @@ PDI approaches exactly 2 as p -> 1.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-59
+.. GENERATED FROM PYTHON SOURCE LINES 54-60
 
 .. code-block:: Python
 
@@ -138,6 +138,7 @@ PDI approaches exactly 2 as p -> 1.
     plot_molecular_weight_distribution(x[:150], w_x[:150], ax=axes[1], label="weight fraction", color="crimson")
     plt.tight_layout()
     plt.show()
+
 
 
 
@@ -150,10 +151,32 @@ PDI approaches exactly 2 as p -> 1.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 61-65
+
+Check
+-----
+Most-probable distribution: both fractions sum to 1, Xn = 1/(1 - p) = 20,
+Xw = (1 + p)/(1 - p) = 39, and PDI = 1 + p -> 2.
+
+.. GENERATED FROM PYTHON SOURCE LINES 65-69
+
+.. code-block:: Python
+
+    np.testing.assert_allclose([np.sum(N_x), np.sum(w_x)], 1.0, rtol=1e-10)
+    np.testing.assert_allclose([Xn_closed, Xw_closed], [1 / (1 - p), (1 + p) / (1 - p)], rtol=1e-12)
+    np.testing.assert_allclose([Xn_numeric, Xw_numeric], [Xn_closed, Xw_closed], rtol=1e-8)
+    np.testing.assert_allclose(flory_schulz_pdi(p_values), 1 + p_values, rtol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.153 seconds)
+   **Total running time of the script:** (0 minutes 0.213 seconds)
 
 
 .. _sphx_glr_download_api_gallery_polymer_molecular_weight_distribution_plot_01_flory_schulz.py:

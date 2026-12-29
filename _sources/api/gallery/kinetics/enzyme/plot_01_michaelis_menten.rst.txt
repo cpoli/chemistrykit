@@ -132,7 +132,7 @@ Inhibition: competitive inhibitors raise the apparent :math:`K_m` but
 can be out-competed by enough substrate; noncompetitive inhibitors
 lower :math:`V_{max}` itself.
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-74
+.. GENERATED FROM PYTHON SOURCE LINES 62-75
 
 .. code-block:: Python
 
@@ -156,9 +156,33 @@ lower :math:`V_{max}` itself.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 76-80
+
+Check
+-----
+v(Km) = Vmax/2; a competitive inhibitor moves the half-rate point to
+Km(1 + I/Ki); a noncompetitive one scales Vmax by 1/(1 + I/Ki).
+
+.. GENERATED FROM PYTHON SOURCE LINES 80-85
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(michaelis_menten_rate(Km, Vmax, Km), Vmax / 2, rtol=1e-12)
+    np.testing.assert_allclose(competitive_inhibition_rate(Km * (1 + 3.0 / 1.0), I=3.0, Vmax=Vmax, Km=Km, Ki=1.0), Vmax / 2, rtol=1e-12)
+    np.testing.assert_allclose(noncompetitive_inhibition_rate(S, I=3.0, Vmax=Vmax, Km=Km, Ki=1.0), michaelis_menten_rate(S, Vmax, Km) / (1 + 3.0 / 1.0), rtol=1e-12)
+    S_t = result.concentration("S")
+    assert np.all(np.diff(S_t) <= 0) and S_t[-1] < 0.05 * S_t[0]
+
+
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.751 seconds)
+   **Total running time of the script:** (0 minutes 3.216 seconds)
 
 
 .. _sphx_glr_download_api_gallery_kinetics_enzyme_plot_01_michaelis_menten.py:

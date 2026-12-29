@@ -80,7 +80,7 @@ counter-ion contributes to the ionic strength but not to Q
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-46
+.. GENERATED FROM PYTHON SOURCE LINES 34-47
 
 .. code-block:: Python
 
@@ -99,6 +99,7 @@ counter-ion contributes to the ionic strength but not to Q
 
 
 
+
 .. image-sg:: /api/gallery/electrochem/nernst/images/sphx_glr_plot_02_debye_huckel_activity_001.png
    :alt: Correction vanishes at infinite dilution
    :srcset: /api/gallery/electrochem/nernst/images/sphx_glr_plot_02_debye_huckel_activity_001.png
@@ -108,10 +109,31 @@ counter-ion contributes to the ionic strength but not to Q
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 48-52
+
+Check
+-----
+Activities below the concentrations lower E; the correction shrinks
+towards zero at infinite dilution and grows with ionic strength.
+
+.. GENERATED FROM PYTHON SOURCE LINES 52-55
+
+.. code-block:: Python
+
+    shift = E_dh - E_ideal
+    assert np.all(shift < 0) and np.all(np.diff(shift) < 0)
+    assert abs(shift[0]) < 5e-4 and abs(shift[-1]) > 0.01
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.238 seconds)
+   **Total running time of the script:** (0 minutes 0.350 seconds)
 
 
 .. _sphx_glr_download_api_gallery_electrochem_nernst_plot_02_debye_huckel_activity.py:

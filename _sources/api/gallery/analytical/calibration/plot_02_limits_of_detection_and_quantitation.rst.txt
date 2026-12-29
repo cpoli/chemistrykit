@@ -94,7 +94,7 @@ residual standard deviations above the fitted blank (the intercept):
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-49
+.. GENERATED FROM PYTHON SOURCE LINES 41-50
 
 .. code-block:: Python
 
@@ -109,6 +109,7 @@ residual standard deviations above the fitted blank (the intercept):
 
 
 
+
 .. image-sg:: /api/gallery/analytical/calibration/images/sphx_glr_plot_02_limits_of_detection_and_quantitation_001.png
    :alt: noise sigma = 1.5: LOD = 0.21 ppm, noise sigma = 6.0: LOD = 1.22 ppm
    :srcset: /api/gallery/analytical/calibration/images/sphx_glr_plot_02_limits_of_detection_and_quantitation_001.png
@@ -118,10 +119,33 @@ residual standard deviations above the fitted blank (the intercept):
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 51-55
+
+Check
+-----
+LOD = 3.3 s_y/x/m and LOQ = 10 s_y/x/m, so LOQ/LOD = 10/3.3 always, and
+four times the noise gives a proportionally higher LOD.
+
+.. GENERATED FROM PYTHON SOURCE LINES 55-60
+
+.. code-block:: Python
+
+    for _, cal in calibrations.values():
+        np.testing.assert_allclose(cal.lod(), 3.3 * cal.residual_std_error / cal.slope, rtol=1e-12)
+        np.testing.assert_allclose(cal.loq() / cal.lod(), 10 / 3.3, rtol=1e-12)
+    np.testing.assert_allclose(cal_lo.predict_signal(cal_lo.lod()), cal_lo.intercept + 3.3 * cal_lo.residual_std_error, rtol=1e-12)
+    assert calibrations[6.0][1].lod() > 2 * cal_lo.lod()
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.196 seconds)
+   **Total running time of the script:** (0 minutes 0.382 seconds)
 
 
 .. _sphx_glr_download_api_gallery_analytical_calibration_plot_02_limits_of_detection_and_quantitation.py:

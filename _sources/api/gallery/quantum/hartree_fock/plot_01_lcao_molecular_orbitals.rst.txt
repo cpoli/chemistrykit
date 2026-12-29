@@ -26,9 +26,9 @@ spread over the whole molecule as a linear combination of atomic
 orbitals, :math:`\psi_\pm=c_A\chi_A\pm c_B\chi_B`.
 :class:`~chemistrykit.quantum.systems.hartree_fock.H2PlusVariational`
 does this for H2+ with one Gaussian orbital per proton: diagonalizing the
-2x2 problem gives the in-phase bonding orbital (equal coefficients, energy
-below the isolated-atom level) and the out-of-phase antibonding orbital
-(opposite coefficients, energy above it). Following both orbital energies
+2x2 problem gives the in-phase bonding orbital (equal coefficients, the
+lower energy) and the out-of-phase antibonding orbital (opposite
+coefficients, the higher energy). Following both orbital energies
 from short bond lengths out to separated atoms gives Mulliken's
 correlation diagram for the simplest molecule.
 
@@ -64,14 +64,15 @@ correlation diagram for the simplest molecule.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-37
+.. GENERATED FROM PYTHON SOURCE LINES 33-38
 
 Orbital energies as a function of bond length, at a fixed exponent so the
-separated-atom limit is a single atomic level. The bonding MO drops below
-that level as the atoms approach; the antibonding MO rises above it, and
-rises further than the bonding MO falls because of the overlap S_AB.
+separated-atom limit is a single atomic level. Both MOs also feel the
+second proton's attraction, so both lie below that level here; the
+bonding MO is the lower one, and the gap between them opens as the atoms
+approach.
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-57
+.. GENERATED FROM PYTHON SOURCE LINES 38-58
 
 .. code-block:: Python
 
@@ -107,12 +108,12 @@ rises further than the bonding MO falls because of the overlap S_AB.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 58-60
+.. GENERATED FROM PYTHON SOURCE LINES 59-61
 
 The splitting is driven by the atomic-orbital overlap: both vanish
 together as the atoms separate.
 
-.. GENERATED FROM PYTHON SOURCE LINES 60-72
+.. GENERATED FROM PYTHON SOURCE LINES 61-74
 
 .. code-block:: Python
 
@@ -131,6 +132,7 @@ together as the atoms separate.
 
 
 
+
 .. image-sg:: /api/gallery/quantum/hartree_fock/images/sphx_glr_plot_01_lcao_molecular_orbitals_002.png
    :alt: Bonding/antibonding splitting follows the overlap
    :srcset: /api/gallery/quantum/hartree_fock/images/sphx_glr_plot_01_lcao_molecular_orbitals_002.png
@@ -140,10 +142,37 @@ together as the atoms separate.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 75-81
+
+Check
+-----
+The bonding MO is the in-phase combination c_A = c_B and the antibonding
+one the out-of-phase c_A = -c_B. E = (H_AA +/- H_AB)/(1 +/- S_AB), so
+relative to the atomic-orbital energy H_AA the antibonding MO rises more
+than the bonding MO falls, and the splitting vanishes with the overlap.
+
+.. GENERATED FROM PYTHON SOURCE LINES 81-88
+
+.. code-block:: Python
+
+    c_a, c_b = result.orbital_coefficients(0)
+    np.testing.assert_allclose(c_a, c_b, rtol=1e-10)
+    c_a, c_b = result.orbital_coefficients(1)
+    np.testing.assert_allclose(c_a, -c_b, rtol=1e-10)
+    H_AA = h2plus.hamiltonian(alpha)[0, 0]
+    assert result.energies[1] - H_AA > H_AA - result.energies[0] > 0
+    assert antibonding[-1] - bonding[-1] < 0.02 * (antibonding[i] - bonding[i]) and overlap[-1] < 0.02
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.313 seconds)
+   **Total running time of the script:** (0 minutes 0.555 seconds)
 
 
 .. _sphx_glr_download_api_gallery_quantum_hartree_fock_plot_01_lcao_molecular_orbitals.py:

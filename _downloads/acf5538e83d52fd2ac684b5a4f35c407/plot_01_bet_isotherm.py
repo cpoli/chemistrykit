@@ -64,3 +64,13 @@ axes[2].set_title("BET -> Langmuir limit")
 axes[2].legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The BET linearization in 0.05 < P/P0 < 0.35 recovers (Vm, C), and with
+# P0 far above the working range BET reduces to Langmuir with K = C/P0.
+assert abs(fit.Vm - Vm_true) / Vm_true < 0.02 and abs(fit.C - C_true) / C_true < 0.15
+x = P_data / P0
+np.testing.assert_allclose(iso.loading(P_data), Vm_true * C_true * x / ((1 - x) * (1 - x + C_true * x)), rtol=1e-12)
+assert max_relative_error < 1e-5

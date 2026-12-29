@@ -100,7 +100,7 @@ hypothetical metals at the same pressure.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-65
+.. GENERATED FROM PYTHON SOURCE LINES 47-66
 
 .. code-block:: Python
 
@@ -125,6 +125,7 @@ hypothetical metals at the same pressure.
 
 
 
+
 .. image-sg:: /api/gallery/surface/catalysis/images/sphx_glr_plot_03_sabatier_hydrogenation_001.png
    :alt: Catalytic hydrogenation lights off far earlier, Sabatier's rule: bind neither too weakly nor too strongly
    :srcset: /api/gallery/surface/catalysis/images/sphx_glr_plot_03_sabatier_hydrogenation_001.png
@@ -134,10 +135,33 @@ hypothetical metals at the same pressure.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 67-73
+
+Check
+-----
+Over Ni the hydrogenation reaches 50% conversion hundreds of kelvin lower;
+a nickel-like binder (K P = 1) half-covers the surface, leaving room for
+the partner, while weak and strong binders give too few reactants or
+too few free sites.
+
+.. GENERATED FROM PYTHON SOURCE LINES 73-76
+
+.. code-block:: Python
+
+    assert T_half_gas - T_half_ni > 200
+    np.testing.assert_allclose(theta["nickel-like"], 0.5, rtol=1e-12)
+    assert theta["weak binder"] < 0.05 and 1 - theta["strong binder"] < 0.05
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.268 seconds)
+   **Total running time of the script:** (0 minutes 0.322 seconds)
 
 
 .. _sphx_glr_download_api_gallery_surface_catalysis_plot_03_sabatier_hydrogenation.py:

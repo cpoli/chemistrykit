@@ -18,6 +18,7 @@ second-order peaks move to lower temperature as the coverage rises.
 
 # %%
 import matplotlib.pyplot as plt
+import numpy as np
 
 from chemistrykit.surface.systems.tpd import first_order_peak_temperature, redhead_desorption_energy, simulate_tpd
 
@@ -54,3 +55,15 @@ for ax in axes[1:]:
     ax.legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The simulated first-order peaks sit at the exact Redhead temperature and
+# return E_d to 1.5%; the second-order peak moves down as coverage rises.
+for beta in [1.0, 10.0, 100.0]:
+    res = simulate_tpd(Ed, nu, beta, T_start=250.0, T_end=650.0)
+    assert abs(res.peak_temperature - first_order_peak_temperature(Ed, nu, beta)) < 0.5
+    assert abs(redhead_desorption_energy(res.peak_temperature, nu, beta) - Ed) / Ed < 0.015
+peaks_2nd = [simulate_tpd(Ed, nu, 10.0, theta0=t0, order=2, T_start=250.0, T_end=650.0).peak_temperature for t0 in (0.25, 0.5, 1.0)]
+assert np.all(np.diff(peaks_2nd) < 0)

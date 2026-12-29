@@ -676,7 +676,15 @@ the same frequency, so a stick for the bend carries twice the weight.</p>
 </span><span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../../../_images/sphx_glr_plot_04_linear_bend_degeneracy_001.png" srcset="../../../../_images/sphx_glr_plot_04_linear_bend_degeneracy_001.png" alt="Counting vibrations: a linear molecule's degenerate bend, CO2 (linear, 3N-5 = 4), H2O (bent, 3N-6 = 3)" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.190 seconds)</p>
+<img src="../../../../_images/sphx_glr_plot_04_linear_bend_degeneracy_001.png" srcset="../../../../_images/sphx_glr_plot_04_linear_bend_degeneracy_001.png" alt="Counting vibrations: a linear molecule's degenerate bend, CO2 (linear, 3N-5 = 4), H2O (bent, 3N-6 = 3)" class = "sphx-glr-single-img"/><section id="check">
+<h2>Check<a class="headerlink" href="#check" title="Link to this heading">#</a></h2>
+<p>A linear triatomic has 3N-5 = 4 vibrations (the bend counts twice), a
+bent one 3N-6 = 3.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">assert</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="bool"><span class="n">co2</span><span class="o">.</span><span class="n">is_linear</span></a> <span class="ow">and</span> <span class="ow">not</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="bool"><span class="n">h2o</span><span class="o">.</span><span class="n">is_linear</span></a><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-chemistrykit-spectro sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../spectro.html#chemistrykit.spectro.NormalModeResult" title="chemistrykit.spectro.NormalModeResult"><span class="n">res</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">expected</span></a> <span class="ow">in</span> <span class="p">(</span><span class="p">(</span><a class="sphx-glr-backref-module-chemistrykit-spectro sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../spectro.html#chemistrykit.spectro.NormalModeResult" title="chemistrykit.spectro.NormalModeResult"><span class="n">co2</span></a><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><a class="sphx-glr-backref-module-chemistrykit-spectro sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../spectro.html#chemistrykit.spectro.NormalModeResult" title="chemistrykit.spectro.NormalModeResult"><span class="n">h2o</span></a><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">assert</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">2</span> <span class="k">if</span> <span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="bool"><span class="n">res</span><span class="o">.</span><span class="n">is_linear</span></a> <span class="ow">and</span> <span class="n">k</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="k">else</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="p">)</span> <span class="o">==</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">expected</span></a><span class="w">
+</span></pre></div></div>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.303 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-api-gallery-spectro-vibrational-plot-04-linear-bend-degeneracy-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../../../_downloads/11c3b609f03897fcbbc3e0e5dc696777/plot_04_linear_bend_degeneracy.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_04_linear_bend_degeneracy.ipynb</span></code></a></p>
@@ -689,6 +697,7 @@ the same frequency, so a stick for the bend carries twice the weight.</p>
 </div>
 </div>
 <p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
 </section>
 
 
@@ -729,6 +738,18 @@ the same frequency, so a stick for the bend carries twice the weight.</p>
                 <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check">Check</a></li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
 

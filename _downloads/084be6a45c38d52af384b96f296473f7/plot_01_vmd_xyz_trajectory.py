@@ -61,3 +61,11 @@ ax2.set_title("Analysis done on the file's coordinates")
 fig.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Writing and reading the XYZ file returns every frame to within the file's
+# printed precision.
+assert len(traj.comments) == len(result.positions) and len(traj.symbols) == fluid.positions.shape[0]
+assert np.abs(traj.positions - result.positions).max() < 1e-5

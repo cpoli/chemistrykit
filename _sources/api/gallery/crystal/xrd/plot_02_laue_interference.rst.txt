@@ -71,7 +71,7 @@ interference function: intensity :math:`N^2` at integer :math:`h`
     N=  6: I(h=1) =    36.0 (= N^2 = 36),  I(h=1/2) = 0.000
     N= 12: I(h=1) =   144.0 (= N^2 = 144),  I(h=1/2) = 0.000
 
-    <matplotlib.legend.Legend object at 0x7f2d92e4a720>
+    <matplotlib.legend.Legend object at 0x7f3ae104bbf0>
 
 
 
@@ -80,7 +80,7 @@ interference function: intensity :math:`N^2` at integer :math:`h`
 In two dimensions the same interference gives a grid of sharp spots --
 the kind of pattern Friedrich and Knipping recorded on their plate:
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-49
+.. GENERATED FROM PYTHON SOURCE LINES 39-50
 
 .. code-block:: Python
 
@@ -97,6 +97,7 @@ the kind of pattern Friedrich and Knipping recorded on their plate:
 
 
 
+
 .. image-sg:: /api/gallery/crystal/xrd/images/sphx_glr_plot_02_laue_interference_002.png
    :alt: plot 02 laue interference
    :srcset: /api/gallery/crystal/xrd/images/sphx_glr_plot_02_laue_interference_002.png
@@ -106,10 +107,31 @@ the kind of pattern Friedrich and Knipping recorded on their plate:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 51-55
+
+Check
+-----
+N scatterers in phase give I = N^2 at integer h; halfway between, an even
+row cancels exactly; the 8 x 8 grid's spots reach N^4 = 4096.
+
+.. GENERATED FROM PYTHON SOURCE LINES 55-58
+
+.. code-block:: Python
+
+    for N_row in (6, 12):
+        assert abs(structure_factor((0.5, 0, 0), [(n, 0.0, 0.0) for n in range(N_row)])) ** 2 < 1e-20
+    np.testing.assert_allclose(pattern.max(), N**4, rtol=1e-10)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.322 seconds)
+   **Total running time of the script:** (0 minutes 1.696 seconds)
 
 
 .. _sphx_glr_download_api_gallery_crystal_xrd_plot_02_laue_interference.py:

@@ -17,6 +17,7 @@ with the catalyst, and it reaches exactly the same equilibrium.
 import matplotlib.pyplot as plt
 import numpy as np
 
+from chemistrykit.constants import R
 from chemistrykit.surface.systems.catalysis import compare_catalyzed_rate
 
 T = 298.15
@@ -70,3 +71,12 @@ axes[2].set_title("Ostwald: identical equilibrium")
 axes[2].legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Lowering Ea by 30 kJ/mol speeds the reaction by e^(30 kJ/RT) = 1.8e5; the
+# reverse step speeds up by exactly as much, so K = e^(-dH/RT) is unchanged.
+np.testing.assert_allclose(enhancements, np.exp(delta_Ea_values / (R * T)), rtol=1e-10)
+np.testing.assert_allclose(fwd.rate_enhancement, rev.rate_enhancement, rtol=1e-10)
+np.testing.assert_allclose([K_uncat, K_cat], np.exp(-delta_H / (R * T)), rtol=1e-10)

@@ -54,3 +54,13 @@ for name, n in estimated.items():
 ax.set_ylabel("C-C bond length (angstrom)")
 ax.legend(fontsize=8)
 plt.show()
+
+# %%
+# Check
+# -----
+# D(n) = D(1) - 0.71 log10 n inverts exactly; benzene's measured length
+# reads as an order between 1.5 and 1.7, graphite's lower.
+for n in (1.0, 1.5, 2.0, 3.0):
+    np.testing.assert_allclose(bond_order_from_length(D1, bond_length_from_order(D1, n)), n, rtol=1e-10)
+np.testing.assert_allclose(bond_length_from_order(D1, 2.0), D1 - PAULING_C_C_CONSTANT * np.log10(2.0), rtol=1e-12)
+assert 1.5 < estimated["benzene"] < 1.7 and estimated["graphite"] < estimated["benzene"]

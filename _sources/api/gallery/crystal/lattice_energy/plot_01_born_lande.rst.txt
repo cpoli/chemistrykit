@@ -116,7 +116,7 @@ Born-Lande vs. experiment (approximate Born-Haber lattice energies, kJ/mol):
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 61-80
+.. GENERATED FROM PYTHON SOURCE LINES 61-81
 
 .. code-block:: Python
 
@@ -142,6 +142,7 @@ Born-Lande vs. experiment (approximate Born-Haber lattice energies, kJ/mol):
 
 
 
+
 .. image-sg:: /api/gallery/crystal/lattice_energy/images/sphx_glr_plot_01_born_lande_001.png
    :alt: NaCl: Born-Lande energy curve, Born-Lande vs. experiment
    :srcset: /api/gallery/crystal/lattice_energy/images/sphx_glr_plot_01_born_lande_001.png
@@ -151,10 +152,31 @@ Born-Lande vs. experiment (approximate Born-Haber lattice energies, kJ/mol):
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 82-86
+
+Check
+-----
+B is chosen so U(r) has its minimum at r0, where
+U = -N_A M e^2/(4 pi eps0 r0) (1 - 1/n) = -755 kJ/mol for NaCl.
+
+.. GENERATED FROM PYTHON SOURCE LINES 86-89
+
+.. code-block:: Python
+
+    assert abs(r[np.argmin(U)] - r0) <= r[1] - r[0]
+    np.testing.assert_allclose(U_born_lande, -A / r0 * (1 - 1 / n), rtol=1e-10)
+    assert abs(U_born_lande / 1000 + 755) < 5
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.168 seconds)
+   **Total running time of the script:** (0 minutes 0.234 seconds)
 
 
 .. _sphx_glr_download_api_gallery_crystal_lattice_energy_plot_01_born_lande.py:

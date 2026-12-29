@@ -86,7 +86,7 @@ Without a skin the list goes stale after a single step. With a
 later, while holding only a fraction of all :math:`N(N-1)/2` pairs --
 the saving Verlet's list delivers at every step it is reused:
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-61
+.. GENERATED FROM PYTHON SOURCE LINES 54-62
 
 .. code-block:: Python
 
@@ -97,6 +97,7 @@ the saving Verlet's list delivers at every step it is reused:
     print(f"skinned list first misses a pair after: {first_miss if first_miss else f'more than {n_steps}'} steps")
 
     plt.show()
+
 
 
 
@@ -112,10 +113,32 @@ the saving Verlet's list delivers at every step it is reused:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 63-68
+
+Check
+-----
+A list with no skin misses pairs after one step; a 0.3 sigma skin stays
+complete for more than ten steps while holding a fraction of the
+N(N-1)/2 pairs.
+
+.. GENERATED FROM PYTHON SOURCE LINES 68-71
+
+.. code-block:: Python
+
+    assert missed[0.0][0] > 0
+    assert first_miss is None or first_miss > 10
+    assert len(lists[0.3]) < 0.5 * n * (n - 1) // 2
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.843 seconds)
+   **Total running time of the script:** (0 minutes 3.130 seconds)
 
 
 .. _sphx_glr_download_api_gallery_md_lj_fluid_plot_06_verlet_neighbor_list.py:

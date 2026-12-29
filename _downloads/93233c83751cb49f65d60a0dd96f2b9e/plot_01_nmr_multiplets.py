@@ -53,3 +53,14 @@ ax2.set_xlabel("chemical shift (ppm)")
 ax2.set_title("Doublet of triplets (J1=12 Hz, J2=5 Hz)")
 fig2.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# n equivalent neighbours give n+1 lines with binomial intensities, J/nu0
+# apart; a doublet of triplets has 2 x 3 lines of total intensity 8.
+np.testing.assert_allclose(ch3.intensities / ch3.intensities.min(), [1, 2, 1])
+np.testing.assert_allclose(ch2.intensities / ch2.intensities.min(), [1, 3, 3, 1])
+np.testing.assert_allclose(np.abs(np.diff(ch2.positions)), 7.0 / freq_mhz, rtol=1e-10)
+assert len(dt.positions) == 6
+np.testing.assert_allclose(np.sum(dt.intensities), 8.0)

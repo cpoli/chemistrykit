@@ -86,7 +86,7 @@ further in ionic strength.
 Effect of the ion-size parameter Ba for a singly charged ion at I = 0.1 M
 (Guntelberg's choice is Ba = 1):
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-59
+.. GENERATED FROM PYTHON SOURCE LINES 54-60
 
 .. code-block:: Python
 
@@ -95,6 +95,7 @@ Effect of the ion-size parameter Ba for a singly charged ion at I = 0.1 M
         print(f"Ba = {Ba:.1f}: gamma = {activity_coefficient_debye_huckel_extended(1, 0.1, Ba=Ba):.4f}")
 
     plt.show()
+
 
 
 
@@ -112,10 +113,32 @@ Effect of the ion-size parameter Ba for a singly charged ion at I = 0.1 M
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 61-65
+
+Check
+-----
+Guntelberg's -A z^2 sqrt(I)/(1 + Ba sqrt(I)) reduces to the limiting law
+for Ba = 0 and as I -> 0, and a larger ion raises gamma.
+
+.. GENERATED FROM PYTHON SOURCE LINES 65-69
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(activity_coefficient_debye_huckel_extended(2, 0.1, Ba=0.0), activity_coefficient_debye_huckel_limiting(2, 0.1), rtol=1e-12)
+    np.testing.assert_allclose(g_gun[0] / g_lim[0], 1.0, rtol=0.01)
+    gammas = [activity_coefficient_debye_huckel_extended(1, 0.1, Ba=Ba) for Ba in (0.0, 0.5, 1.0, 1.5, 2.0)]
+    assert np.all(np.diff(gammas) > 0)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.343 seconds)
+   **Total running time of the script:** (0 minutes 0.406 seconds)
 
 
 .. _sphx_glr_download_api_gallery_solutions_activity_plot_02_guntelberg_extended_law.py:

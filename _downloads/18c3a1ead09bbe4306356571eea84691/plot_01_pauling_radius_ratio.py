@@ -56,3 +56,13 @@ ax.set_ylabel("observed cation CN")
 ax.set_title("Pauling's radius-ratio bands vs. observed structures")
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# r+/r- picks CN 4 for ZnS, 6 for NaCl, MgO and rutile, 8 for CsCl and
+# fluorite; only BeO and LiI, just past a limit, break the rule.
+for name, cn in (("ZnS (zinc blende)", 4), ("NaCl (rock salt)", 6), ("MgO (rock salt)", 6), ("CsCl", 8), ("CaF2 (fluorite)", 8)):
+    assert radius_ratio_coordination(*compounds[name][:2]).coordination_number == cn
+assert hits == len(compounds) - 1
+assert radius_ratio_coordination(76.0, 220.0).coordination_number != 6

@@ -146,7 +146,7 @@ no-interference baseline) and genuinely removes it for the antibonding
 state (down to essentially a node) -- exactly the mechanism Heitler and
 London identified:
 
-.. GENERATED FROM PYTHON SOURCE LINES 93-101
+.. GENERATED FROM PYTHON SOURCE LINES 93-102
 
 .. code-block:: Python
 
@@ -162,6 +162,7 @@ London identified:
 
 
 
+
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
@@ -173,10 +174,31 @@ London identified:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 103-107
+
+Check
+-----
+Interference adds density between the nuclei for the bonding MO and leaves
+a node at the midpoint for the antibonding MO.
+
+.. GENERATED FROM PYTHON SOURCE LINES 107-110
+
+.. code-block:: Python
+
+    assert bonding_enhancement > 0
+    assert psi_antibonding[midpoint_index] ** 2 < 1e-12 * np.max(psi_antibonding**2)
+    assert antibonding_depletion < 0
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.314 seconds)
+   **Total running time of the script:** (0 minutes 0.462 seconds)
 
 
 .. _sphx_glr_download_api_gallery_quantum_hartree_fock_plot_02_bonding_antibonding_density.py:

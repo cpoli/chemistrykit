@@ -69,3 +69,16 @@ ax2.set_ylabel("energy (eV)")
 ax2.set_title("Bohr levels and the Balmer transitions")
 fig2.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The Rydberg formula reproduces Balmer's lambda = B n^2/(n^2 - 4), with
+# H-alpha at 656.5 nm (vacuum); each series limit is R_H/n1^2 (Lyman at
+# 91.2 nm).
+np.testing.assert_allclose(balmer_nm, B * n_upper**2 / (n_upper**2 - 4), rtol=1e-10)
+assert abs(balmer_nm[0] - 656.47) < 0.05
+R_H = sc.Rydberg / 100.0 / (1.0 + sc.m_e / sc.m_p)
+for n1 in (1, 2, 3):
+    np.testing.assert_allclose(rydberg_wavenumber(n1, 10**9, nuclear_mass=sc.m_p), R_H / n1**2, rtol=1e-9)
+assert abs(1e7 / R_H - 91.18) < 0.01

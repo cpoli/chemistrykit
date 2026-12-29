@@ -93,7 +93,7 @@ integers: intercepts (2, 3, 6) give reciprocals (1/2, 1/3, 1/6) = (3, 2, 1)/6.
 
 Draw a few faces as planes cutting the unit cube at their intercepts.
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-67
+.. GENERATED FROM PYTHON SOURCE LINES 42-68
 
 .. code-block:: Python
 
@@ -125,6 +125,7 @@ Draw a few faces as planes cutting the unit cube at their intercepts.
 
 
 
+
 .. image-sg:: /api/gallery/crystal/crystal_systems/images/sphx_glr_plot_03_hauy_rational_indices_001.png
    :alt: (100), (110), (111)
    :srcset: /api/gallery/crystal/crystal_systems/images/sphx_glr_plot_03_hauy_rational_indices_001.png
@@ -134,10 +135,31 @@ Draw a few faces as planes cutting the unit cube at their intercepts.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 69-73
+
+Check
+-----
+Haüy's law: reciprocal intercepts clear to small integers -- (100), (110),
+(111), (632), (210) and (321) -- and d_hkl = a/sqrt(h^2 + k^2 + l^2).
+
+.. GENERATED FROM PYTHON SOURCE LINES 73-76
+
+.. code-block:: Python
+
+    expected = [(1, 0, 0), (1, 1, 0), (1, 1, 1), (6, 3, 2), (2, 1, 0), (3, 2, 1)]
+    assert [miller_indices_from_intercepts(*i) for i in faces.values()] == expected
+    np.testing.assert_allclose(d_spacing_cubic(a, 1, 1, 1), a / np.sqrt(3), rtol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.277 seconds)
+   **Total running time of the script:** (0 minutes 0.405 seconds)
 
 
 .. _sphx_glr_download_api_gallery_crystal_crystal_systems_plot_03_hauy_rational_indices.py:

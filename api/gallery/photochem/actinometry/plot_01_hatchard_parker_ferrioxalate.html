@@ -631,13 +631,6 @@ quantum yield and the irradiation time gives the lamp’s photon flux
 (<a class="reference internal" href="../../../photochem.html#chemistrykit.photochem.ferrioxalate_photon_flux" title="chemistrykit.photochem.ferrioxalate_photon_flux"><code class="xref py py-func docutils literal notranslate"><span class="pre">ferrioxalate_photon_flux()</span></code></a>). Here
 synthetic readings from a series of irradiation times are converted back
 into the flux of a lamp of known output.</p>
-<img src="../../../../_images/sphx_glr_plot_01_hatchard_parker_ferrioxalate_001.png" srcset="../../../../_images/sphx_glr_plot_01_hatchard_parker_ferrioxalate_001.png" alt="Ferrioxalate actinometry at 365 nm" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Flux from each exposure (einstein/s): [2.804e-09 2.310e-09 2.516e-09 2.486e-09 2.492e-09]
-Flux from slope: 2.483e-09 einstein/s (true 2.500e-09)
-</pre></div>
-</div>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
 </span><span class="w">
@@ -670,7 +663,18 @@ Flux from slope: 2.483e-09 einstein/s (true 2.500e-09)
 </span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.090 seconds)</p>
+<img src="../../../../_images/sphx_glr_plot_01_hatchard_parker_ferrioxalate_001.png" srcset="../../../../_images/sphx_glr_plot_01_hatchard_parker_ferrioxalate_001.png" alt="Ferrioxalate actinometry at 365 nm" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Flux from each exposure (einstein/s): [2.804e-09 2.310e-09 2.516e-09 2.486e-09 2.492e-09]
+Flux from slope: 2.483e-09 einstein/s (true 2.500e-09)
+</pre></div>
+</div>
+<section id="check">
+<h2>Check<a class="headerlink" href="#check" title="Link to this heading">#</a></h2>
+<p>Fe2+ grows linearly with exposure at Phi q_p, so the slope over Phi = 1.21
+returns the photon flux.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">q_fit</span></a> <span class="o">-</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">q_true</span></a><span class="p">)</span> <span class="o">/</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">q_true</span></a> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy-testing sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_allclose.html#numpy.testing.assert_allclose" title="numpy.testing.assert_allclose"><span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span></a><span class="p">(</span><a class="sphx-glr-backref-module-chemistrykit-photochem sphx-glr-backref-type-py-function reference internal" href="../../../photochem.html#chemistrykit.photochem.ferrioxalate_fe2_moles" title="chemistrykit.photochem.ferrioxalate_fe2_moles"><span class="n">ferrioxalate_fe2_moles</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">n_fe2_true</span></a> <span class="o">*</span> <span class="mf">1.11e4</span> <span class="o">/</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">V_developed</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">V_developed</span></a><span class="p">)</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">n_fe2_true</span></a><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.126 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-api-gallery-photochem-actinometry-plot-01-hatchard-parker-ferrioxalate-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../../../_downloads/09bcd630a14391a51708024d52d12464/plot_01_hatchard_parker_ferrioxalate.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_01_hatchard_parker_ferrioxalate.ipynb</span></code></a></p>
@@ -683,6 +687,7 @@ Flux from slope: 2.483e-09 einstein/s (true 2.500e-09)
 </div>
 </div>
 <p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
 </section>
 
 
@@ -723,6 +728,18 @@ Flux from slope: 2.483e-09 einstein/s (true 2.500e-09)
                 <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check">Check</a></li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
 

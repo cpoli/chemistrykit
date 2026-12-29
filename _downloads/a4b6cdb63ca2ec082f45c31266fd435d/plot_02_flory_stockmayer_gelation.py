@@ -56,3 +56,13 @@ axes[1].set_title("Gel point vs. functionality")
 axes[1].legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The gel point is p_c = 1/(f - 1) (Carothers' 2/f overestimates it); Xw
+# diverges there while Xn stays finite, 4 for f = 3.
+np.testing.assert_allclose(flory_stockmayer_gel_point(fs), 1 / (fs - 1), rtol=1e-12)
+assert np.all(carothers_gel_point(fs) > flory_stockmayer_gel_point(fs))
+assert branching_weight_average_DP(pc - 1e-3, 3) > 100
+np.testing.assert_allclose(branching_number_average_DP(pc, 3), 4.0, rtol=1e-6)

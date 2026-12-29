@@ -72,3 +72,15 @@ print("NRTL curvature changes sign:", bool((np.diff(g_mix(nrtl, x), 2) < 0).any(
 print("Wilson curvature changes sign:", bool((np.diff(g_mix(wilson, x), 2) < 0).any()))
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The two NRTL phases have equal activities of both components, so they lie
+# on a common tangent of Delta G_mix; Wilson's Delta G_mix stays convex.
+np.testing.assert_allclose(equal_activities([xa, xb]), 0.0, atol=1e-9)
+h = 1e-6
+slope_a = (g_mix(nrtl, xa + h) - g_mix(nrtl, xa - h)) / (2 * h)
+slope_b = (g_mix(nrtl, xb + h) - g_mix(nrtl, xb - h)) / (2 * h)
+np.testing.assert_allclose([slope_a, slope_b], (gb - ga) / (xb - xa), atol=1e-4)
+assert (np.diff(g_mix(nrtl, x), 2) < 0).any() and not (np.diff(g_mix(wilson, x), 2) < 0).any()

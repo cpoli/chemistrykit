@@ -109,7 +109,7 @@ order.
 No mode appears in both spectra: the symmetric stretch is seen only in
 Raman, and the bend and antisymmetric stretch only in the infrared.
 
-.. GENERATED FROM PYTHON SOURCE LINES 61-79
+.. GENERATED FROM PYTHON SOURCE LINES 61-80
 
 .. code-block:: Python
 
@@ -134,6 +134,7 @@ Raman, and the bend and antisymmetric stretch only in the infrared.
 
 
 
+
 .. image-sg:: /api/gallery/spectro/vibrational/images/sphx_glr_plot_03_raman_ir_mutual_exclusion_001.png
    :alt: CO2: mutual exclusion of Raman and infrared activity, Infrared absorption (dipole change), Raman scattering (polarizability change), Stokes shift
    :srcset: /api/gallery/spectro/vibrational/images/sphx_glr_plot_03_raman_ir_mutual_exclusion_001.png
@@ -143,10 +144,31 @@ Raman, and the bend and antisymmetric stretch only in the infrared.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 81-85
+
+Check
+-----
+CO2 has a centre of symmetry, so no mode is both IR and Raman active: the
+symmetric stretch is Raman-only, the bend and antisymmetric stretch IR-only.
+
+.. GENERATED FROM PYTHON SOURCE LINES 85-88
+
+.. code-block:: Python
+
+    ir_on, raman_on = ir_activity > 1e-6, raman_activity > 1e-6
+    assert not np.any(ir_on & raman_on)
+    assert ir_on.tolist() == [True, False, True] and raman_on.tolist() == [False, True, False]
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.173 seconds)
+   **Total running time of the script:** (0 minutes 0.368 seconds)
 
 
 .. _sphx_glr_download_api_gallery_spectro_vibrational_plot_03_raman_ir_mutual_exclusion.py:

@@ -61,3 +61,13 @@ axes[1].set_title("Straight line in ln P")
 axes[1].legend()
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# A uniform spread of adsorption energies gives theta = (1/f) ln(K_max P)
+# over mid coverage, unlike a single-energy Langmuir isotherm; the
+# loading fit recovers A_T and b_T.
+assert np.max(np.abs(theta_temkin - theta_log)[mid]) < 0.01
+assert np.max(np.abs(theta_temkin - theta_langmuir)[mid]) > 0.1
+assert abs(fit.b_T - b_T) / b_T < 0.05 and abs(np.log(fit.A_T / A_T)) < 0.2

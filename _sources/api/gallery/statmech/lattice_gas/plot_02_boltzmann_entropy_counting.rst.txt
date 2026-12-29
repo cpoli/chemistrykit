@@ -139,10 +139,34 @@ a completely full or empty lattice has exactly one (S = 0): the
 overwhelming statistical weight of "disordered" states is what the second
 law expresses.
 
+.. GENERATED FROM PYTHON SOURCE LINES 71-76
+
+Check
+-----
+exp(S/k_B) = W = C(M, N) exactly; S = 0 for an empty or full lattice; the
+half-filled 100-site lattice has C(100, 50) = 1.01e29 arrangements, and
+S/(M k_B) tends to the Stirling limit ln 2 at half filling.
+
+.. GENERATED FROM PYTHON SOURCE LINES 76-81
+
+.. code-block:: Python
+
+    for N in range(M_small + 1):
+        np.testing.assert_allclose(np.exp(LatticeGasAdsorption.canonical_entropy(N, M_small) / K_B), float(math.comb(M_small, N)), rtol=1e-10)
+    assert lnW[0] == lnW[-1] == 0.0
+    np.testing.assert_allclose(np.exp(lnW[50]), float(math.comb(100, 50)), rtol=1e-9)
+    np.testing.assert_allclose(LatticeGasAdsorption.canonical_entropy(500, 1000) / (1000 * K_B), np.log(2.0), rtol=0.01)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.220 seconds)
+   **Total running time of the script:** (0 minutes 0.308 seconds)
 
 
 .. _sphx_glr_download_api_gallery_statmech_lattice_gas_plot_02_boltzmann_entropy_counting.py:

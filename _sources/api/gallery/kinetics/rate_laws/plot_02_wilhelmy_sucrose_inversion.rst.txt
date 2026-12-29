@@ -121,7 +121,7 @@ Wilhelmy's test: the log of the remaining rotation is linear in time.
 The half-life does not depend on how much sugar is left: every
 :math:`t_{1/2}` interval halves the remaining sucrose again.
 
-.. GENERATED FROM PYTHON SOURCE LINES 69-75
+.. GENERATED FROM PYTHON SOURCE LINES 69-76
 
 .. code-block:: Python
 
@@ -131,6 +131,7 @@ The half-life does not depend on how much sugar is left: every
         print(f"after {n} half-lives ({tn:6.1f} min): [sugar]/[sugar]_0 = {sucrose.concentration(tn) / C0:.4f}")
 
     plt.show()
+
 
 
 
@@ -147,10 +148,31 @@ The half-life does not depend on how much sugar is left: every
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 77-81
+
+Check
+-----
+The polarimeter log-plot is a straight line of slope -k, and each
+half-life halves the remaining sucrose.
+
+.. GENERATED FROM PYTHON SOURCE LINES 81-84
+
+.. code-block:: Python
+
+    assert abs(k_fit - k_true) / k_true < 0.05
+    for n in range(4):
+        np.testing.assert_allclose(sucrose.concentration(n * sucrose.half_life()) / C0, 0.5**n, rtol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.180 seconds)
+   **Total running time of the script:** (0 minutes 0.235 seconds)
 
 
 .. _sphx_glr_download_api_gallery_kinetics_rate_laws_plot_02_wilhelmy_sucrose_inversion.py:

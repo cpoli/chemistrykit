@@ -12,6 +12,7 @@ anharmonicity constants are measured from an observed overtone spectrum.
 
 # %%
 import matplotlib.pyplot as plt
+import numpy as np
 import scipy.constants as sc
 
 from chemistrykit.quantum.systems.harmonic_oscillator import MorseOscillator
@@ -48,3 +49,13 @@ ax = plot_stick_spectrum(spectrum, color="darkorange")
 ax.set_xlabel("wavenumber (cm^-1)")
 ax.set_title("Morse-oscillator overtone progression (decreasing spacing)")
 plt.show()
+
+# %%
+# Check
+# -----
+# Morse levels give nu(0->v) = v omega_e - v(v+1) omega_e x_e, so two bands
+# fix both constants and predict the third exactly; omega_e is the harmonic
+# sqrt(k/mu)/(2 pi c).
+np.testing.assert_allclose(predicted_nu03, nu03, rtol=1e-10)
+np.testing.assert_allclose(omega_e, harmonic_nu, rtol=1e-6)
+assert nu02 < 2 * nu01 and omega_e_xe > 0

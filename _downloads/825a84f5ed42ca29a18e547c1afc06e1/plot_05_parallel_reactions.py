@@ -29,3 +29,10 @@ ratio = result.concentration("B")[-1] / result.concentration("C")[-1]
 ax.set_title(f"Parallel channels: final [B]/[C] = {ratio:.3f} (k1/k2 = {k1 / k2:g})")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# A decays with k1 + k2, and [B]/[C] = k1/k2 at every instant.
+np.testing.assert_allclose(result.concentration("A"), np.exp(-(k1 + k2) * result.t), atol=1e-10)
+np.testing.assert_allclose(result.concentration("B")[1:] / result.concentration("C")[1:], k1 / k2, rtol=1e-8)

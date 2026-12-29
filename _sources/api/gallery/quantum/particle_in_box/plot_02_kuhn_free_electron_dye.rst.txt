@@ -38,7 +38,7 @@ implements this on top of
     import matplotlib.pyplot as plt
     import numpy as np
 
-    from chemistrykit.constants import ELECTRONVOLT
+    from chemistrykit.constants import ELECTRON_MASS, ELECTRONVOLT, C, H
     from chemistrykit.quantum.systems.particle_in_box import ParticleInBox1D, conjugated_dye_absorption_wavelength
 
     # A cyanine-like chain: 10 pi electrons in a 1.2 nm box.
@@ -91,7 +91,7 @@ implements this on top of
 Lengthening the conjugated chain: each added C=C unit adds two pi
 electrons and roughly 0.28 nm of box, red-shifting the absorption.
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-69
+.. GENERATED FROM PYTHON SOURCE LINES 52-70
 
 .. code-block:: Python
 
@@ -112,6 +112,7 @@ electrons and roughly 0.28 nm of box, red-shifting the absorption.
     fig2.tight_layout()
 
     plt.show()
+
 
 
 
@@ -137,10 +138,31 @@ electrons and roughly 0.28 nm of box, red-shifting the absorption.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 71-75
+
+Check
+-----
+The HOMO -> LUMO photon has lambda = 8 m L^2 c/(h (N + 1)), and the
+absorption red-shifts as the chain grows.
+
+.. GENERATED FROM PYTHON SOURCE LINES 75-78
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(wavelength, 8 * ELECTRON_MASS * L**2 * C / (H * (n_pi + 1)), rtol=1e-10)
+    np.testing.assert_allclose(H * C / wavelength, box.energy(lumo) - box.energy(homo), rtol=1e-10)
+    assert np.all(np.diff(wavelengths_nm) > 0)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.149 seconds)
+   **Total running time of the script:** (0 minutes 0.204 seconds)
 
 
 .. _sphx_glr_download_api_gallery_quantum_particle_in_box_plot_02_kuhn_free_electron_dye.py:

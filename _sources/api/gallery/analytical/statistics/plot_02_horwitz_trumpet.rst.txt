@@ -86,7 +86,7 @@ Hypothetical collaborative-study results: (mass fraction, observed RSD %)
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-44
+.. GENERATED FROM PYTHON SOURCE LINES 30-45
 
 .. code-block:: Python
 
@@ -107,6 +107,7 @@ Hypothetical collaborative-study results: (mass fraction, observed RSD %)
 
 
 
+
 .. image-sg:: /api/gallery/analytical/statistics/images/sphx_glr_plot_02_horwitz_trumpet_001.png
    :alt: The Horwitz trumpet
    :srcset: /api/gallery/analytical/statistics/images/sphx_glr_plot_02_horwitz_trumpet_001.png
@@ -116,10 +117,32 @@ Hypothetical collaborative-study results: (mass fraction, observed RSD %)
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 46-50
+
+Check
+-----
+RSD_R = 2^(1 - 0.5 log10 C): 2% for a pure substance, 16% at 1 ppm, 45%
+at 1 ppb; HorRat is observed over predicted RSD.
+
+.. GENERATED FROM PYTHON SOURCE LINES 50-54
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(horwitz_rsd(C), 2 ** (1 - 0.5 * np.log10(C)), rtol=1e-12)
+    np.testing.assert_allclose([horwitz_rsd(1.0), horwitz_rsd(1e-6), horwitz_rsd(1e-9)], [2.0, 16.0, 45.25], rtol=1e-3)
+    for Cs, rsd in studies.values():
+        np.testing.assert_allclose(horrat(rsd, Cs), rsd / horwitz_rsd(Cs), rtol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.139 seconds)
+   **Total running time of the script:** (0 minutes 0.197 seconds)
 
 
 .. _sphx_glr_download_api_gallery_analytical_statistics_plot_02_horwitz_trumpet.py:

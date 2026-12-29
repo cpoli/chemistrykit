@@ -28,11 +28,12 @@ becomes unstable and every trajectory is drawn instead onto a surrounding
 stable limit cycle -- sustained chemical oscillation with no external
 forcing, driven purely by the autocatalytic :math:`X^2 Y` term.
 
-.. GENERATED FROM PYTHON SOURCE LINES 14-21
+.. GENERATED FROM PYTHON SOURCE LINES 14-22
 
 .. code-block:: Python
 
     import matplotlib.pyplot as plt
+    import numpy as np
 
     from chemistrykit.kinetics.systems.oscillators import Brusselator
     from chemistrykit.kinetics.visualizers.kinetics_plots import plot_concentration_vs_time, plot_phase_portrait
@@ -51,11 +52,11 @@ forcing, driven purely by the autocatalytic :math:`X^2 Y` term.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 22-23
+.. GENERATED FROM PYTHON SOURCE LINES 23-24
 
 Below threshold: relaxation to the fixed point (X*, Y*) = (A, B/A).
 
-.. GENERATED FROM PYTHON SOURCE LINES 23-32
+.. GENERATED FROM PYTHON SOURCE LINES 24-33
 
 .. code-block:: Python
 
@@ -77,15 +78,15 @@ Below threshold: relaxation to the fixed point (X*, Y*) = (A, B/A).
  .. code-block:: none
 
 
-    <matplotlib.legend.Legend object at 0x7f2d8e567050>
+    <matplotlib.legend.Legend object at 0x7f3adcaeab10>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-34
+.. GENERATED FROM PYTHON SOURCE LINES 34-35
 
 Above threshold: a stable limit cycle around the now-unstable fixed point.
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-45
+.. GENERATED FROM PYTHON SOURCE LINES 35-47
 
 .. code-block:: Python
 
@@ -108,9 +109,32 @@ Above threshold: a stable limit cycle around the now-unstable fixed point.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 48-52
+
+Check
+-----
+Below B = 1 + A^2 the trajectory settles on (A, B/A); above it, X keeps
+oscillating with a large amplitude around the unstable fixed point.
+
+.. GENERATED FROM PYTHON SOURCE LINES 52-56
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(fp_below, (below.A, below.B / below.A), rtol=1e-12)
+    np.testing.assert_allclose(result_below.y[-1], fp_below, atol=1e-3)
+    late = result_above.t > 30.0
+    assert np.ptp(result_above.concentration("X")[late]) > 2.0
+
+
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.837 seconds)
+   **Total running time of the script:** (0 minutes 1.463 seconds)
 
 
 .. _sphx_glr_download_api_gallery_kinetics_oscillators_plot_01_brusselator.py:

@@ -97,3 +97,11 @@ for k, s in enumerate(naphthalene_k):
 fig.suptitle("Kekulé structures (double bonds drawn thick red)")
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Each benzene bond is double in exactly half the Kekulé structures, and a
+# linear acene with n rings has n + 1 of them.
+np.testing.assert_allclose(double_fraction, 0.5)
+assert [counts[k] for k in ("benzene", "naphthalene", "anthracene", "tetracene", "pentacene")] == [2, 3, 4, 5, 6]

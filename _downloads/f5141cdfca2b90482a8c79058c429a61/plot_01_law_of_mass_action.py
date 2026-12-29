@@ -48,3 +48,14 @@ for n0 in ([1.0, 0.0], [0.05, 1.9], [1.0, 1.0], [0.2, 3.0]):
     print(f"start n = {n0}: equilibrium n = {np.round(res.n, 4)} mol, Q = {Q_eq:.4f}")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Whatever the starting mixture, equilibrium sits at Q = K, where Q(xi)
+# from pure N2O4 crosses K.
+for n0 in ([1.0, 0.0], [0.05, 1.9], [1.0, 1.0], [0.2, 3.0]):
+    res = solve_equilibrium_composition(("N2O4", "NO2"), [[-1.0], [2.0]], n0, gibbs_formation, T)
+    np.testing.assert_allclose(reaction_quotient(res.x, nu), K, rtol=1e-4)
+x_eq = np.sqrt(K / (K + 4))  # Q = 4 xi^2/(1 - xi^2) = K
+np.testing.assert_allclose(np.interp(K, Q, xi), x_eq, rtol=1e-3)

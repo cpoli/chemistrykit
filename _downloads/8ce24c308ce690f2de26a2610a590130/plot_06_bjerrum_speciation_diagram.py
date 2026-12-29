@@ -45,3 +45,17 @@ alpha_blood = polyprotic_fractions(7.4, [10**-6.35, 10**-10.33])[:, 0]
 print("pH 7.4 carbonate speciation: " + ", ".join(f"{a:.4f}" for a in alpha_blood))
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The fractions sum to 1, neighbouring species are equal at pH = pKa, and
+# at pH 7.4 about 92% of carbonate is bicarbonate.
+for pKas, _ in systems.values():
+    alpha = polyprotic_fractions(pH, [10.0**-pK for pK in pKas])
+    np.testing.assert_allclose(alpha.sum(axis=0), 1.0, rtol=1e-12)
+    for j, pK in enumerate(pKas):
+        a = polyprotic_fractions(pK, [10.0**-p for p in pKas])[:, 0]
+        np.testing.assert_allclose(a[j], a[j + 1], rtol=1e-10)
+np.testing.assert_allclose(alpha_blood[1], 1 / (1 + 10 ** (6.35 - 7.4) + 10 ** (7.4 - 10.33)), rtol=1e-10)
+assert alpha_blood[1] > 0.9

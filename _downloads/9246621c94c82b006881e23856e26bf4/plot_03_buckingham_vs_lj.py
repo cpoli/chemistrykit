@@ -74,3 +74,14 @@ axes[1].legend()
 
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# Matched Buckingham has a minimum at LJ's r_min of nearly the same depth,
+# but inside it turns over at a spurious maximum and plunges to -infinity.
+h = 1e-6
+np.testing.assert_allclose((buckingham.energy(lj.r_min + h) - buckingham.energy(lj.r_min - h)) / (2 * h), 0.0, atol=1e-5)
+np.testing.assert_allclose(buckingham.energy(lj.r_min), -1.0, rtol=0.15)
+u_short = buckingham.energy(r_short)
+assert 0 < np.argmax(u_short) < len(r_short) - 1 and u_short[0] < 0 < lj.energy(r_short[0])

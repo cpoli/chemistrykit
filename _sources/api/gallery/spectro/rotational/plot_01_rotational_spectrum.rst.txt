@@ -98,7 +98,7 @@ The full spectrum, with relative intensities from the Boltzmann
 population and :math:`(2J+1)` degeneracy of each initial J level. The
 strongest line comes from the most populated level, not from J=0:
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-58
+.. GENERATED FROM PYTHON SOURCE LINES 44-59
 
 .. code-block:: Python
 
@@ -119,6 +119,7 @@ strongest line comes from the most populated level, not from J=0:
 
 
 
+
 .. image-sg:: /api/gallery/spectro/rotational/images/sphx_glr_plot_01_rotational_spectrum_001.png
    :alt: HCl rotational spectrum (stick, 300 K), Lorentzian-broadened spectrum
    :srcset: /api/gallery/spectro/rotational/images/sphx_glr_plot_01_rotational_spectrum_001.png
@@ -128,10 +129,33 @@ strongest line comes from the most populated level, not from J=0:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 60-64
+
+Check
+-----
+E_J = B J(J+1); lines at 2B(J+1) are evenly spaced by 2B; the strongest
+line starts from J near sqrt(kT/2hcB) - 1/2, about 3 for HCl at 300 K.
+
+.. GENERATED FROM PYTHON SOURCE LINES 64-69
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(levels / B, [J * (J + 1) for J in range(6)], rtol=1e-10)
+    np.testing.assert_allclose(np.diff(lines_hcl), 2 * B, rtol=1e-10)
+    J_strongest = int(round(spectrum.positions[np.argmax(spectrum.intensities)] / (2 * B))) - 1
+    J_theory = np.sqrt(sc.k * 300.0 / (2 * sc.h * sc.c * 100.0 * B)) - 0.5
+    assert abs(J_strongest - J_theory) < 1.0
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.133 seconds)
+   **Total running time of the script:** (0 minutes 0.184 seconds)
 
 
 .. _sphx_glr_download_api_gallery_spectro_rotational_plot_01_rotational_spectrum.py:

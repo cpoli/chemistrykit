@@ -39,29 +39,7 @@ depends weakly on temperature. Lewis's test case was
 :math:`2\,\text{HI} \to \text{H}_2 + \text{I}_2`; the molecular
 parameters below are illustrative values of that order.
 
-.. GENERATED FROM PYTHON SOURCE LINES 25-65
-
-
-
-.. image-sg:: /api/gallery/kinetics/rate_theory/images/sphx_glr_plot_01_collision_theory_001.png
-   :alt: Where collision theory's temperature dependence comes from, Apparent activation energy = Ea + RT/2
-   :srcset: /api/gallery/kinetics/rate_theory/images/sphx_glr_plot_01_collision_theory_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    collision rate constant at 700 K: 2.078e-03 L/(mol s)
-    Arrhenius fit: Ea_app = 186.75 kJ/mol; Ea + RT/2 = 186.77 kJ/mol
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 25-66
 
 .. code-block:: Python
 
@@ -107,9 +85,48 @@ parameters below are illustrative values of that order.
     plt.show()
 
 
+
+
+.. image-sg:: /api/gallery/kinetics/rate_theory/images/sphx_glr_plot_01_collision_theory_001.png
+   :alt: Where collision theory's temperature dependence comes from, Apparent activation energy = Ea + RT/2
+   :srcset: /api/gallery/kinetics/rate_theory/images/sphx_glr_plot_01_collision_theory_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    collision rate constant at 700 K: 2.078e-03 L/(mol s)
+    Arrhenius fit: Ea_app = 186.75 kJ/mol; Ea + RT/2 = 186.77 kJ/mol
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 67-71
+
+Check
+-----
+The collision prefactor grows as sqrt(T), so an Arrhenius fit returns
+Ea + RT/2 rather than Ea.
+
+.. GENERATED FROM PYTHON SOURCE LINES 71-73
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(collision_part / np.sqrt(T), collision_part[0] / np.sqrt(T[0]), rtol=1e-12)
+    np.testing.assert_allclose(fit.Ea, Ea + 0.5 * R * T_mid, rtol=5e-4)
+
+
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.389 seconds)
+   **Total running time of the script:** (0 minutes 0.599 seconds)
 
 
 .. _sphx_glr_download_api_gallery_kinetics_rate_theory_plot_01_collision_theory.py:

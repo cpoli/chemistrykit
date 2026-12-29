@@ -94,7 +94,7 @@ closed-form solution.
 Quantum-yield-relevant quantities: the S1 total decay rate, and the
 fraction of excited molecules that ever populate the triplet state.
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-52
+.. GENERATED FROM PYTHON SOURCE LINES 46-53
 
 .. code-block:: Python
 
@@ -104,6 +104,7 @@ fraction of excited molecules that ever populate the triplet state.
     print(f"Fraction of excited S1 crossing to T1: {isc_fraction:.3f}")
 
     plt.show()
+
 
 
 
@@ -119,10 +120,32 @@ fraction of excited molecules that ever populate the triplet state.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 54-58
+
+Check
+-----
+The integrated populations match the closed forms and conserve the total;
+a fraction kisc/(kf + kic + kisc) = 1/7 of S1 crosses to T1.
+
+.. GENERATED FROM PYTHON SOURCE LINES 58-62
+
+.. code-block:: Python
+
+    assert max_error < 1e-8
+    total = result.concentration("S1") + result.concentration("T1") + result.concentration("S0")
+    np.testing.assert_allclose(total, S1_0, rtol=1e-10)
+    np.testing.assert_allclose(isc_fraction, 1 / 7, rtol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.105 seconds)
+   **Total running time of the script:** (0 minutes 1.445 seconds)
 
 
 .. _sphx_glr_download_api_gallery_photochem_jablonski_plot_01_jablonski_kinetics.py:

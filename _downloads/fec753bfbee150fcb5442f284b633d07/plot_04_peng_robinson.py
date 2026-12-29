@@ -50,3 +50,13 @@ for name, eos in models.items():
 print(f"Peng-Robinson Zc = 0.3074 (critical isotherm check: P(Vc)/Pc = {models['Peng-Robinson'].pressure(0.30740 * 8.314462618 * Tc / Pc, Tc) / Pc:.4f})")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Peng-Robinson is fitted to the acentric factor, so it reproduces
+# omega = 0.224 at T/T_c = 0.7; van der Waals is far off. Its Z_c is 0.3074.
+implied = {name: -1.0 - np.log10(saturation_pressure(eos, 0.7 * Tc) / Pc) for name, eos in models.items()}
+assert abs(implied["Peng-Robinson"] - omega) < 0.02
+assert abs(implied["van der Waals"] - omega) > 0.1
+np.testing.assert_allclose(models["Peng-Robinson"].pressure(0.30740 * 8.314462618 * Tc / Pc, Tc), Pc, rtol=1e-3)

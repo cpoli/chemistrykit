@@ -64,3 +64,17 @@ for e in (0.05, 0.10, 0.20, 0.30):
 ax = plot_tafel(i0=i0, eta_range=(-0.4, 0.4), alpha=alpha, n=n)
 plt.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# The net current vanishes at eta = 0, is i0 f eta for small eta, is
+# antisymmetric only for alpha = 1/2, and approaches the Tafel limit at
+# large eta.
+assert butler_volmer_current_density(i0, 0.0, alpha=alpha, n=n) == 0.0
+np.testing.assert_allclose(butler_volmer_current_density(i0, 1e-4, alpha=alpha, n=n), i0 * f * 1e-4, rtol=1e-3)
+np.testing.assert_allclose(i_net, -i_net[::-1], atol=1e-18)
+i_03 = butler_volmer_current_density(i0, eta, alpha=0.3, n=n)
+assert not np.allclose(i_03, -i_03[::-1])
+i_full = butler_volmer_current_density(i0, 0.3, alpha=alpha, n=n)
+assert abs(tafel_overpotential(i_full, i0, alpha=alpha, n=n) - 0.3) / 0.3 < 1e-3

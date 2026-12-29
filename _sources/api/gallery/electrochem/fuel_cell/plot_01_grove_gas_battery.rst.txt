@@ -33,13 +33,14 @@ and its thermodynamic efficiency limit :math:`\Delta G/\Delta H`
 (:func:`~chemistrykit.electrochem.systems.fuel_cell.fuel_cell_efficiency_limit`)
 compared with the Carnot limit of a heat engine.
 
-.. GENERATED FROM PYTHON SOURCE LINES 19-32
+.. GENERATED FROM PYTHON SOURCE LINES 19-33
 
 .. code-block:: Python
 
     import matplotlib.pyplot as plt
     import numpy as np
 
+    from chemistrykit.constants import FARADAY
     from chemistrykit.electrochem.systems.fuel_cell import (
         fuel_cell_efficiency_limit,
         reversible_cell_voltage,
@@ -57,7 +58,7 @@ compared with the Carnot limit of a heat engine.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-38
+.. GENERATED FROM PYTHON SOURCE LINES 34-39
 
 .. code-block:: Python
 
@@ -80,12 +81,12 @@ compared with the Carnot limit of a heat engine.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-41
+.. GENERATED FROM PYTHON SOURCE LINES 40-42
 
 Reversible voltage and efficiency limit vs. temperature, compared with
 a Carnot engine rejecting heat at 298 K.
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-59
+.. GENERATED FROM PYTHON SOURCE LINES 42-61
 
 .. code-block:: Python
 
@@ -110,6 +111,7 @@ a Carnot engine rejecting heat at 298 K.
 
 
 
+
 .. image-sg:: /api/gallery/electrochem/fuel_cell/images/sphx_glr_plot_01_grove_gas_battery_001.png
    :alt: Grove's hydrogen-oxygen cell, $E(T) = -(\Delta H - T\Delta S)/nF$
    :srcset: /api/gallery/electrochem/fuel_cell/images/sphx_glr_plot_01_grove_gas_battery_001.png
@@ -119,10 +121,34 @@ a Carnot engine rejecting heat at 298 K.
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 62-67
+
+Check
+-----
+E = -dG/(nF) = 1.229 V, matching the table; the efficiency limit is
+dG/dH = 83%. It falls with T while Carnot's rises, so the fuel cell wins
+at low temperature and loses at high temperature.
+
+.. GENERATED FROM PYTHON SOURCE LINES 67-72
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(E_gibbs, 1.229, atol=1e-3)
+    np.testing.assert_allclose(E_table, E_gibbs, atol=2e-3)
+    np.testing.assert_allclose(fuel_cell_efficiency_limit(dG, dH), dG / dH, rtol=1e-12)
+    np.testing.assert_allclose(np.diff(E_T) / np.diff(T), dS / (n * FARADAY), rtol=1e-6)
+    assert eff_fc[0] > eff_carnot[0] and eff_fc[-1] < eff_carnot[-1]
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.138 seconds)
+   **Total running time of the script:** (0 minutes 0.198 seconds)
 
 
 .. _sphx_glr_download_api_gallery_electrochem_fuel_cell_plot_01_grove_gas_battery.py:

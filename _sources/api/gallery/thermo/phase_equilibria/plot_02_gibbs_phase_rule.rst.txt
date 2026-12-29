@@ -86,7 +86,7 @@ The rule for one and two components, and with a reaction constraint
 (e.g. :math:`N_2O_4 \rightleftharpoons 2NO_2` in the gas phase, where
 the two species count as only one independent component):
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-60
+.. GENERATED FROM PYTHON SOURCE LINES 54-61
 
 .. code-block:: Python
 
@@ -96,6 +96,7 @@ the two species count as only one independent component):
     print("N2O4/NO2 gas with the reaction at equilibrium: F =", gibbs_phase_rule(n_components=2, n_phases=1, reactions=1))
 
     plt.show()
+
 
 
 
@@ -111,10 +112,33 @@ the two species count as only one independent component):
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 62-66
+
+Check
+-----
+F = C - P + 2 - r: one-phase regions are bivariant, lines univariant,
+the triple point invariant; water's melting line slopes backwards.
+
+.. GENERATED FROM PYTHON SOURCE LINES 66-71
+
+.. code-block:: Python
+
+    assert gibbs_phase_rule(1, 1) == 2 and gibbs_phase_rule(1, 2) == 1 and gibbs_phase_rule(1, 3) == 0
+    assert gibbs_phase_rule(2, 1) == 3
+    assert gibbs_phase_rule(n_components=2, n_phases=1, reactions=1) == 2
+    assert slope < 0
+    np.testing.assert_allclose(vaporization.pressure(T_tp), P_tp, rtol=1e-12)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.275 seconds)
+   **Total running time of the script:** (0 minutes 0.408 seconds)
 
 
 .. _sphx_glr_download_api_gallery_thermo_phase_equilibria_plot_02_gibbs_phase_rule.py:

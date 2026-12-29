@@ -62,3 +62,16 @@ A_minus = acid.Ka * acid.Ca / (acid.Ka + h)
 print(f"[H+][A-]/[HA] = {h * A_minus / (acid.Ca - A_minus):.6e}  (Ka = {acid.Ka:.6e})")
 
 plt.show()
+
+# %%
+# Check
+# -----
+# The quotient [H+][A-]/[HA] equals Ka at every concentration, while
+# [H+]/[HA] drifts over orders of magnitude.
+np.testing.assert_allclose(h * A_minus / (acid.Ca - A_minus), acid.Ka, rtol=1e-8)
+for Ca in Ca_values[::10]:
+    acid_c = WeakAcid(Ca=Ca, Ka=1.8e-4)
+    h_c = acid_c.h_concentration()
+    A_c = acid_c.Ka * Ca / (acid_c.Ka + h_c)
+    np.testing.assert_allclose(h_c * A_c / (Ca - A_c), acid_c.Ka, rtol=1e-8)
+assert max(Q_other) / min(Q_other) > 10

@@ -55,3 +55,14 @@ ax2.set_title("Lorentzian-broadened spectrum")
 
 fig.tight_layout()
 plt.show()
+
+# %%
+# Check
+# -----
+# E_J = B J(J+1); lines at 2B(J+1) are evenly spaced by 2B; the strongest
+# line starts from J near sqrt(kT/2hcB) - 1/2, about 3 for HCl at 300 K.
+np.testing.assert_allclose(levels / B, [J * (J + 1) for J in range(6)], rtol=1e-10)
+np.testing.assert_allclose(np.diff(lines_hcl), 2 * B, rtol=1e-10)
+J_strongest = int(round(spectrum.positions[np.argmax(spectrum.intensities)] / (2 * B))) - 1
+J_theory = np.sqrt(sc.k * 300.0 / (2 * sc.h * sc.c * 100.0 * B)) - 0.5
+assert abs(J_strongest - J_theory) < 1.0

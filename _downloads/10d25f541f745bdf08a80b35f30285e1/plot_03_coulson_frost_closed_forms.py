@@ -63,3 +63,13 @@ ax2.legend()
 fig2.tight_layout()
 
 plt.show()
+
+# %%
+# Check
+# -----
+# Diagonalization reproduces Frost's ring levels alpha + 2beta cos(2 pi k/n)
+# and Coulson's chain levels, whose HOMO-LUMO gap is 4|beta| sin(pi/2(n+1)).
+for n in (3, 4, 5, 6):
+    np.testing.assert_allclose(np.sort(HuckelSystem.cyclic_polyene(n).solve().energies), cyclic_polyene_eigenvalues(n), atol=1e-10)
+assert max(errors) < 1e-10
+np.testing.assert_allclose(gaps, 4.0 * np.sin(np.pi / (2.0 * (n_values + 1))), rtol=1e-10)

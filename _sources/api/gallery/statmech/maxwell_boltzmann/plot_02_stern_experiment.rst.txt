@@ -76,7 +76,7 @@ the number of "molecules" in the synthetic beam grows -- exactly the
 statistical convergence a real, finite molecular-beam measurement is
 limited by:
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-50
+.. GENERATED FROM PYTHON SOURCE LINES 44-51
 
 .. code-block:: Python
 
@@ -86,6 +86,7 @@ limited by:
         print(f"n = {n:>9,}: sampled mean speed = {speeds.mean():.2f} m/s  (exact: {dist.mean_speed():.2f} m/s)")
 
     plt.show()
+
 
 
 
@@ -101,10 +102,30 @@ limited by:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 52-56
+
+Check
+-----
+The sampled beam reproduces the Maxwell-Boltzmann mean and rms speeds;
+the million-molecule mean is within 0.2% of sqrt(8kT/(pi m)).
+
+.. GENERATED FROM PYTHON SOURCE LINES 56-58
+
+.. code-block:: Python
+
+    np.testing.assert_allclose(speeds.mean(), dist.mean_speed(), rtol=2e-3)
+    np.testing.assert_allclose(np.sqrt(np.mean(sampled_speeds**2)), dist.rms_speed(), rtol=5e-3)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.211 seconds)
+   **Total running time of the script:** (0 minutes 0.289 seconds)
 
 
 .. _sphx_glr_download_api_gallery_statmech_maxwell_boltzmann_plot_02_stern_experiment.py:

@@ -87,7 +87,7 @@ False-rejection rate on clean normal data, for several sample sizes:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-54
+.. GENERATED FROM PYTHON SOURCE LINES 34-55
 
 .. code-block:: Python
 
@@ -114,6 +114,7 @@ False-rejection rate on clean normal data, for several sample sizes:
 
 
 
+
 .. image-sg:: /api/gallery/analytical/qtest/images/sphx_glr_plot_02_grubbs_outlier_test_001.png
    :alt: Replicate titration endpoints, Critical value grows with n
    :srcset: /api/gallery/analytical/qtest/images/sphx_glr_plot_02_grubbs_outlier_test_001.png
@@ -123,10 +124,32 @@ False-rejection rate on clean normal data, for several sample sizes:
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 56-60
+
+Check
+-----
+The 24.79 mL endpoint fails Grubbs's test, G_crit grows with n, and on
+clean normal data the test rejects at about its nominal 5% rate.
+
+.. GENERATED FROM PYTHON SOURCE LINES 60-64
+
+.. code-block:: Python
+
+    assert result.reject and result.suspect_value == 24.79
+    np.testing.assert_allclose(result.G_statistic, np.max(np.abs(z)), rtol=1e-10)
+    assert np.all(np.diff([grubbs_critical_value(n, 0.05) for n in n_grid]) > 0)
+    assert all(abs(rate - 0.05) < 0.015 for rate in rates)
+
+
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.401 seconds)
+   **Total running time of the script:** (0 minutes 2.630 seconds)
 
 
 .. _sphx_glr_download_api_gallery_analytical_qtest_plot_02_grubbs_outlier_test.py:
