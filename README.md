@@ -179,11 +179,11 @@ numba-compiled, and the ODE integrators are shared across domains.
 Tests live alongside each subpackage, at `chemistrykit/<name>/tests/`.
 
 ```bash
-pytest                                              # everything
+pytest -n auto --dist worksteal                     # everything
 pytest chemistrykit/kinetics/tests                  # a single subpackage
 
 # docstring examples, across every subpackage:
-MPLBACKEND=Agg pytest --doctest-modules chemistrykit \
+MPLBACKEND=Agg pytest -n auto --dist worksteal --doctest-modules chemistrykit \
     --ignore-glob="*/tests/*"
 ```
 
@@ -194,7 +194,7 @@ macOS. See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR.
 ### Coverage
 
 ```bash
-MPLBACKEND=Agg pytest -q --cov=chemistrykit --cov-report=term
+MPLBACKEND=Agg pytest -q -n auto --dist worksteal --cov=chemistrykit --cov-report=term
 ```
 
 774 tests, 96% line coverage overall. Per-subpackage coverage:

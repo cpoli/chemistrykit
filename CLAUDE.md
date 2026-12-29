@@ -21,12 +21,12 @@ ruff check .
 ruff format .
 
 # unit tests -- everything, or a single subpackage / file / test
-MPLBACKEND=Agg pytest -q
+MPLBACKEND=Agg pytest -q -n auto --dist worksteal
 pytest chemistrykit/kinetics/tests
 pytest chemistrykit/kinetics/tests/test_rate_laws.py::test_first_order_matches_exponential_decay -q
 
 # docstring examples (every subpackage's doctests)
-MPLBACKEND=Agg pytest --doctest-modules chemistrykit --ignore-glob="*/tests/*"
+MPLBACKEND=Agg pytest -n auto --dist worksteal --doctest-modules chemistrykit --ignore-glob="*/tests/*"
 
 # type check (advisory only in CI, not blocking -- see below)
 mypy chemistrykit

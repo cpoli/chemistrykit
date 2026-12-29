@@ -33,6 +33,11 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest]
         python-version: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
+    # One BLAS thread per pytest-xdist worker, or the workers compete for the cores.
+    env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -41,15 +46,16 @@ jobs:
           allow-prereleases: true
           cache: pip
       - run: pip install -e ".[test]"
-      - run: MPLBACKEND=Agg pytest -q --cov=chemistrykit --cov-report=xml
+      # Coverage is measured once, on 3.14, where tracing is cheapest.
+      - run: MPLBACKEND=Agg pytest -q -n auto --dist worksteal ${{ matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14' && '--cov=chemistrykit --cov-report=xml' || '' }}
       - name: Upload coverage to Codecov
-        if: always() && (matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12')
+        if: always() && (matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14')
         uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: ./coverage.xml
           fail_ci_if_error: false
-      - run: MPLBACKEND=Agg pytest --doctest-modules chemistrykit --ignore-glob="*/tests/*" -q
+      - run: MPLBACKEND=Agg pytest -n auto --dist worksteal --doctest-modules chemistrykit --ignore-glob="*/tests/*" -q
 
   typecheck:
     name: Type check (mypy, advisory)
