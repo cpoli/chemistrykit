@@ -269,8 +269,11 @@ Conventionally imported as ``ck``:
 Sibling Python toolkits for learning and teaching, built the same way:
 
 - `blockchainkit <https://cpoli.github.io/blockchainkit/>`__ -- cryptography, consensus and blockchain systems
+- `cybersecuritykit <https://cpoli.github.io/cybersecuritykit/>`__ -- cybersecurity
+- `earthsciencekit <https://cpoli.github.io/earthsciencekit/>`__ -- Earth-system science
 - `engineeringkit <https://cpoli.github.io/engineeringkit/>`__ -- computational engineering
 - `financialkit <https://cpoli.github.io/financialkit/>`__ -- quantitative finance
+- `generativeaikit <https://cpoli.github.io/generativeaikit/>`__ -- language models and generative AI
 - `mathematicskit <https://cpoli.github.io/mathematicskit/>`__ -- computational mathematics
 - `physicskit <https://cpoli.github.io/physicskit/>`__ -- computational physics
 - `tbkit <https://cpoli.github.io/tbkit/>`__ -- tight-binding models, band topology and quantum transport
