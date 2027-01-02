@@ -45,7 +45,7 @@ CHEMISTRYKIT_GALLERY_PATTERN="$(git diff --name-only main... | python docs/selec
 
 The `Docs` workflow (`.github/workflows/docs.yml`) builds the docs on every PR and push to `main`. A PR starts from the cached gallery of the last `main` build and executes only the examples that are new or that ran code changed since (`docs/gallery_cache.py`). A push to `main` runs the full gallery from scratch, saves it as that cache, and deploys gh-pages -- never push gh-pages by hand. A failed `assert` in an example fails the build.
 
-All of lint, unit tests, doctests, and (advisory) mypy run in CI (`.github/workflows/ci.yml`) across Python 3.10-3.15. A push or PR runs only the affected tests (`docs/affected_tests.py`), on Linux; the full suite, with coverage and on macOS too, runs nightly and before a release.
+All of lint, unit tests, doctests, and (advisory) mypy run in CI (`.github/workflows/ci.yml`) across Python 3.10 and 3.15. A push or PR runs only the affected tests (`docs/affected_tests.py`), on Linux; the full suite, with coverage and on macOS too, runs nightly and before a release.
 
 ## Architecture
 

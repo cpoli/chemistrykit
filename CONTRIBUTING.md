@@ -27,7 +27,7 @@ MPLBACKEND=Agg pytest -n auto --dist worksteal --doctest-modules chemistrykit \
 ```
 
 All three run in CI (`.github/workflows/ci.yml`) on every PR, across
-Python 3.10-3.15. A PR runs only the tests that its changes affect
+Python 3.10 and 3.15. A PR runs only the tests that its changes affect
 (`docs/affected_tests.py`), on Linux; every test runs nightly and before
 a release, on macOS too. `mypy` also runs in CI but is currently
 advisory (non-blocking) — see "Type checking" below.

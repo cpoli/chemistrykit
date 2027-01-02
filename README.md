@@ -183,7 +183,7 @@ MPLBACKEND=Agg pytest -n auto --dist worksteal --doctest-modules chemistrykit \
 ```
 
 Both commands, plus `ruff check`/`ruff format --check`, run in CI on
-every PR (`.github/workflows/ci.yml`) across Python 3.10-3.15. A PR runs
+every PR (`.github/workflows/ci.yml`) across Python 3.10 and 3.15. A PR runs
 only the tests that its changes affect (`docs/affected_tests.py`), on
 Linux; every test runs nightly and before a release, on macOS too. See
 [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR.
